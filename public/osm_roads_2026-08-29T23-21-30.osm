@@ -1,0 +1,1195 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="cadastral-mapping-app-road-manager">
+  <node id="-1" lat="14.7506195" lon="-17.4403363" />
+  <node id="-2" lat="14.7506879" lon="-17.4401442" />
+  <node id="-3" lat="14.7506894" lon="-17.4401402" />
+  <node id="-4" lat="14.7507143" lon="-17.4400713" />
+  <node id="-5" lat="14.7508343" lon="-17.4397004" />
+  <node id="-6" lat="14.7510091" lon="-17.4391746" />
+  <node id="-7" lat="14.7512910" lon="-17.4383478" />
+  <node id="-8" lat="14.7513651" lon="-17.4381306" />
+  <node id="-9" lat="14.7515497" lon="-17.4375943" />
+  <node id="-10" lat="14.7516940" lon="-17.4372692" />
+  <node id="-11" lat="14.7520788" lon="-17.4364589" />
+  <node id="-12" lat="14.7522617" lon="-17.4361250" />
+  <node id="-13" lat="14.7523398" lon="-17.4359824" />
+  <node id="-14" lat="14.7526668" lon="-17.4354422" />
+  <node id="-15" lat="14.7527465" lon="-17.4353159" />
+  <node id="-16" lat="14.7529876" lon="-17.4349410" />
+  <node id="-17" lat="14.7530873" lon="-17.4348372" />
+  <node id="-18" lat="14.7531188" lon="-17.4348068" />
+  <node id="-19" lat="14.7531316" lon="-17.4347907" />
+  <node id="-20" lat="14.7531502" lon="-17.4347788" />
+  <node id="-21" lat="14.7538041" lon="-17.4352083" />
+  <node id="-22" lat="14.7540661" lon="-17.4353751" />
+  <node id="-23" lat="14.7538878" lon="-17.4362480" />
+  <node id="-24" lat="14.7538247" lon="-17.4365564" />
+  <node id="-25" lat="14.7537974" lon="-17.4366898" />
+  <node id="-26" lat="14.7537170" lon="-17.4370835" />
+  <node id="-27" lat="14.7536508" lon="-17.4374071" />
+  <node id="-28" lat="14.7535773" lon="-17.4377667" />
+  <node id="-29" lat="14.7534695" lon="-17.4382942" />
+  <node id="-30" lat="14.7534126" lon="-17.4385724" />
+  <node id="-31" lat="14.7533986" lon="-17.4386409" />
+  <node id="-32" lat="14.7533227" lon="-17.4390122" />
+  <node id="-33" lat="14.7532465" lon="-17.4393852" />
+  <node id="-34" lat="14.7531742" lon="-17.4397389" />
+  <node id="-35" lat="14.7531675" lon="-17.4397715" />
+  <node id="-36" lat="14.7530583" lon="-17.4403056" />
+  <node id="-37" lat="14.7530206" lon="-17.4404902" />
+  <node id="-38" lat="14.7529501" lon="-17.4408348" />
+  <node id="-39" lat="14.7517267" lon="-17.4405582" />
+  <node id="-40" lat="14.7515049" lon="-17.4405081" />
+  <node id="-41" lat="14.7505945" lon="-17.4403422" />
+  <node id="-42" lat="14.7506127" lon="-17.4403445" />
+  <node id="-43" lat="14.7515030" lon="-17.4405172" />
+  <node id="-44" lat="14.7517247" lon="-17.4405672" />
+  <node id="-45" lat="14.7526451" lon="-17.4407753" />
+  <node id="-46" lat="14.7528603" lon="-17.4408240" />
+  <node id="-47" lat="14.7529484" lon="-17.4408432" />
+  <node id="-48" lat="14.7528461" lon="-17.4413436" />
+  <node id="-49" lat="14.7528002" lon="-17.4415681" />
+  <node id="-50" lat="14.7526927" lon="-17.4420943" />
+  <node id="-51" lat="14.7525810" lon="-17.4426409" />
+  <node id="-52" lat="14.7525238" lon="-17.4429205" />
+  <node id="-53" lat="14.7524821" lon="-17.4431248" />
+  <node id="-54" lat="14.7524395" lon="-17.4433331" />
+  <node id="-55" lat="14.7524302" lon="-17.4433786" />
+  <node id="-56" lat="14.7522946" lon="-17.4440420" />
+  <node id="-57" lat="14.7522748" lon="-17.4441388" />
+  <node id="-58" lat="14.7522191" lon="-17.4444112" />
+  <node id="-59" lat="14.7521409" lon="-17.4447939" />
+  <node id="-60" lat="14.7521170" lon="-17.4449105" />
+  <node id="-61" lat="14.7520113" lon="-17.4454276" />
+  <node id="-62" lat="14.7518392" lon="-17.4462696" />
+  <node id="-63" lat="14.7511402" lon="-17.4463999" />
+  <node id="-64" lat="14.7498311" lon="-17.4466286" />
+  <node id="-65" lat="14.7498218" lon="-17.4466308" />
+  <node id="-66" lat="14.7498086" lon="-17.4465762" />
+  <node id="-67" lat="14.7497584" lon="-17.4463621" />
+  <node id="-68" lat="14.7497455" lon="-17.4462932" />
+  <node id="-69" lat="14.7497384" lon="-17.4462653" />
+  <node id="-70" lat="14.7497253" lon="-17.4462162" />
+  <node id="-71" lat="14.7496714" lon="-17.4459918" />
+  <node id="-72" lat="14.7496034" lon="-17.4457425" />
+  <node id="-73" lat="14.7495732" lon="-17.4456333" />
+  <node id="-74" lat="14.7495394" lon="-17.4455135" />
+  <node id="-75" lat="14.7495057" lon="-17.4453940" />
+  <node id="-76" lat="14.7493204" lon="-17.4448616" />
+  <node id="-77" lat="14.7492660" lon="-17.4447039" />
+  <node id="-78" lat="14.7492011" lon="-17.4445043" />
+  <node id="-79" lat="14.7491232" lon="-17.4442937" />
+  <node id="-80" lat="14.7490646" lon="-17.4441552" />
+  <node id="-81" lat="14.7490240" lon="-17.4440700" />
+  <node id="-82" lat="14.7489191" lon="-17.4438496" />
+  <node id="-83" lat="14.7488747" lon="-17.4437788" />
+  <node id="-84" lat="14.7489473" lon="-17.4436635" />
+  <node id="-85" lat="14.7490268" lon="-17.4435372" />
+  <node id="-86" lat="14.7491887" lon="-17.4432504" />
+  <node id="-87" lat="14.7494022" lon="-17.4428807" />
+  <node id="-88" lat="14.7496035" lon="-17.4425147" />
+  <node id="-89" lat="14.7496716" lon="-17.4423984" />
+  <node id="-90" lat="14.7499762" lon="-17.4418788" />
+  <node id="-91" lat="14.7501051" lon="-17.4416296" />
+  <node id="-92" lat="14.7501492" lon="-17.4415295" />
+  <node id="-93" lat="14.7502296" lon="-17.4413473" />
+  <node id="-94" lat="14.7503387" lon="-17.4410809" />
+  <node id="-95" lat="14.7504811" lon="-17.4406957" />
+  <node id="-96" lat="14.7505277" lon="-17.4405737" />
+  <node id="-97" lat="14.7505843" lon="-17.4404275" />
+  <node id="-98" lat="14.7540747" lon="-17.4353784" />
+  <node id="-99" lat="14.7544663" lon="-17.4354640" />
+  <node id="-100" lat="14.7546813" lon="-17.4355110" />
+  <node id="-101" lat="14.7547958" lon="-17.4355360" />
+  <node id="-102" lat="14.7550847" lon="-17.4355991" />
+  <node id="-103" lat="14.7551304" lon="-17.4356091" />
+  <node id="-104" lat="14.7553960" lon="-17.4356672" />
+  <node id="-105" lat="14.7555397" lon="-17.4356986" />
+  <node id="-106" lat="14.7558236" lon="-17.4357607" />
+  <node id="-107" lat="14.7558445" lon="-17.4357653" />
+  <node id="-108" lat="14.7562623" lon="-17.4358566" />
+  <node id="-109" lat="14.7566802" lon="-17.4359496" />
+  <node id="-110" lat="14.7569930" lon="-17.4360164" />
+  <node id="-111" lat="14.7573440" lon="-17.4360930" />
+  <node id="-112" lat="14.7575885" lon="-17.4361451" />
+  <node id="-113" lat="14.7574548" lon="-17.4368027" />
+  <node id="-114" lat="14.7573861" lon="-17.4371410" />
+  <node id="-115" lat="14.7573030" lon="-17.4375499" />
+  <node id="-116" lat="14.7572633" lon="-17.4377451" />
+  <node id="-117" lat="14.7571192" lon="-17.4384538" />
+  <node id="-118" lat="14.7570344" lon="-17.4388709" />
+  <node id="-119" lat="14.7569501" lon="-17.4392859" />
+  <node id="-120" lat="14.7568631" lon="-17.4397139" />
+  <node id="-121" lat="14.7568499" lon="-17.4397785" />
+  <node id="-122" lat="14.7560856" lon="-17.4396114" />
+  <node id="-123" lat="14.7559474" lon="-17.4395812" />
+  <node id="-124" lat="14.7556605" lon="-17.4395185" />
+  <node id="-125" lat="14.7555662" lon="-17.4394978" />
+  <node id="-126" lat="14.7552842" lon="-17.4394363" />
+  <node id="-127" lat="14.7551696" lon="-17.4394112" />
+  <node id="-128" lat="14.7549683" lon="-17.4393672" />
+  <node id="-129" lat="14.7549080" lon="-17.4393540" />
+  <node id="-130" lat="14.7546030" lon="-17.4392874" />
+  <node id="-131" lat="14.7542117" lon="-17.4392019" />
+  <node id="-132" lat="14.7533971" lon="-17.4390237" />
+  <node id="-133" lat="14.7533324" lon="-17.4390096" />
+  <node id="-134" lat="14.7534074" lon="-17.4386429" />
+  <node id="-135" lat="14.7534214" lon="-17.4385744" />
+  <node id="-136" lat="14.7534783" lon="-17.4382962" />
+  <node id="-137" lat="14.7535861" lon="-17.4377687" />
+  <node id="-138" lat="14.7536596" lon="-17.4374091" />
+  <node id="-139" lat="14.7537258" lon="-17.4370855" />
+  <node id="-140" lat="14.7538062" lon="-17.4366918" />
+  <node id="-141" lat="14.7538335" lon="-17.4365584" />
+  <node id="-142" lat="14.7538966" lon="-17.4362500" />
+  <node id="-143" lat="14.7533306" lon="-17.4390187" />
+  <node id="-144" lat="14.7542099" lon="-17.4392109" />
+  <node id="-145" lat="14.7546012" lon="-17.4392964" />
+  <node id="-146" lat="14.7551678" lon="-17.4394202" />
+  <node id="-147" lat="14.7552824" lon="-17.4394453" />
+  <node id="-148" lat="14.7559456" lon="-17.4395902" />
+  <node id="-149" lat="14.7560838" lon="-17.4396204" />
+  <node id="-150" lat="14.7567790" lon="-17.4397725" />
+  <node id="-151" lat="14.7568481" lon="-17.4397875" />
+  <node id="-152" lat="14.7567732" lon="-17.4401561" />
+  <node id="-153" lat="14.7567013" lon="-17.4405100" />
+  <node id="-154" lat="14.7566757" lon="-17.4406357" />
+  <node id="-155" lat="14.7566470" lon="-17.4407772" />
+  <node id="-156" lat="14.7565670" lon="-17.4411704" />
+  <node id="-157" lat="14.7565056" lon="-17.4414728" />
+  <node id="-158" lat="14.7564917" lon="-17.4415408" />
+  <node id="-159" lat="14.7564317" lon="-17.4418361" />
+  <node id="-160" lat="14.7564123" lon="-17.4419315" />
+  <node id="-161" lat="14.7563253" lon="-17.4423596" />
+  <node id="-162" lat="14.7562969" lon="-17.4424994" />
+  <node id="-163" lat="14.7562168" lon="-17.4428932" />
+  <node id="-164" lat="14.7561663" lon="-17.4431417" />
+  <node id="-165" lat="14.7561226" lon="-17.4433572" />
+  <node id="-166" lat="14.7561122" lon="-17.4434081" />
+  <node id="-167" lat="14.7555822" lon="-17.4432923" />
+  <node id="-168" lat="14.7552922" lon="-17.4432289" />
+  <node id="-169" lat="14.7547836" lon="-17.4431178" />
+  <node id="-170" lat="14.7543134" lon="-17.4430150" />
+  <node id="-171" lat="14.7537754" lon="-17.4428974" />
+  <node id="-172" lat="14.7533321" lon="-17.4428005" />
+  <node id="-173" lat="14.7530238" lon="-17.4427331" />
+  <node id="-174" lat="14.7526515" lon="-17.4426516" />
+  <node id="-175" lat="14.7525907" lon="-17.4426383" />
+  <node id="-176" lat="14.7527015" lon="-17.4420963" />
+  <node id="-177" lat="14.7528090" lon="-17.4415701" />
+  <node id="-178" lat="14.7528549" lon="-17.4413456" />
+  <node id="-179" lat="14.7529580" lon="-17.4408413" />
+  <node id="-180" lat="14.7530294" lon="-17.4404922" />
+  <node id="-181" lat="14.7530671" lon="-17.4403076" />
+  <node id="-182" lat="14.7531763" lon="-17.4397735" />
+  <node id="-183" lat="14.7531830" lon="-17.4397409" />
+  <node id="-184" lat="14.7532553" lon="-17.4393872" />
+  <node id="-185" lat="14.7532836" lon="-17.4392487" />
+  <node id="-186" lat="14.7587323" lon="-17.4312355" />
+  <node id="-187" lat="14.7587216" lon="-17.4312329" />
+  <node id="-188" lat="14.7585345" lon="-17.4311944" />
+  <node id="-189" lat="14.7582268" lon="-17.4311317" />
+  <node id="-190" lat="14.7578783" lon="-17.4310627" />
+  <node id="-191" lat="14.7575361" lon="-17.4310282" />
+  <node id="-192" lat="14.7574750" lon="-17.4310247" />
+  <node id="-193" lat="14.7573549" lon="-17.4310388" />
+  <node id="-194" lat="14.7572867" lon="-17.4310475" />
+  <node id="-195" lat="14.7572289" lon="-17.4310646" />
+  <node id="-196" lat="14.7571614" lon="-17.4311003" />
+  <node id="-197" lat="14.7570780" lon="-17.4311585" />
+  <node id="-198" lat="14.7569298" lon="-17.4312663" />
+  <node id="-199" lat="14.7567670" lon="-17.4314224" />
+  <node id="-200" lat="14.7566754" lon="-17.4316348" />
+  <node id="-201" lat="14.7566392" lon="-17.4317483" />
+  <node id="-202" lat="14.7565793" lon="-17.4320411" />
+  <node id="-203" lat="14.7564969" lon="-17.4324442" />
+  <node id="-204" lat="14.7564260" lon="-17.4327910" />
+  <node id="-205" lat="14.7563560" lon="-17.4331338" />
+  <node id="-206" lat="14.7563424" lon="-17.4332002" />
+  <node id="-207" lat="14.7562854" lon="-17.4334788" />
+  <node id="-208" lat="14.7561098" lon="-17.4343383" />
+  <node id="-209" lat="14.7561042" lon="-17.4343655" />
+  <node id="-210" lat="14.7559491" lon="-17.4351243" />
+  <node id="-211" lat="14.7559023" lon="-17.4353531" />
+  <node id="-212" lat="14.7558465" lon="-17.4356259" />
+  <node id="-213" lat="14.7558210" lon="-17.4357507" />
+  <node id="-214" lat="14.7557992" lon="-17.4357459" />
+  <node id="-215" lat="14.7555415" lon="-17.4356896" />
+  <node id="-216" lat="14.7553978" lon="-17.4356582" />
+  <node id="-217" lat="14.7551322" lon="-17.4356001" />
+  <node id="-218" lat="14.7550865" lon="-17.4355901" />
+  <node id="-219" lat="14.7547976" lon="-17.4355270" />
+  <node id="-220" lat="14.7546831" lon="-17.4355020" />
+  <node id="-221" lat="14.7544681" lon="-17.4354550" />
+  <node id="-222" lat="14.7541735" lon="-17.4353905" />
+  <node id="-223" lat="14.7540729" lon="-17.4353685" />
+  <node id="-224" lat="14.7538089" lon="-17.4352005" />
+  <node id="-225" lat="14.7531684" lon="-17.4347798" />
+  <node id="-226" lat="14.7539478" lon="-17.4334330" />
+  <node id="-227" lat="14.7543919" lon="-17.4327151" />
+  <node id="-228" lat="14.7544635" lon="-17.4325620" />
+  <node id="-229" lat="14.7544841" lon="-17.4325536" />
+  <node id="-230" lat="14.7544980" lon="-17.4325478" />
+  <node id="-231" lat="14.7545283" lon="-17.4325201" />
+  <node id="-232" lat="14.7545477" lon="-17.4324834" />
+  <node id="-233" lat="14.7545535" lon="-17.4324428" />
+  <node id="-234" lat="14.7546242" lon="-17.4323096" />
+  <node id="-235" lat="14.7547033" lon="-17.4321540" />
+  <node id="-236" lat="14.7549030" lon="-17.4318303" />
+  <node id="-237" lat="14.7551479" lon="-17.4314299" />
+  <node id="-238" lat="14.7555058" lon="-17.4309049" />
+  <node id="-239" lat="14.7555328" lon="-17.4308613" />
+  <node id="-240" lat="14.7556188" lon="-17.4306813" />
+  <node id="-241" lat="14.7560111" lon="-17.4299918" />
+  <node id="-242" lat="14.7565038" lon="-17.4292422" />
+  <node id="-243" lat="14.7565779" lon="-17.4291214" />
+  <node id="-244" lat="14.7566105" lon="-17.4290658" />
+  <node id="-245" lat="14.7566235" lon="-17.4290740" />
+  <node id="-246" lat="14.7566439" lon="-17.4290804" />
+  <node id="-247" lat="14.7566931" lon="-17.4290818" />
+  <node id="-248" lat="14.7567299" lon="-17.4290767" />
+  <node id="-249" lat="14.7567547" lon="-17.4290707" />
+  <node id="-250" lat="14.7567929" lon="-17.4290523" />
+  <node id="-251" lat="14.7568662" lon="-17.4289923" />
+  <node id="-252" lat="14.7570864" lon="-17.4289316" />
+  <node id="-253" lat="14.7571554" lon="-17.4289230" />
+  <node id="-254" lat="14.7572408" lon="-17.4289208" />
+  <node id="-255" lat="14.7574230" lon="-17.4289351" />
+  <node id="-256" lat="14.7579026" lon="-17.4290047" />
+  <node id="-257" lat="14.7581996" lon="-17.4290564" />
+  <node id="-258" lat="14.7584336" lon="-17.4290960" />
+  <node id="-259" lat="14.7590461" lon="-17.4292091" />
+  <node id="-260" lat="14.7589844" lon="-17.4295418" />
+  <node id="-261" lat="14.7589302" lon="-17.4298488" />
+  <node id="-262" lat="14.7588057" lon="-17.4305243" />
+  <node id="-263" lat="14.7587049" lon="-17.4311329" />
+  <node id="-264" lat="14.7587048" lon="-17.4311624" />
+  <node id="-265" lat="14.7587125" lon="-17.4311884" />
+  <node id="-266" lat="14.7593681" lon="-17.4365260" />
+  <node id="-267" lat="14.7580040" lon="-17.4362272" />
+  <node id="-268" lat="14.7576596" lon="-17.4361513" />
+  <node id="-269" lat="14.7575947" lon="-17.4361371" />
+  <node id="-270" lat="14.7573458" lon="-17.4360839" />
+  <node id="-271" lat="14.7569948" lon="-17.4360073" />
+  <node id="-272" lat="14.7566958" lon="-17.4359435" />
+  <node id="-273" lat="14.7566820" lon="-17.4359405" />
+  <node id="-274" lat="14.7562641" lon="-17.4358476" />
+  <node id="-275" lat="14.7558877" lon="-17.4357652" />
+  <node id="-276" lat="14.7558287" lon="-17.4357598" />
+  <node id="-277" lat="14.7558290" lon="-17.4357569" />
+  <node id="-278" lat="14.7559111" lon="-17.4353551" />
+  <node id="-279" lat="14.7559579" lon="-17.4351263" />
+  <node id="-280" lat="14.7561130" lon="-17.4343675" />
+  <node id="-281" lat="14.7561186" lon="-17.4343403" />
+  <node id="-282" lat="14.7562942" lon="-17.4334808" />
+  <node id="-283" lat="14.7563512" lon="-17.4332022" />
+  <node id="-284" lat="14.7563648" lon="-17.4331358" />
+  <node id="-285" lat="14.7564348" lon="-17.4327930" />
+  <node id="-286" lat="14.7565057" lon="-17.4324462" />
+  <node id="-287" lat="14.7565881" lon="-17.4320431" />
+  <node id="-288" lat="14.7566478" lon="-17.4317510" />
+  <node id="-289" lat="14.7566837" lon="-17.4316384" />
+  <node id="-290" lat="14.7567309" lon="-17.4315285" />
+  <node id="-291" lat="14.7567738" lon="-17.4314286" />
+  <node id="-292" lat="14.7569352" lon="-17.4312737" />
+  <node id="-293" lat="14.7570831" lon="-17.4311662" />
+  <node id="-294" lat="14.7571658" lon="-17.4311084" />
+  <node id="-295" lat="14.7572318" lon="-17.4310734" />
+  <node id="-296" lat="14.7572882" lon="-17.4310567" />
+  <node id="-297" lat="14.7573559" lon="-17.4310480" />
+  <node id="-298" lat="14.7574749" lon="-17.4310340" />
+  <node id="-299" lat="14.7575354" lon="-17.4310374" />
+  <node id="-300" lat="14.7578769" lon="-17.4310719" />
+  <node id="-301" lat="14.7582250" lon="-17.4311409" />
+  <node id="-302" lat="14.7585327" lon="-17.4312036" />
+  <node id="-303" lat="14.7587196" lon="-17.4312419" />
+  <node id="-304" lat="14.7587372" lon="-17.4312462" />
+  <node id="-305" lat="14.7588874" lon="-17.4314962" />
+  <node id="-306" lat="14.7589442" lon="-17.4315892" />
+  <node id="-307" lat="14.7591555" lon="-17.4319350" />
+  <node id="-308" lat="14.7592192" lon="-17.4320393" />
+  <node id="-309" lat="14.7593916" lon="-17.4323161" />
+  <node id="-310" lat="14.7597129" lon="-17.4328319" />
+  <node id="-311" lat="14.7598724" lon="-17.4331106" />
+  <node id="-312" lat="14.7599708" lon="-17.4332817" />
+  <node id="-313" lat="14.7600154" lon="-17.4333592" />
+  <node id="-314" lat="14.7599186" lon="-17.4338329" />
+  <node id="-315" lat="14.7598942" lon="-17.4339525" />
+  <node id="-316" lat="14.7597649" lon="-17.4345850" />
+  <node id="-317" lat="14.7596985" lon="-17.4349098" />
+  <node id="-318" lat="14.7596354" lon="-17.4352184" />
+  <node id="-319" lat="14.7596165" lon="-17.4353109" />
+  <node id="-320" lat="14.7594278" lon="-17.4362339" />
+  <way id="-1">
+    <nd ref="-1" />
+    <nd ref="-2" />
+    <nd ref="-3" />
+    <nd ref="-4" />
+    <nd ref="-5" />
+    <nd ref="-6" />
+    <nd ref="-7" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-2">
+    <nd ref="-7" />
+    <nd ref="-8" />
+    <nd ref="-9" />
+    <nd ref="-10" />
+    <nd ref="-11" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-3">
+    <nd ref="-11" />
+    <nd ref="-12" />
+    <nd ref="-13" />
+    <nd ref="-14" />
+    <nd ref="-15" />
+    <nd ref="-16" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-4">
+    <nd ref="-16" />
+    <nd ref="-17" />
+    <nd ref="-18" />
+    <nd ref="-19" />
+    <nd ref="-20" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-5">
+    <nd ref="-20" />
+    <nd ref="-21" />
+    <nd ref="-22" />
+    <tag k="name" v="Rue PA8-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-6">
+    <nd ref="-22" />
+    <nd ref="-23" />
+    <nd ref="-24" />
+    <nd ref="-25" />
+    <nd ref="-26" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-7">
+    <nd ref="-26" />
+    <nd ref="-27" />
+    <nd ref="-28" />
+    <nd ref="-29" />
+    <nd ref="-30" />
+    <nd ref="-31" />
+    <nd ref="-32" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-8">
+    <nd ref="-32" />
+    <nd ref="-33" />
+    <nd ref="-34" />
+    <nd ref="-35" />
+    <nd ref="-36" />
+    <nd ref="-37" />
+    <nd ref="-38" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-9">
+    <nd ref="-38" />
+    <nd ref="-39" />
+    <nd ref="-40" />
+    <nd ref="-1" />
+    <tag k="name" v="Rue PA14-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 14" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-10">
+    <nd ref="-41" />
+    <nd ref="-42" />
+    <nd ref="-43" />
+    <nd ref="-44" />
+    <nd ref="-45" />
+    <tag k="name" v="Rue PA14-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-11">
+    <nd ref="-45" />
+    <nd ref="-46" />
+    <nd ref="-47" />
+    <tag k="name" v="Rue PA14-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-12">
+    <nd ref="-47" />
+    <nd ref="-48" />
+    <nd ref="-49" />
+    <nd ref="-50" />
+    <nd ref="-51" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-13">
+    <nd ref="-51" />
+    <nd ref="-52" />
+    <nd ref="-53" />
+    <nd ref="-54" />
+    <nd ref="-55" />
+    <nd ref="-56" />
+    <nd ref="-57" />
+    <nd ref="-58" />
+    <tag k="name" v="Rue PA21-23" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-14">
+    <nd ref="-58" />
+    <nd ref="-59" />
+    <nd ref="-60" />
+    <nd ref="-61" />
+    <nd ref="-62" />
+    <tag k="name" v="Rue PA22-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-15">
+    <nd ref="-62" />
+    <nd ref="-63" />
+    <nd ref="-64" />
+    <tag k="name" v="Rue PA22-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-16">
+    <nd ref="-64" />
+    <nd ref="-65" />
+    <nd ref="-66" />
+    <nd ref="-67" />
+    <tag k="name" v="Rue ZGM-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-17">
+    <nd ref="-67" />
+    <nd ref="-68" />
+    <nd ref="-69" />
+    <nd ref="-70" />
+    <nd ref="-71" />
+    <nd ref="-72" />
+    <nd ref="-73" />
+    <nd ref="-74" />
+    <nd ref="-75" />
+    <nd ref="-76" />
+    <nd ref="-77" />
+    <tag k="name" v="Rue ZGM-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-18">
+    <nd ref="-77" />
+    <nd ref="-78" />
+    <nd ref="-79" />
+    <nd ref="-80" />
+    <nd ref="-81" />
+    <nd ref="-82" />
+    <nd ref="-83" />
+    <tag k="name" v="Rue ZGM-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-19">
+    <nd ref="-83" />
+    <nd ref="-84" />
+    <nd ref="-85" />
+    <nd ref="-86" />
+    <nd ref="-87" />
+    <nd ref="-88" />
+    <nd ref="-89" />
+    <nd ref="-90" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-20">
+    <nd ref="-90" />
+    <nd ref="-91" />
+    <nd ref="-92" />
+    <nd ref="-93" />
+    <nd ref="-94" />
+    <nd ref="-95" />
+    <nd ref="-96" />
+    <nd ref="-97" />
+    <nd ref="-41" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 22" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-21">
+    <nd ref="-98" />
+    <nd ref="-99" />
+    <nd ref="-100" />
+    <nd ref="-101" />
+    <nd ref="-102" />
+    <nd ref="-103" />
+    <nd ref="-104" />
+    <nd ref="-105" />
+    <nd ref="-106" />
+    <tag k="name" v="Rue PA8-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-22">
+    <nd ref="-106" />
+    <nd ref="-107" />
+    <nd ref="-108" />
+    <nd ref="-109" />
+    <nd ref="-110" />
+    <nd ref="-111" />
+    <nd ref="-112" />
+    <tag k="name" v="Rue PA11-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-23">
+    <nd ref="-112" />
+    <nd ref="-113" />
+    <nd ref="-114" />
+    <nd ref="-115" />
+    <nd ref="-116" />
+    <nd ref="-117" />
+    <tag k="name" v="Rue Serigne Abdou Aziz Sy" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-24">
+    <nd ref="-117" />
+    <nd ref="-118" />
+    <nd ref="-119" />
+    <nd ref="-120" />
+    <nd ref="-121" />
+    <tag k="name" v="Rue Serigne Abdou Aziz Sy" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-25">
+    <nd ref="-121" />
+    <nd ref="-122" />
+    <nd ref="-123" />
+    <nd ref="-124" />
+    <nd ref="-125" />
+    <nd ref="-126" />
+    <nd ref="-127" />
+    <tag k="name" v="Rue Cheikh Dethialaw Seck" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-26">
+    <nd ref="-127" />
+    <nd ref="-128" />
+    <nd ref="-129" />
+    <nd ref="-130" />
+    <nd ref="-131" />
+    <nd ref="-132" />
+    <tag k="name" v="Rue Cheikh Dethialaw Seck" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-27">
+    <nd ref="-132" />
+    <nd ref="-133" />
+    <nd ref="-134" />
+    <tag k="name" v="Rue Cheikh Dethialaw Seck" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-28">
+    <nd ref="-134" />
+    <nd ref="-135" />
+    <nd ref="-136" />
+    <nd ref="-137" />
+    <nd ref="-138" />
+    <nd ref="-139" />
+    <nd ref="-140" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-29">
+    <nd ref="-140" />
+    <nd ref="-141" />
+    <nd ref="-142" />
+    <nd ref="-98" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 13" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-30">
+    <nd ref="-143" />
+    <nd ref="-144" />
+    <nd ref="-145" />
+    <nd ref="-146" />
+    <tag k="name" v="Rue Cheikh Dethialaw Seck" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-31">
+    <nd ref="-146" />
+    <nd ref="-147" />
+    <nd ref="-148" />
+    <nd ref="-149" />
+    <nd ref="-150" />
+    <tag k="name" v="Rue PA18-10" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-32">
+    <nd ref="-150" />
+    <nd ref="-151" />
+    <nd ref="-152" />
+    <tag k="name" v="Rue Cheikh Dethialaw Seck" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-33">
+    <nd ref="-152" />
+    <nd ref="-153" />
+    <nd ref="-154" />
+    <nd ref="-155" />
+    <nd ref="-156" />
+    <nd ref="-157" />
+    <nd ref="-158" />
+    <nd ref="-159" />
+    <tag k="name" v="Rue Serigne Abdou Aziz Sy" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-34">
+    <nd ref="-159" />
+    <nd ref="-160" />
+    <nd ref="-161" />
+    <nd ref="-162" />
+    <nd ref="-163" />
+    <nd ref="-164" />
+    <nd ref="-165" />
+    <nd ref="-166" />
+    <tag k="name" v="Rue Serigne Abdou Aziz Sy" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-35">
+    <nd ref="-166" />
+    <nd ref="-167" />
+    <nd ref="-168" />
+    <nd ref="-169" />
+    <nd ref="-170" />
+    <tag k="name" v="Rue PA18-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-36">
+    <nd ref="-170" />
+    <nd ref="-171" />
+    <nd ref="-172" />
+    <nd ref="-173" />
+    <nd ref="-174" />
+    <tag k="name" v="Rue PA18-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-37">
+    <nd ref="-174" />
+    <nd ref="-175" />
+    <nd ref="-176" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-38">
+    <nd ref="-176" />
+    <nd ref="-177" />
+    <nd ref="-178" />
+    <nd ref="-179" />
+    <nd ref="-180" />
+    <nd ref="-181" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-39">
+    <nd ref="-181" />
+    <nd ref="-182" />
+    <nd ref="-183" />
+    <nd ref="-184" />
+    <nd ref="-185" />
+    <nd ref="-143" />
+    <tag k="name" v="Rue PA14-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 18" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-40">
+    <nd ref="-186" />
+    <nd ref="-187" />
+    <nd ref="-188" />
+    <nd ref="-189" />
+    <nd ref="-190" />
+    <nd ref="-191" />
+    <nd ref="-192" />
+    <nd ref="-193" />
+    <nd ref="-194" />
+    <nd ref="-195" />
+    <nd ref="-196" />
+    <tag k="name" v="Rue PA8-27" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-41">
+    <nd ref="-196" />
+    <nd ref="-197" />
+    <nd ref="-198" />
+    <nd ref="-199" />
+    <tag k="name" v="Rue PA8-27" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-42">
+    <nd ref="-199" />
+    <nd ref="-200" />
+    <nd ref="-201" />
+    <nd ref="-202" />
+    <nd ref="-203" />
+    <nd ref="-204" />
+    <nd ref="-205" />
+    <tag k="name" v="Rue PA8-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-43">
+    <nd ref="-205" />
+    <nd ref="-206" />
+    <nd ref="-207" />
+    <nd ref="-208" />
+    <nd ref="-209" />
+    <nd ref="-210" />
+    <tag k="name" v="Rue PA8-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-44">
+    <nd ref="-210" />
+    <nd ref="-211" />
+    <nd ref="-212" />
+    <nd ref="-213" />
+    <tag k="name" v="Rue PA8-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-45">
+    <nd ref="-213" />
+    <nd ref="-214" />
+    <nd ref="-215" />
+    <nd ref="-216" />
+    <nd ref="-217" />
+    <nd ref="-218" />
+    <nd ref="-219" />
+    <nd ref="-220" />
+    <nd ref="-221" />
+    <nd ref="-222" />
+    <tag k="name" v="Rue PA8-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-46">
+    <nd ref="-222" />
+    <nd ref="-223" />
+    <nd ref="-224" />
+    <nd ref="-225" />
+    <tag k="name" v="Rue PA8-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-47">
+    <nd ref="-225" />
+    <nd ref="-226" />
+    <nd ref="-227" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-48">
+    <nd ref="-227" />
+    <nd ref="-228" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-49">
+    <nd ref="-228" />
+    <nd ref="-229" />
+    <nd ref="-230" />
+    <nd ref="-231" />
+    <nd ref="-232" />
+    <nd ref="-233" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-50">
+    <nd ref="-233" />
+    <nd ref="-234" />
+    <nd ref="-235" />
+    <nd ref="-236" />
+    <nd ref="-237" />
+    <nd ref="-238" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-51">
+    <nd ref="-238" />
+    <nd ref="-239" />
+    <nd ref="-240" />
+    <nd ref="-241" />
+    <nd ref="-242" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-52">
+    <nd ref="-242" />
+    <nd ref="-243" />
+    <nd ref="-244" />
+    <tag k="name" v="Rue PO-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-53">
+    <nd ref="-244" />
+    <nd ref="-245" />
+    <nd ref="-246" />
+    <nd ref="-247" />
+    <nd ref="-248" />
+    <nd ref="-249" />
+    <tag k="name" v="Boulevard El Hadji Ibrahima Niasse" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-54">
+    <nd ref="-249" />
+    <nd ref="-250" />
+    <nd ref="-251" />
+    <tag k="name" v="Allées Seydina Limamoulaye" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-55">
+    <nd ref="-251" />
+    <nd ref="-252" />
+    <nd ref="-253" />
+    <nd ref="-254" />
+    <nd ref="-255" />
+    <nd ref="-256" />
+    <nd ref="-257" />
+    <nd ref="-258" />
+    <nd ref="-259" />
+    <tag k="name" v="Allées Seydina Limamoulaye" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-56">
+    <nd ref="-259" />
+    <nd ref="-260" />
+    <nd ref="-261" />
+    <nd ref="-262" />
+    <nd ref="-263" />
+    <tag k="name" v="Rue PA8-22" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-57">
+    <nd ref="-263" />
+    <nd ref="-264" />
+    <nd ref="-265" />
+    <nd ref="-186" />
+    <tag k="name" v="Rue PA11-04" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 8" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-58">
+    <nd ref="-266" />
+    <nd ref="-267" />
+    <nd ref="-268" />
+    <tag k="name" v="Rue PA11-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-59">
+    <nd ref="-268" />
+    <nd ref="-269" />
+    <nd ref="-270" />
+    <nd ref="-271" />
+    <nd ref="-272" />
+    <nd ref="-273" />
+    <nd ref="-274" />
+    <nd ref="-275" />
+    <tag k="name" v="Rue PA11-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-60">
+    <nd ref="-275" />
+    <nd ref="-276" />
+    <nd ref="-277" />
+    <nd ref="-278" />
+    <tag k="name" v="Rue PA8-01" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-61">
+    <nd ref="-278" />
+    <nd ref="-279" />
+    <nd ref="-280" />
+    <nd ref="-281" />
+    <nd ref="-282" />
+    <tag k="name" v="Rue PA8-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-62">
+    <nd ref="-282" />
+    <nd ref="-283" />
+    <nd ref="-284" />
+    <nd ref="-285" />
+    <nd ref="-286" />
+    <nd ref="-287" />
+    <nd ref="-288" />
+    <tag k="name" v="Rue PA8-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-63">
+    <nd ref="-288" />
+    <nd ref="-289" />
+    <nd ref="-290" />
+    <nd ref="-291" />
+    <tag k="name" v="Rue PA8-02" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-64">
+    <nd ref="-291" />
+    <nd ref="-292" />
+    <nd ref="-293" />
+    <nd ref="-294" />
+    <nd ref="-295" />
+    <nd ref="-296" />
+    <nd ref="-297" />
+    <nd ref="-298" />
+    <tag k="name" v="Rue PA8-27" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-65">
+    <nd ref="-298" />
+    <nd ref="-299" />
+    <nd ref="-300" />
+    <nd ref="-301" />
+    <nd ref="-302" />
+    <nd ref="-303" />
+    <nd ref="-304" />
+    <tag k="name" v="Rue PA8-27" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-66">
+    <nd ref="-304" />
+    <nd ref="-305" />
+    <nd ref="-306" />
+    <nd ref="-307" />
+    <nd ref="-308" />
+    <nd ref="-309" />
+    <nd ref="-310" />
+    <tag k="name" v="Rue PA11-04" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-67">
+    <nd ref="-310" />
+    <nd ref="-311" />
+    <nd ref="-312" />
+    <nd ref="-313" />
+    <tag k="name" v="Rue PA11-04" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-68">
+    <nd ref="-313" />
+    <nd ref="-314" />
+    <nd ref="-315" />
+    <nd ref="-316" />
+    <nd ref="-317" />
+    <nd ref="-318" />
+    <tag k="name" v="Rue Marie Immaculée" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+  <way id="-69">
+    <nd ref="-318" />
+    <nd ref="-319" />
+    <nd ref="-320" />
+    <nd ref="-266" />
+    <tag k="name" v="Rue Marie Immaculée" />
+    <tag k="highway" v="residential" />
+    <tag k="frontier:boundary" v="Unite 11" />
+    <tag k="frontier:offset" v="0.5m" />
+    <tag k="source" v="boundary_frontier_generator" />
+  </way>
+</osm>

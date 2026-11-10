@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improved OCR Test for Cadastral Maps</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+        
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .before, .after {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .before {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .after {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        
+        .improvement {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        
+        .improvement h4 {
+            color: #0066cc;
+            margin: 0 0 10px 0;
+        }
+        
+        .expected-numbers {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 5px;
+            margin: 10px 0;
+        }
+        
+        .number-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 5px;
+            text-align: center;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Improved OCR Test for Cadastral Maps</h1>
+    <p>Testing the enhanced OCR configuration specifically optimized for cadastral maps with scattered plot numbers.</p>
+
+    <div class="test-section">
+        <h2>🎯 Your Cadastral Map Analysis</h2>
+        <p>Based on your uploaded image (UNITE 15 cadastral map), here's what the improved OCR should detect:</p>
+        
+        <div class="improvement">
+            <h4>Expected Detections from Your Map:</h4>
+            <div class="expected-numbers">
+                <div class="number-box">1</div>
+                <div class="number-box">2</div>
+                <div class="number-box">3</div>
+                <div class="number-box">4</div>
+                <div class="number-box">5</div>
+                <div class="number-box">6</div>
+                <div class="number-box">7</div>
+                <div class="number-box">8</div>
+                <div class="number-box">9</div>
+                <div class="number-box">10</div>
+                <div class="number-box">11</div>
+                <div class="number-box">12</div>
+                <div class="number-box">13</div>
+                <div class="number-box">14</div>
+                <div class="number-box">15</div>
+                <div class="number-box">16</div>
+                <div class="number-box">17</div>
+                <div class="number-box">18</div>
+                <div class="number-box">19</div>
+                <div class="number-box">20</div>
+                <div class="number-box">21</div>
+                <div class="number-box">22</div>
+                <div class="number-box">23</div>
+                <div class="number-box">24</div>
+                <div class="number-box">25</div>
+                <div class="number-box">26</div>
+                <div class="number-box">27</div>
+                <div class="number-box">28</div>
+                <div class="number-box">29</div>
+                <div class="number-box">30</div>
+                <div class="number-box">...</div>
+                <div class="number-box">235</div>
+                <div class="number-box">236</div>
+                <div class="number-box">237</div>
+                <div class="number-box">238</div>
+                <div class="number-box">239</div>
+                <div class="number-box">240</div>
+                <div class="number-box">241</div>
+                <div class="number-box">242</div>
+            </div>
+            <p><strong>Expected Total:</strong> 200+ plot numbers should be detected</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 OCR Improvements Applied</h2>
+        
+        <div class="comparison">
+            <div class="before">
+                <h3>❌ Before (Problems)</h3>
+                <ul>
+                    <li><strong>Page Segmentation:</strong> Mode 6 (single block)</li>
+                    <li><strong>Character Set:</strong> Numbers + letters</li>
+                    <li><strong>Confidence:</strong> 25% threshold</li>
+                    <li><strong>Preprocessing:</strong> None</li>
+                    <li><strong>Filtering:</strong> Too restrictive</li>
+                    <li><strong>Result:</strong> 0 detections</li>
+                </ul>
+            </div>
+            
+            <div class="after">
+                <h3>✅ After (Improved)</h3>
+                <ul>
+                    <li><strong>Page Segmentation:</strong> Mode 11 (sparse text)</li>
+                    <li><strong>Character Set:</strong> Numbers only</li>
+                    <li><strong>Confidence:</strong> 15% threshold</li>
+                    <li><strong>Preprocessing:</strong> 2x upscale + sharpen</li>
+                    <li><strong>Filtering:</strong> Cadastral-optimized</li>
+                    <li><strong>Expected:</strong> 200+ detections</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🛠️ Key Improvements</h2>
+        
+        <div class="improvement">
+            <h4>1. Page Segmentation Mode 11 (Sparse Text)</h4>
+            <p>Perfect for cadastral maps with scattered numbers in individual plot boxes.</p>
+        </div>
+        
+        <div class="improvement">
+            <h4>2. Numbers-Only Character Set</h4>
+            <p>Eliminates letter confusion, focuses on plot numbers only.</p>
+        </div>
+        
+        <div class="improvement">
+            <h4>3. Enhanced Image Preprocessing</h4>
+            <p>2x upscaling + sharpening + contrast normalization + B&W conversion.</p>
+        </div>
+        
+        <div class="improvement">
+            <h4>4. Lower Confidence Threshold (15%)</h4>
+            <p>Captures small text that might have lower confidence scores.</p>
+        </div>
+        
+        <div class="improvement">
+            <h4>5. Cadastral-Optimized Filtering</h4>
+            <p>Accepts 1-3 digit numbers, removes only obvious non-plot text.</p>
+        </div>
+        
+        <div class="improvement">
+            <h4>6. Size-Based Noise Filtering</h4>
+            <p>Removes tiny detections that are likely image artifacts.</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🧪 Testing Instructions</h2>
+        
+        <ol>
+            <li><strong>Restart your server</strong> to load the improved OCR code</li>
+            <li><strong>Go to the main application</strong> (index.html)</li>
+            <li><strong>Upload your cadastral map</strong> again</li>
+            <li><strong>Click "Run OCR"</strong> and wait for processing</li>
+            <li><strong>Check the results</strong> - should detect many more numbers</li>
+            <li><strong>Check server console</strong> for debug information</li>
+        </ol>
+        
+        <div class="warning">
+            <strong>Important:</strong> Make sure to restart your Node.js server after the code changes!
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Expected Results</h2>
+        
+        <div class="success">
+            <h3>✅ Success Indicators:</h3>
+            <ul>
+                <li><strong>Server logs show:</strong> "Enhanced OCR completed. Found X text elements"</li>
+                <li><strong>Debug info shows:</strong> High number of detections after each filter</li>
+                <li><strong>Final result:</strong> 50-200+ house numbers detected</li>
+                <li><strong>Pins appear</strong> on the map at plot locations</li>
+                <li><strong>Status shows:</strong> "Mass OCR Complete: X house numbers added"</li>
+            </ul>
+        </div>
+        
+        <div class="error">
+            <h3>❌ If Still Not Working:</h3>
+            <ul>
+                <li>Check server console for "Enhanced OCR Debug Info"</li>
+                <li>Verify Tesseract.js is properly installed</li>
+                <li>Try lowering confidence threshold to 10</li>
+                <li>Check if Sharp image processing is working</li>
+                <li>Test with a cropped section of the image first</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 Debug Information</h2>
+        <p>Look for this information in your server console:</p>
+        
+        <div class="log">
+Enhanced OCR completed. Found X text elements
+Sample OCR detections: ["1" (45%), "2" (38%), "3" (42%), ...]
+Enhanced OCR Debug Info: {
+  totalWordsFound: 150,
+  afterConfidenceFilter: 120,
+  afterPatternFilter: 100,
+  finalHouseNumbers: 85,
+  sampleDetections: [...]
+}
+Enhanced OCR found 150 words, 85 potential house numbers
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Troubleshooting</h2>
+        
+        <h3>If you still get 0 detections:</h3>
+        <ol>
+            <li><strong>Check server restart:</strong> Make sure you restarted Node.js</li>
+            <li><strong>Check logs:</strong> Look for "Enhanced OCR" messages</li>
+            <li><strong>Test image quality:</strong> Try a clearer/higher resolution version</li>
+            <li><strong>Check dependencies:</strong> Ensure Sharp and Tesseract.js are installed</li>
+            <li><strong>Try manual test:</strong> Use a simple image with just a few clear numbers</li>
+        </ol>
+        
+        <h3>Console Commands for Testing:</h3>
+        <div class="log">
+// Test OCR endpoint directly
+fetch('/ocr', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename: 'your-cadastral-map.png' })
+})
+.then(r => r.json())
+.then(data => console.log('OCR Result:', data));
+
+// Check server health
+fetch('/health').then(r => r.json()).then(console.log);
+        </div>
+    </div>
+
+    <script>
+        console.log('🔧 Improved OCR Test Page Loaded');
+        console.log('📋 Instructions:');
+        console.log('1. Restart your server');
+        console.log('2. Upload your cadastral map');
+        console.log('3. Run OCR and check results');
+        console.log('4. Look for "Enhanced OCR" messages in server logs');
+    </script>
+</body>
+</html>

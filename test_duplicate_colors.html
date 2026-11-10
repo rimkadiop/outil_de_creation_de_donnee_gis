@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Duplicate Color Assignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .color-box {
+            display: inline-block;
+            width: 100px;
+            height: 40px;
+            margin: 5px;
+            border: 2px solid #333;
+            border-radius: 4px;
+            text-align: center;
+            line-height: 40px;
+            font-size: 12px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .group {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #3498db;
+        }
+        .group-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 4px;
+        }
+        .error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        .warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Duplicate Color Assignment Test</h1>
+        
+        <div class="test-section">
+            <h2>Test Scenario</h2>
+            <p>This test simulates the duplicate road name detection and color assignment logic.</p>
+            <button onclick="runTest()">Run Test</button>
+            <button onclick="runStressTest()">Run Stress Test (50 groups)</button>
+            <button onclick="clearResults()">Clear Results</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        // Simulate the color palette from the app
+        const duplicateColorPalette = [
+            '#9B59B6',  // Purple
+            '#E91E63',  // Pink
+            '#00BCD4',  // Cyan
+            '#FF5722',  // Deep Orange
+            '#8BC34A',  // Light Green
+            '#FFC107',  // Amber
+            '#673AB7',  // Deep Purple
+            '#FF4081',  // Hot Pink
+            '#00E5FF',  // Bright Cyan
+            '#FF6F00',  // Orange
+            '#76FF03',  // Lime
+            '#FFD600',  // Yellow
+            '#7C4DFF',  // Indigo
+            '#F50057',  // Magenta
+            '#18FFFF',  // Aqua
+            '#FF3D00',  // Red Orange
+            '#64DD17',  // Green
+            '#FFEA00',  // Bright Yellow
+            '#651FFF',  // Violet
+            '#C51162',  // Dark Pink
+            '#00B8D4',  // Teal
+            '#DD2C00',  // Dark Orange
+            '#AEEA00',  // Lime Green
+            '#FFD740',  // Gold
+            '#6200EA',  // Deep Indigo
+            '#D50000',  // Red
+            '#00ACC1',  // Dark Cyan
+            '#F57C00',  // Burnt Orange
+            '#9CCC65',  // Olive Green
+            '#FFA726'   // Light Orange
+        ];
+
+        function runTest() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<h2>Test Results</h2>';
+
+            // Test data: roads with duplicate names
+            const testRoads = [
+                { id: 1, name: 'Main Street' },
+                { id: 2, name: 'Main Street' },
+                { id: 3, name: 'Main Street' },
+                { id: 4, name: 'Oak Avenue' },
+                { id: 5, name: 'Oak Avenue' },
+                { id: 6, name: 'Pine Road' },
+                { id: 7, name: 'Pine Road' },
+                { id: 8, name: 'Elm Street' },
+                { id: 9, name: 'Maple Drive' },
+                { id: 10, name: 'Maple Drive' },
+                { id: 11, name: 'Cedar Lane' },
+                { id: 12, name: 'Cedar Lane' },
+                { id: 13, name: 'Birch Way' },
+                { id: 14, name: 'Birch Way' },
+            ];
+
+            // Detect duplicates
+            const nameCounts = new Map();
+            testRoads.forEach(road => {
+                nameCounts.set(road.name, (nameCounts.get(road.name) || 0) + 1);
+            });
+
+            const duplicates = new Map();
+            nameCounts.forEach((count, name) => {
+                if (count > 1) {
+                    duplicates.set(name, count);
+                }
+            });
+
+            resultsDiv.innerHTML += `<div class="result">Found ${duplicates.size} duplicate name groups</div>`;
+
+            // Assign colors
+            const duplicateNameColors = new Map();
+            let nextColorIndex = 0;
+
+            const sortedDuplicateNames = Array.from(duplicates.keys()).sort();
+            sortedDuplicateNames.forEach(name => {
+                const color = duplicateColorPalette[nextColorIndex];
+                duplicateNameColors.set(name, color);
+                nextColorIndex = (nextColorIndex + 1) % duplicateColorPalette.length;
+            });
+
+            // Verify uniqueness
+            const colorToNames = new Map();
+            duplicateNameColors.forEach((color, name) => {
+                if (!colorToNames.has(color)) {
+                    colorToNames.set(color, []);
+                }
+                colorToNames.get(color).push(name);
+            });
+
+            let hasConflicts = false;
+            let conflictHTML = '';
+            colorToNames.forEach((names, color) => {
+                if (names.length > 1) {
+                    hasConflicts = true;
+                    conflictHTML += `<div class="result error">⚠️ COLOR CONFLICT: ${names.length} groups share color ${color}: ${names.join(', ')}</div>`;
+                }
+            });
+
+            if (hasConflicts) {
+                resultsDiv.innerHTML += conflictHTML;
+            } else {
+                resultsDiv.innerHTML += '<div class="result">✅ All duplicate groups have unique colors</div>';
+            }
+
+            // Display color assignments
+            let groupsHTML = '<div class="test-section"><h3>Color Assignments</h3>';
+            duplicateNameColors.forEach((color, name) => {
+                const count = duplicates.get(name);
+                groupsHTML += `
+                    <div class="group">
+                        <div class="group-name">${name} (${count} roads)</div>
+                        <div class="color-box" style="background-color: ${color};">${color}</div>
+                    </div>
+                `;
+            });
+            groupsHTML += '</div>';
+            resultsDiv.innerHTML += groupsHTML;
+
+            // Display console log
+            let logHTML = '<div class="test-section"><h3>Console Log</h3><pre>';
+            logHTML += `🎨 Duplicate Detection: Found ${duplicates.size} duplicate name groups\n`;
+            duplicates.forEach((count, name) => {
+                logHTML += `  - "${name}": ${count} roads\n`;
+            });
+            logHTML += '\n🎨 Color Assignments:\n';
+            duplicateNameColors.forEach((color, name) => {
+                logHTML += `  - "${name}" → ${color}\n`;
+            });
+            logHTML += '\n✅ Verification: ';
+            logHTML += hasConflicts ? 'FAILED - Color conflicts detected!' : 'PASSED - All colors unique';
+            logHTML += '</pre></div>';
+            resultsDiv.innerHTML += logHTML;
+        }
+
+        function runStressTest() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<h2>Stress Test Results (50 Duplicate Groups)</h2>';
+
+            // Generate 50 duplicate groups
+            const testRoads = [];
+            for (let i = 1; i <= 50; i++) {
+                const name = `Street ${i}`;
+                // Each street appears 2-5 times
+                const count = 2 + Math.floor(Math.random() * 4);
+                for (let j = 0; j < count; j++) {
+                    testRoads.push({ id: testRoads.length + 1, name });
+                }
+            }
+
+            // Detect duplicates
+            const nameCounts = new Map();
+            testRoads.forEach(road => {
+                nameCounts.set(road.name, (nameCounts.get(road.name) || 0) + 1);
+            });
+
+            const duplicates = new Map();
+            nameCounts.forEach((count, name) => {
+                if (count > 1) {
+                    duplicates.set(name, count);
+                }
+            });
+
+            resultsDiv.innerHTML += `<div class="result">Generated ${testRoads.length} roads with ${duplicates.size} duplicate name groups</div>`;
+            resultsDiv.innerHTML += `<div class="result warning">⚠️ Color palette has ${duplicateColorPalette.length} colors. With ${duplicates.size} groups, colors will ${duplicates.size > duplicateColorPalette.length ? 'WRAP AROUND' : 'NOT wrap around'}.</div>`;
+
+            // Assign colors
+            const duplicateNameColors = new Map();
+            let nextColorIndex = 0;
+
+            const sortedDuplicateNames = Array.from(duplicates.keys()).sort();
+            sortedDuplicateNames.forEach(name => {
+                const color = duplicateColorPalette[nextColorIndex];
+                duplicateNameColors.set(name, color);
+                nextColorIndex = (nextColorIndex + 1) % duplicateColorPalette.length;
+            });
+
+            // Verify uniqueness
+            const colorToNames = new Map();
+            duplicateNameColors.forEach((color, name) => {
+                if (!colorToNames.has(color)) {
+                    colorToNames.set(color, []);
+                }
+                colorToNames.get(color).push(name);
+            });
+
+            let hasConflicts = false;
+            let conflictCount = 0;
+            let conflictHTML = '';
+            colorToNames.forEach((names, color) => {
+                if (names.length > 1) {
+                    hasConflicts = true;
+                    conflictCount++;
+                    conflictHTML += `<div class="result error">⚠️ COLOR CONFLICT ${conflictCount}: ${names.length} groups share ${color}: ${names.join(', ')}</div>`;
+                }
+            });
+
+            if (hasConflicts) {
+                resultsDiv.innerHTML += `<div class="result error">❌ FAILED: ${conflictCount} color conflicts detected!</div>`;
+                resultsDiv.innerHTML += conflictHTML;
+            } else {
+                resultsDiv.innerHTML += '<div class="result">✅ PASSED: All duplicate groups have unique colors</div>';
+            }
+
+            // Display summary
+            let summaryHTML = '<div class="test-section"><h3>Summary</h3><pre>';
+            summaryHTML += `Total Roads: ${testRoads.length}\n`;
+            summaryHTML += `Duplicate Groups: ${duplicates.size}\n`;
+            summaryHTML += `Available Colors: ${duplicateColorPalette.length}\n`;
+            summaryHTML += `Color Conflicts: ${conflictCount}\n`;
+            summaryHTML += `Status: ${hasConflicts ? '❌ FAILED' : '✅ PASSED'}\n`;
+            summaryHTML += '</pre></div>';
+            resultsDiv.innerHTML += summaryHTML;
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

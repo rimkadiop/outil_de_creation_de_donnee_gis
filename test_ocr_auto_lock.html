@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Auto-Lock Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+        
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        input[type="file"] {
+            margin: 10px 0;
+            padding: 5px;
+        }
+        
+        .test-result {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .step h4 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 OCR Auto-Lock Fix Test</h1>
+    <p>This test verifies that the OCR auto-lock fix is working correctly.</p>
+
+    <div class="test-section">
+        <h2>Expected Behavior After Fix</h2>
+        <div class="step">
+            <h4>Step 1: Upload Regular Image</h4>
+            <p>Upload a PNG/JPG image (not GeoTIFF). The system should show: <br>
+            <strong>"Image loaded - OCR ready! Click 'Run OCR' to detect house numbers or 'Adjust' to reposition overlay"</strong></p>
+        </div>
+        
+        <div class="step">
+            <h4>Step 2: OCR Buttons Appear</h4>
+            <p>Both "🔎 Run OCR" and "🗑️ Clear OCR" buttons should be visible immediately after upload.</p>
+        </div>
+        
+        <div class="step">
+            <h4>Step 3: Click Run OCR</h4>
+            <p>Should work immediately without any "Please lock overlay" warning. <br>
+            Should show: <strong>"Auto-locked overlay for OCR processing..."</strong></p>
+        </div>
+        
+        <div class="step">
+            <h4>Step 4: OCR Processing</h4>
+            <p>OCR should process the image and place pins without requiring manual overlay locking.</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Current Behavior</h2>
+        <p>Use the main application to test the fix:</p>
+        
+        <ol>
+            <li><strong>Go to the main application page</strong> (index.html)</li>
+            <li><strong>Upload a regular image</strong> (PNG or JPG, not TIFF)</li>
+            <li><strong>Check the status message</strong> - should mention "OCR ready"</li>
+            <li><strong>Verify OCR buttons are visible</strong></li>
+            <li><strong>Click "Run OCR"</strong> immediately</li>
+            <li><strong>Verify no lock warning appears</strong></li>
+            <li><strong>Check OCR processes successfully</strong></li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>Before vs After Comparison</h2>
+        
+        <h3>❌ Before Fix (Bad UX):</h3>
+        <div class="error">
+            <ol>
+                <li>Upload image</li>
+                <li>Status: "Click Enter Adjustment Mode to align overlay"</li>
+                <li>Click "Adjust" button</li>
+                <li>Position overlay manually</li>
+                <li>Click "Lock" button</li>
+                <li>Finally click "Run OCR"</li>
+            </ol>
+            <strong>Result: 6 steps, confusing workflow</strong>
+        </div>
+        
+        <h3>✅ After Fix (Good UX):</h3>
+        <div class="success">
+            <ol>
+                <li>Upload image</li>
+                <li>Status: "OCR ready! Click Run OCR..."</li>
+                <li>Click "Run OCR" immediately</li>
+            </ol>
+            <strong>Result: 3 steps, intuitive workflow</strong>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Technical Details</h2>
+        
+        <h3>Code Changes Made:</h3>
+        <div class="log">
+// OLD CODE (Problematic):
+if (!this.isGeoTiff && !this.overlayLocked) {
+    this.updateStatus('Please lock the overlay before running OCR for accurate pin placement', 'warning');
+    return;
+}
+
+// NEW CODE (Fixed):
+if (!this.isGeoTiff && !this.overlayLocked) {
+    console.log('Auto-locking overlay for OCR processing');
+    this.overlayLocked = true;
+    this.updateOverlayControls();
+    this.updateStatus('Auto-locked overlay for OCR processing...');
+    await new Promise(resolve => setTimeout(resolve, 100));
+}
+        </div>
+        
+        <h3>Benefits:</h3>
+        <ul>
+            <li>✅ <strong>Immediate OCR access</strong> - No manual locking required</li>
+            <li>✅ <strong>Preserved flexibility</strong> - Users can still adjust overlay if needed</li>
+            <li>✅ <strong>Better user experience</strong> - Eliminates confusing workflow</li>
+            <li>✅ <strong>Maintains accuracy</strong> - OCR still uses proper coordinate mapping</li>
+            <li>✅ <strong>Backward compatible</strong> - Doesn't break existing functionality</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>Troubleshooting</h2>
+        
+        <h3>If the fix isn't working:</h3>
+        <ol>
+            <li><strong>Clear browser cache</strong> and reload the page</li>
+            <li><strong>Check browser console</strong> for JavaScript errors</li>
+            <li><strong>Verify the code changes</strong> were applied correctly</li>
+            <li><strong>Test with a simple image</strong> (small PNG with clear numbers)</li>
+        </ol>
+        
+        <h3>Console Commands to Test:</h3>
+        <div class="log">
+// Check if fix is applied
+console.log('OCR function source:', window.app?.runOCRAndPlacePins.toString().includes('Auto-locking'));
+
+// Check overlay state
+console.log('Overlay locked:', window.app?.overlayLocked);
+console.log('Is GeoTIFF:', window.app?.isGeoTiff);
+
+// Force test OCR
+window.app?.runOCRAndPlacePins();
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Success Criteria</h2>
+        
+        <div class="success">
+            <h3>✅ Fix is working correctly if:</h3>
+            <ul>
+                <li>Upload regular image → OCR buttons appear immediately</li>
+                <li>Status shows "OCR ready!" message</li>
+                <li>Click "Run OCR" → No lock warning appears</li>
+                <li>OCR processes and places pins successfully</li>
+                <li>Adjustment mode still works for repositioning</li>
+            </ul>
+        </div>
+        
+        <div class="error">
+            <h3>❌ Fix needs more work if:</h3>
+            <ul>
+                <li>Still shows "Please lock overlay" warning</li>
+                <li>OCR buttons don't appear after upload</li>
+                <li>Status still shows old adjustment message</li>
+                <li>JavaScript errors in console</li>
+                <li>OCR fails to process</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Auto-check if we're on the right page
+        window.addEventListener('load', () => {
+            if (document.getElementById('runOcr')) {
+                console.log('✅ Main application detected - OCR buttons found');
+                document.body.innerHTML += '<div class="success" style="position: fixed; top: 10px; right: 10px; z-index: 9999; padding: 10px;">✅ Main app detected</div>';
+            } else {
+                console.log('ℹ️ This is the test page - go to main application to test the fix');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ctrl Key Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background: #e8f4ff;
+            border: 1px solid #3498db;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            margin: 5px;
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        .btn small {
+            opacity: 0.7;
+            font-size: 10px;
+            font-weight: 400;
+            margin-left: 2px;
+        }
+        .quick-mode-active {
+            cursor: copy !important;
+        }
+        kbd {
+            background: #f1f1f1;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            padding: 2px 4px;
+            font-size: 12px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Ctrl Key Quick Pin Mode Test</h1>
+        <p>This test verifies that the Ctrl key properly toggles Quick Pin mode.</p>
+        
+        <div class="status" id="status">
+            Ready - Press Ctrl key to toggle Quick Pin mode
+        </div>
+        
+        <button id="toggleQuickMode" class="btn btn-secondary">⚡ Quick Pin <small>(Ctrl)</small></button>
+        
+        <!-- Simulate map container -->
+        <div id="mapSimulator" style="width: 100%; height: 200px; background: #e8f4ff; border: 2px solid #3498db; margin: 20px 0; display: flex; align-items: center; justify-content: center; cursor: pointer;" tabindex="0">
+            <p>🗺️ Click here to simulate map focus, then press Ctrl</p>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <h3>Test Instructions:</h3>
+            <ol>
+                <li>Press the <kbd>Ctrl</kbd> key (standalone) to activate Quick Pin mode</li>
+                <li>The button should turn green and show "Quick Pin mode active"</li>
+                <li>Press <kbd>Ctrl</kbd> again to deactivate</li>
+                <li>The button should turn gray and show "Quick Pin mode deactivated"</li>
+                <li>Also test <kbd>Ctrl+Q</kbd> as an alternative shortcut</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <h3>Current State:</h3>
+            <p>Quick Mode: <span id="quickModeState">false</span></p>
+            <p>Last Key Pressed: <span id="lastKey">none</span></p>
+            <p>Ctrl Key Held: <span id="ctrlHeld">false</span></p>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <h3>Available Shortcuts:</h3>
+            <ul>
+                <li><kbd>Ctrl</kbd> (standalone) - Toggle Quick Pin mode</li>
+                <li><kbd>Ctrl+Q</kbd> - Toggle Quick Pin mode</li>
+                <li>Click button - Toggle Quick Pin mode</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Simulate the relevant parts of the cadastral app for testing
+        class TestApp {
+            constructor() {
+                this.quickMode = false;
+                this.setupEventListeners();
+                this.updateUI();
+            }
+            
+            setupEventListeners() {
+                // Multiple listeners to simulate the real app
+                document.addEventListener('keydown', (ev) => this.handleKeyboard({ originalEvent: ev }), true);
+                document.addEventListener('keyup', (ev) => this.handleKeyboardUp({ originalEvent: ev }), true);
+                window.addEventListener('keydown', (ev) => this.handleKeyboard({ originalEvent: ev }), true);
+                window.addEventListener('keyup', (ev) => this.handleKeyboardUp({ originalEvent: ev }), true);
+                document.body.addEventListener('keydown', (ev) => this.handleKeyboard({ originalEvent: ev }), true);
+                document.body.addEventListener('keyup', (ev) => this.handleKeyboardUp({ originalEvent: ev }), true);
+                
+                // Button click
+                document.getElementById('toggleQuickMode').addEventListener('click', () => {
+                    this.toggleQuickMode();
+                });
+                
+                // Map simulator focus
+                const mapSim = document.getElementById('mapSimulator');
+                mapSim.addEventListener('click', () => {
+                    mapSim.focus();
+                    this.updateStatus('Map simulator focused - Now press Ctrl key');
+                });
+                
+                // Initialize event tracking
+                this.lastKeyboardEvent = null;
+                this.lastKeyboardUpEvent = null;
+            }
+            
+            handleKeyboard(e) {
+                // Prevent duplicate events from multiple listeners
+                const eventKey = `${e.originalEvent.type}-${e.originalEvent.key}-${e.originalEvent.timeStamp}`;
+                if (this.lastKeyboardEvent === eventKey) {
+                    return; // Already handled this exact event
+                }
+                this.lastKeyboardEvent = eventKey;
+                
+                document.getElementById('lastKey').textContent = e.originalEvent.key;
+                document.getElementById('ctrlHeld').textContent = e.originalEvent.ctrlKey;
+                
+                // Ctrl key combinations
+                if (e.originalEvent.ctrlKey) {
+                    switch (e.originalEvent.key) {
+                        case 'q':
+                            e.originalEvent.preventDefault();
+                            this.toggleQuickMode();
+                            this.updateStatus('⚡ Quick Pin mode toggled with Ctrl+Q');
+                            break;
+                    }
+                }
+                
+                // Standalone Ctrl key toggles Quick Pin mode (when pressed alone)
+                if (e.originalEvent.key === 'Control' && !e.originalEvent.altKey && !e.originalEvent.shiftKey) {
+                    e.originalEvent.preventDefault();
+                    const wasQuickMode = this.quickMode;
+                    this.toggleQuickMode();
+                    
+                    // Provide immediate feedback
+                    if (!wasQuickMode && this.quickMode) {
+                        this.updateStatus('⚡ Quick Pin mode activated with Ctrl key - Click to place numbered pins');
+                    } else if (wasQuickMode && !this.quickMode) {
+                        this.updateStatus('Quick Pin mode deactivated - Press Ctrl again to reactivate');
+                    }
+                    return;
+                }
+            }
+            
+            handleKeyboardUp(e) {
+                // Prevent duplicate events from multiple listeners
+                const eventKey = `${e.originalEvent.type}-${e.originalEvent.key}-${e.originalEvent.timeStamp}`;
+                if (this.lastKeyboardUpEvent === eventKey) {
+                    return; // Already handled this exact event
+                }
+                this.lastKeyboardUpEvent = eventKey;
+                
+                document.getElementById('ctrlHeld').textContent = e.originalEvent.ctrlKey;
+                
+                // Handle Ctrl key release - provide visual feedback
+                if (e.originalEvent.key === 'Control') {
+                    // Update status to show Ctrl key functionality
+                    if (this.quickMode) {
+                        this.updateStatus('Quick Pin mode active - Click to place numbered pins rapidly');
+                    } else {
+                        this.updateStatus('Quick Pin mode deactivated - Press Ctrl again to reactivate');
+                    }
+                }
+            }
+            
+            toggleQuickMode() {
+                this.quickMode = !this.quickMode;
+                this.updateUI();
+                
+                if (this.quickMode) {
+                    this.updateStatus('⚡ Quick Pin mode activated - Ready for rapid pin placement');
+                } else {
+                    this.updateStatus('Quick Pin mode deactivated - Normal mode active');
+                }
+            }
+            
+            updateUI() {
+                const quickButton = document.getElementById('toggleQuickMode');
+                const body = document.body;
+                
+                if (this.quickMode) {
+                    quickButton.innerHTML = '⚡ Quick Pin <small>(Ctrl)</small>';
+                    quickButton.classList.remove('btn-secondary');
+                    quickButton.classList.add('btn-success');
+                    body.classList.add('quick-mode-active');
+                } else {
+                    quickButton.innerHTML = '⚡ Quick Pin <small>(Ctrl)</small>';
+                    quickButton.classList.remove('btn-success');
+                    quickButton.classList.add('btn-secondary');
+                    body.classList.remove('quick-mode-active');
+                }
+                
+                document.getElementById('quickModeState').textContent = this.quickMode;
+            }
+            
+            updateStatus(message) {
+                document.getElementById('status').textContent = message;
+            }
+        }
+        
+        // Initialize the test app
+        const testApp = new TestApp();
+    </script>
+</body>
+</html>

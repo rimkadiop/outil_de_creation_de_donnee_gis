@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Format Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .code-block {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            border-left: 4px solid #007bff;
+            white-space: pre-wrap;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.before {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.after {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>📄 CSV Format Fix - Quote Removal</h1>
+        
+        <div class="section">
+            <h3>🚨 Problem Identified</h3>
+            <div class="status before">
+                ❌ BEFORE: All fields were wrapped in quotes, making the CSV hard to read
+            </div>
+            
+            <h4>Old Format (with unwanted quotes):</h4>
+            <div class="code-block">"House Name","Coordinates","Street Name","Commune","District"
+"964","14.705679, -17.453461","Rue GD-31","MEDINA","PLATEAU"</div>
+        </div>
+
+        <div class="section">
+            <h3>✅ Solution Applied</h3>
+            <div class="status after">
+                ✅ AFTER: Only coordinates have quotes, all other fields are clean
+            </div>
+            
+            <h4>New Format (clean, matching your example):</h4>
+            <div class="code-block">House Name,Coordinates,Street Name,commune,subdivision
+634A,"14.711801, -17.454478",Allées Cheikh Sidaty Aidara,Grand Dakar,Niary Tally
+634B,"14.711738, -17.454609",Rue GD-08,Grand Dakar,Niary Tally
+635,"14.711417, -17.454859",Rue GD-08,Grand Dakar,Niary Tally</div>
+        </div>
+
+        <div class="section">
+            <h3>🔧 Changes Made</h3>
+            
+            <h4>1. Header Row (no quotes anywhere):</h4>
+            <div class="code-block">// OLD
+csvContent += `,"${column.name.replace(/"/g, '')}"`;
+
+// NEW  
+csvContent += `,${column.name.replace(/"/g, '').replace(/,/g, '')}`;</div>
+            
+            <h4>2. Data Rows (quotes only on coordinates):</h4>
+            <div class="code-block">// OLD
+csvContent += `"${name}","${house.lat.toFixed(6)}, ${house.lng.toFixed(6)}"`;
+csvContent += `,"${streetName}"`;
+csvContent += `,"${value}"`;
+
+// NEW
+csvContent += `${name},"${house.lat.toFixed(6)}, ${house.lng.toFixed(6)}"`;
+csvContent += `,${streetName}`;
+csvContent += `,${value}`;</div>
+            
+            <h4>3. Added Comma Protection:</h4>
+            <div class="code-block">// Removes both quotes and commas from field values to prevent CSV corruption
+.replace(/"/g, '').replace(/,/g, '')</div>
+        </div>
+
+        <div class="section">
+            <h3>📊 Export Functions Updated</h3>
+            <ul>
+                <li>✅ <strong>downloadCSV()</strong> - Main CSV export function</li>
+                <li>✅ <strong>downloadSelectedPinsAsCSV()</strong> - Selected pins export</li>
+                <li>✅ <strong>Custom Columns Support</strong> - Added to selected pins export</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>🎯 Expected Results</h3>
+            <p>Your next CSV export will have this clean format:</p>
+            
+            <div class="status success">
+                <strong>✅ Headers:</strong> No quotes, clean column names<br>
+                <strong>✅ Coordinates:</strong> Quoted to keep lat/lng together<br>
+                <strong>✅ All Other Fields:</strong> No quotes, clean values<br>
+                <strong>✅ Custom Columns:</strong> Included without quotes
+            </div>
+            
+            <h4>Sample Output:</h4>
+            <div class="code-block">House Name,Coordinates,Street Name,Commune,District
+964,"14.705679, -17.453461",Rue GD-31,MEDINA,PLATEAU
+963,"14.705825, -17.453502",Rue GD-46,MEDINA,PLATEAU</div>
+        </div>
+
+        <div class="section">
+            <h3>🔍 Testing Instructions</h3>
+            <ol>
+                <li>Go back to your main application</li>
+                <li>Add some custom columns (Commune, District, etc.)</li>
+                <li>Set some values in the custom columns</li>
+                <li>Export CSV using the export button</li>
+                <li>Open the downloaded CSV file</li>
+                <li>Verify the format matches the clean example above</li>
+            </ol>
+        </div>
+
+        <p style="text-align: center; margin-top: 30px; color: #666;">
+            <a href="index.html" style="color: #007bff; text-decoration: none; font-weight: bold;">
+                ← Back to Cadastral Mapping App
+            </a>
+        </p>
+    </div>
+</body>
+</html>

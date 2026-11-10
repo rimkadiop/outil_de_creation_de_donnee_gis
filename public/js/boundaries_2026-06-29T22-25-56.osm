@@ -1,0 +1,360 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="cadastral-mapping-boundary-manager">
+  <node id="-1" lat="14.71222954311" lon="-17.44969546795" version="1" />
+  <node id="-2" lat="14.71222954311" lon="-17.44971683691" version="1" />
+  <node id="-3" lat="14.71223974479" lon="-17.45149428452" version="1" />
+  <node id="-4" lat="14.7129152592" lon="-17.45150455644" version="1" />
+  <node id="-5" lat="14.71452955235" lon="-17.45155224814" version="1" />
+  <node id="-6" lat="14.71537678891" lon="-17.44977888342" version="1" />
+  <node id="-7" lat="14.71538144052" lon="-17.44976881039" version="1" />
+  <node id="-8" lat="14.71530113593" lon="-17.4497705698" version="1" />
+  <node id="-9" lat="14.71530109684" lon="-17.44976949102" version="1" />
+  <node id="-10" lat="14.71486010313" lon="-17.449786378" version="1" />
+  <node id="-11" lat="14.71238807358" lon="-17.44968972401" version="1" />
+  <node id="-12" lat="14.71232034251" lon="-17.44969278574" version="1" />
+  <node id="-13" lat="14.71222954311" lon="-17.44969546795" version="1" />
+  <way id="19808271" version="1">
+    <nd ref="-1" />
+    <nd ref="-2" />
+    <nd ref="-3" />
+    <nd ref="-4" />
+    <nd ref="-5" />
+    <nd ref="-6" />
+    <nd ref="-7" />
+    <nd ref="-8" />
+    <nd ref="-9" />
+    <nd ref="-10" />
+    <nd ref="-11" />
+    <nd ref="-12" />
+    <nd ref="-13" />
+    <nd ref="-1" />
+    <tag k="name" v="touba biscuiterie" />
+    <tag k="place" v="neighbourhood" />
+  </way>
+  <node id="-14" lat="14.70885826457" lon="-17.45156362653" version="1" />
+  <node id="-15" lat="14.70885818023" lon="-17.45156400027" version="1" />
+  <node id="-16" lat="14.70791050017" lon="-17.45134153765" version="1" />
+  <node id="-17" lat="14.70635667933" lon="-17.45089168095" version="1" />
+  <node id="-18" lat="14.70611952288" lon="-17.45069977295" version="1" />
+  <node id="-19" lat="14.70491774455" lon="-17.44987847417" version="1" />
+  <node id="-20" lat="14.7055953451" lon="-17.44786752181" version="1" />
+  <node id="-21" lat="14.70562962311" lon="-17.44787827134" version="1" />
+  <node id="-22" lat="14.70562978515" lon="-17.44787816803" version="1" />
+  <node id="-23" lat="14.70578433341" lon="-17.44813781432" version="1" />
+  <node id="-24" lat="14.70644693243" lon="-17.44868800436" version="1" />
+  <node id="-25" lat="14.70693242461" lon="-17.44901723159" version="1" />
+  <node id="-26" lat="14.7081558553" lon="-17.44948012209" version="1" />
+  <node id="-27" lat="14.70855240822" lon="-17.44955564618" version="1" />
+  <node id="-28" lat="14.7088701264" lon="-17.44960411087" version="1" />
+  <node id="-29" lat="14.70916212776" lon="-17.4496256748" version="1" />
+  <node id="-30" lat="14.70947738508" lon="-17.44963093189" version="1" />
+  <node id="-31" lat="14.70895555114" lon="-17.45132088661" version="1" />
+  <way id="268103957" version="1">
+    <nd ref="-14" />
+    <nd ref="-15" />
+    <nd ref="-16" />
+    <nd ref="-17" />
+    <nd ref="-18" />
+    <nd ref="-19" />
+    <nd ref="-20" />
+    <nd ref="-21" />
+    <nd ref="-22" />
+    <nd ref="-23" />
+    <nd ref="-24" />
+    <nd ref="-25" />
+    <nd ref="-26" />
+    <nd ref="-27" />
+    <nd ref="-28" />
+    <nd ref="-29" />
+    <nd ref="-30" />
+    <nd ref="-31" />
+    <nd ref="-14" />
+    <tag k="name" v="cite ndar" />
+    <tag k="place" v="neighbourhood" />
+  </way>
+  <node id="-32" lat="14.71546716674" lon="-17.4495613575" version="1" />
+  <node id="-33" lat="14.7154126879" lon="-17.44948893785" version="1" />
+  <node id="-34" lat="14.71479007154" lon="-17.44626089931" version="1" />
+  <node id="-35" lat="14.71479004485" lon="-17.44626067384" version="1" />
+  <node id="-36" lat="14.71710072966" lon="-17.44610341532" version="1" />
+  <node id="-37" lat="14.7155140657" lon="-17.44953932455" version="1" />
+  <node id="-38" lat="14.71549181193" lon="-17.44957342744" version="1" />
+  <node id="-39" lat="14.71546716674" lon="-17.4495613575" version="1" />
+  <way id="373936342" version="1">
+    <nd ref="-32" />
+    <nd ref="-33" />
+    <nd ref="-34" />
+    <nd ref="-35" />
+    <nd ref="-36" />
+    <nd ref="-37" />
+    <nd ref="-38" />
+    <nd ref="-39" />
+    <nd ref="-32" />
+    <tag k="name" v="biscuiterie 3" />
+    <tag k="place" v="neighbourhood" />
+  </way>
+  <node id="-40" lat="14.71542047059" lon="-17.44973301888" version="1" />
+  <node id="-41" lat="14.71520255507" lon="-17.44847774506" version="1" />
+  <node id="-42" lat="14.71372643116" lon="-17.44846433401" version="1" />
+  <node id="-43" lat="14.71275877334" lon="-17.44842946529" version="1" />
+  <node id="-44" lat="14.71194157907" lon="-17.44840532541" version="1" />
+  <node id="-45" lat="14.71221900162" lon="-17.44959656723" version="1" />
+  <node id="-46" lat="14.71221900162" lon="-17.4496512115" version="1" />
+  <node id="-47" lat="14.71486011597" lon="-17.44975447655" version="1" />
+  <node id="-48" lat="14.71542047059" lon="-17.44973301888" version="1" />
+  <way id="393706563" version="1">
+    <nd ref="-40" />
+    <nd ref="-41" />
+    <nd ref="-42" />
+    <nd ref="-43" />
+    <nd ref="-44" />
+    <nd ref="-45" />
+    <nd ref="-46" />
+    <nd ref="-47" />
+    <nd ref="-48" />
+    <nd ref="-40" />
+    <tag k="name" v="potou" />
+    <tag k="place" v="neighbourhood" />
+  </way>
+  <node id="-49" lat="14.7094847893" lon="-17.44960963726" version="1" />
+  <node id="-50" lat="14.71000883759" lon="-17.44662702084" version="1" />
+  <node id="-51" lat="14.70658952954" lon="-17.44693815708" version="1" />
+  <node id="-52" lat="14.70480461908" lon="-17.44693279266" version="1" />
+  <node id="-53" lat="14.70563481181" lon="-17.44784474373" version="1" />
+  <node id="-54" lat="14.70580084997" lon="-17.44812369347" version="1" />
+  <node id="-55" lat="14.7064598127" lon="-17.44867086411" version="1" />
+  <node id="-56" lat="14.70694235895" lon="-17.44899809361" version="1" />
+  <node id="-57" lat="14.70816169149" lon="-17.44945943356" version="1" />
+  <node id="-58" lat="14.70855602736" lon="-17.44953453541" version="1" />
+  <node id="-59" lat="14.70887253327" lon="-17.44958281517" version="1" />
+  <node id="-60" lat="14.70916309567" lon="-17.44960427284" version="1" />
+  <way id="512650508" version="1">
+    <nd ref="-49" />
+    <nd ref="-50" />
+    <nd ref="-51" />
+    <nd ref="-52" />
+    <nd ref="-53" />
+    <nd ref="-54" />
+    <nd ref="-55" />
+    <nd ref="-56" />
+    <nd ref="-57" />
+    <nd ref="-58" />
+    <nd ref="-59" />
+    <nd ref="-60" />
+    <nd ref="-49" />
+    <tag k="name" v="ouagou niaye 2" />
+    <tag k="place" v="neighbourhood" />
+  </way>
+  <node id="-61" lat="14.71214912076" lon="-17.44964450598" version="1" />
+  <node id="-62" lat="14.711813757" lon="-17.44825199892" version="1" />
+  <node id="-63" lat="14.71142351493" lon="-17.44653175632" version="1" />
+  <node id="-64" lat="14.71004147399" lon="-17.44661993614" version="1" />
+  <node id="-65" lat="14.71002180907" lon="-17.44664847851" version="1" />
+  <node id="-66" lat="14.709569756" lon="-17.44915369341" version="1" />
+  <node id="-67" lat="14.70949646366" lon="-17.44960896671" version="1" />
+  <node id="-68" lat="14.71214912076" lon="-17.44964450598" version="1" />
+  <way id="681767275" version="1">
+    <nd ref="-61" />
+    <nd ref="-62" />
+    <nd ref="-63" />
+    <nd ref="-64" />
+    <nd ref="-65" />
+    <nd ref="-66" />
+    <nd ref="-67" />
+    <nd ref="-68" />
+    <nd ref="-61" />
+    <tag k="name" v="ouagou niaye 1" />
+    <tag k="place" v="neighbourhood" />
+  </way>
+  <node id="-69" lat="14.71215949784" lon="-17.44967669249" version="1" />
+  <node id="-70" lat="14.71214926392" lon="-17.45154441631" version="1" />
+  <node id="-71" lat="14.71167401347" lon="-17.45153924355" version="1" />
+  <node id="-72" lat="14.7088933067" lon="-17.45156050238" version="1" />
+  <node id="-73" lat="14.70888809913" lon="-17.45154082775" version="1" />
+  <node id="-74" lat="14.70897359009" lon="-17.45132727456" version="1" />
+  <node id="-75" lat="14.70949440743" lon="-17.44964061208" version="1" />
+  <node id="-76" lat="14.70954186393" lon="-17.44963109493" version="1" />
+  <node id="-77" lat="14.7095418572" lon="-17.44963038966" version="1" />
+  <node id="-78" lat="14.71208176038" lon="-17.4496644183" version="1" />
+  <way id="881022345" version="1">
+    <nd ref="-69" />
+    <nd ref="-70" />
+    <nd ref="-71" />
+    <nd ref="-72" />
+    <nd ref="-73" />
+    <nd ref="-74" />
+    <nd ref="-75" />
+    <nd ref="-76" />
+    <nd ref="-77" />
+    <nd ref="-78" />
+    <nd ref="-69" />
+    <tag k="name" v="missirah" />
+    <tag k="place" v="neighbourhood" />
+  </way>
+  <node id="-79" lat="14.70487760743" lon="-17.44991004467" version="1" />
+  <node id="-80" lat="14.70440029784" lon="-17.45144426823" version="1" />
+  <node id="-81" lat="14.70610200553" lon="-17.45202898979" version="1" />
+  <node id="-82" lat="14.70752873193" lon="-17.45251715183" version="1" />
+  <node id="-83" lat="14.70952094519" lon="-17.45321452618" version="1" />
+  <node id="-84" lat="14.71191780267" lon="-17.45404064655" version="1" />
+  <node id="-85" lat="14.71231208839" lon="-17.45413720608" version="1" />
+  <node id="-86" lat="14.71312605252" lon="-17.45445370674" version="1" />
+  <node id="-87" lat="14.71392499474" lon="-17.45404601097" version="1" />
+  <node id="-88" lat="14.71457867256" lon="-17.4533700943" version="1" />
+  <node id="-89" lat="14.71405111858" lon="-17.45274782181" version="1" />
+  <node id="-90" lat="14.71454915871" lon="-17.45162129402" version="1" />
+  <node id="-91" lat="14.71312230532" lon="-17.45157837868" version="1" />
+  <node id="-92" lat="14.71186681875" lon="-17.45160520077" version="1" />
+  <node id="-93" lat="14.71018072006" lon="-17.4516159296" version="1" />
+  <node id="-94" lat="14.70894078071" lon="-17.45160520077" version="1" />
+  <node id="-95" lat="14.70880248692" lon="-17.45160251856" version="1" />
+  <node id="-96" lat="14.70756110621" lon="-17.45126456022" version="1" />
+  <node id="-97" lat="14.70631971843" lon="-17.45093464851" version="1" />
+  <way id="1457900473" version="1">
+    <nd ref="-79" />
+    <nd ref="-80" />
+    <nd ref="-81" />
+    <nd ref="-82" />
+    <nd ref="-83" />
+    <nd ref="-84" />
+    <nd ref="-85" />
+    <nd ref="-86" />
+    <nd ref="-87" />
+    <nd ref="-88" />
+    <nd ref="-89" />
+    <nd ref="-90" />
+    <nd ref="-91" />
+    <nd ref="-92" />
+    <nd ref="-93" />
+    <nd ref="-94" />
+    <nd ref="-95" />
+    <nd ref="-96" />
+    <nd ref="-97" />
+    <nd ref="-79" />
+    <tag k="admin_level" v="10" />
+    <tag k="boundary" v="administrative" />
+    <tag k="is_in" v="biscuiterie" />
+    <tag k="name" v="niary tally" />
+    <tag k="place" v="quarter" />
+  </way>
+  <node id="-98" lat="14.71148268852" lon="-17.44652509689" version="1" />
+  <node id="-99" lat="14.71219862928" lon="-17.44959890842" version="1" />
+  <node id="-100" lat="14.71219862928" lon="-17.44971692562" version="1" />
+  <node id="-101" lat="14.71220900522" lon="-17.4515247345" version="1" />
+  <node id="-102" lat="14.7129145677" lon="-17.45153546333" version="1" />
+  <node id="-103" lat="14.71454876615" lon="-17.4515837431" version="1" />
+  <node id="-104" lat="14.71540476997" lon="-17.44979202747" version="1" />
+  <node id="-105" lat="14.7171115797" lon="-17.44609594345" version="1" />
+  <node id="-106" lat="14.71466808809" lon="-17.44626224041" version="1" />
+  <node id="-107" lat="14.71206374207" lon="-17.44642853737" version="1" />
+  <node id="-108" lat="14.71148268852" lon="-17.44652509689" version="1" />
+  <way id="1457900474" version="1">
+    <nd ref="-98" />
+    <nd ref="-99" />
+    <nd ref="-100" />
+    <nd ref="-101" />
+    <nd ref="-102" />
+    <nd ref="-103" />
+    <nd ref="-104" />
+    <nd ref="-105" />
+    <nd ref="-106" />
+    <nd ref="-107" />
+    <nd ref="-108" />
+    <nd ref="-98" />
+    <tag k="admin_level" v="10" />
+    <tag k="boundary" v="administrative" />
+    <tag k="is_in" v="biscuiterie" />
+    <tag k="name" v="benne tally" />
+    <tag k="place" v="quarter" />
+  </way>
+  <node id="-109" lat="14.70470122765" lon="-17.44690060616" version="1" />
+  <node id="-110" lat="14.70558321073" lon="-17.4478662014" version="1" />
+  <node id="-111" lat="14.70490356526" lon="-17.44988322258" version="1" />
+  <node id="-112" lat="14.70611239887" lon="-17.45070934296" version="1" />
+  <node id="-113" lat="14.70635105192" lon="-17.45090246201" version="1" />
+  <node id="-114" lat="14.70790747849" lon="-17.45135307312" version="1" />
+  <node id="-115" lat="14.70886726934" lon="-17.45157837868" version="1" />
+  <node id="-116" lat="14.71167398484" lon="-17.45155692101" version="1" />
+  <node id="-117" lat="14.712166843" lon="-17.45156228542" version="1" />
+  <node id="-118" lat="14.71217721894" lon="-17.44966864586" version="1" />
+  <node id="-119" lat="14.71183481275" lon="-17.44824707508" version="1" />
+  <node id="-120" lat="14.71144052616" lon="-17.44650900364" version="1" />
+  <node id="-121" lat="14.70858192712" lon="-17.44669139385" version="1" />
+  <node id="-122" lat="14.70647556703" lon="-17.44691133499" version="1" />
+  <node id="-123" lat="14.70470122765" lon="-17.44690060616" version="1" />
+  <node id="-124" lat="14.70470122765" lon="-17.44690060616" version="1" />
+  <way id="1457900475" version="1">
+    <nd ref="-109" />
+    <nd ref="-110" />
+    <nd ref="-111" />
+    <nd ref="-112" />
+    <nd ref="-113" />
+    <nd ref="-114" />
+    <nd ref="-115" />
+    <nd ref="-116" />
+    <nd ref="-117" />
+    <nd ref="-118" />
+    <nd ref="-119" />
+    <nd ref="-120" />
+    <nd ref="-121" />
+    <nd ref="-122" />
+    <nd ref="-123" />
+    <nd ref="-124" />
+    <nd ref="-109" />
+    <tag k="admin_level" v="10" />
+    <tag k="boundary" v="administrative" />
+    <tag k="is_in" v="biscuiterie" />
+    <tag k="name" v="ouagou niaye" />
+    <tag k="place" v="quarter" />
+  </way>
+  <node id="-125" lat="14.704353200461876" lon="-17.451353743672374" version="1" />
+  <node id="-126" lat="14.704379792676553" lon="-17.45127193629742" version="1" />
+  <node id="-127" lat="14.70555221607" lon="-17.4478662014" version="1" />
+  <node id="-128" lat="14.70467023287" lon="-17.44692206383" version="1" />
+  <node id="-129" lat="14.703159790419999" lon="-17.447002530097965" version="1" />
+  <node id="-130" lat="14.702586432406267" lon="-17.447045445442203" version="1" />
+  <node id="-131" lat="14.70232439950962" lon="-17.447064220905308" version="1" />
+  <node id="-132" lat="14.702106470920416" lon="-17.44714736938477" version="1" />
+  <node id="-133" lat="14.702285483706062" lon="-17.447686493396763" version="1" />
+  <node id="-134" lat="14.702625348156186" lon="-17.448509931564335" version="1" />
+  <node id="-135" lat="14.702778416705225" lon="-17.44897395372391" version="1" />
+  <node id="-136" lat="14.702998939002473" lon="-17.449486255645756" version="1" />
+  <node id="-137" lat="14.703162384796721" lon="-17.44988858699799" version="1" />
+  <node id="-138" lat="14.703312858594382" lon="-17.45022386312485" version="1" />
+  <node id="-139" lat="14.703528191607182" lon="-17.450532317161564" version="1" />
+  <node id="-140" lat="14.70375130751694" lon="-17.45085418224335" version="1" />
+  <node id="-141" lat="14.704124247845384" lon="-17.45131351053715" version="1" />
+  <node id="-142" lat="14.704224779477096" lon="-17.451387941837314" version="1" />
+  <node id="-143" lat="14.704261749162281" lon="-17.451406382024288" version="1" />
+  <node id="-144" lat="14.704292232933062" lon="-17.451411411166195" version="1" />
+  <node id="-145" lat="14.704327905425396" lon="-17.45140537619591" version="1" />
+  <way id="1457900476" version="1">
+    <nd ref="-125" />
+    <nd ref="-126" />
+    <nd ref="-127" />
+    <nd ref="-128" />
+    <nd ref="-129" />
+    <nd ref="-130" />
+    <nd ref="-131" />
+    <nd ref="-132" />
+    <nd ref="-133" />
+    <nd ref="-134" />
+    <nd ref="-135" />
+    <nd ref="-136" />
+    <nd ref="-137" />
+    <nd ref="-138" />
+    <nd ref="-139" />
+    <nd ref="-140" />
+    <nd ref="-141" />
+    <nd ref="-142" />
+    <nd ref="-143" />
+    <nd ref="-144" />
+    <nd ref="-145" />
+    <nd ref="-125" />
+    <tag k="admin_level" v="10" />
+    <tag k="boundary" v="administrative" />
+    <tag k="is_in" v="biscuiterie" />
+    <tag k="name" v="bopp" />
+    <tag k="place" v="quarter" />
+  </way>
+</osm>

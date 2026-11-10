@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Columns Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .feature-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✅ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        .usage-steps {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .usage-steps ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .usage-steps li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎯 Custom Columns Feature - Implementation Complete</h1>
+        
+        <div class="test-section">
+            <h3>📋 Features Implemented</h3>
+            <ul class="feature-list">
+                <li>Add custom columns with + button in table header</li>
+                <li>Set default values for all existing pins</li>
+                <li>Edit individual cell values inline</li>
+                <li>Remove columns with × button</li>
+                <li>Export custom columns in CSV and Excel files</li>
+                <li>Import custom column data from CSV/Excel</li>
+                <li>Persistent storage in localStorage</li>
+                <li>Keyboard shortcuts (Enter, Escape)</li>
+                <li>Automatic initialization for new pins</li>
+                <li>Responsive design integration</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🚀 How to Use</h3>
+            <div class="usage-steps">
+                <ol>
+                    <li><strong>Add Custom Column:</strong> Click the "+" button next to "Actions" in the table header</li>
+                    <li><strong>Enter Details:</strong> Provide column name (e.g., "Commune") and default value (e.g., "Dakar")</li>
+                    <li><strong>Apply to All:</strong> The default value is automatically applied to all existing pins</li>
+                    <li><strong>Edit Values:</strong> Click on any cell in the custom column to edit individual values</li>
+                    <li><strong>Export Data:</strong> Custom columns are included in CSV and Excel exports</li>
+                    <li><strong>Remove Column:</strong> Click the "×" button in the column header to remove</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>💾 Data Structure</h3>
+            <p>Custom column data is stored in the pin object as:</p>
+            <pre style="background: #f1f1f1; padding: 10px; border-radius: 3px; overflow-x: auto;">
+{
+  id: 1234567890,
+  name: "House 123",
+  lat: 14.756751,
+  lng: -17.439457,
+  customData: {
+    1698765432: "Dakar",      // Column ID: Value
+    1698765433: "Plateau",    // Column ID: Value
+    1698765434: "Zone A"      // Column ID: Value
+  }
+}
+            </pre>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Technical Implementation</h3>
+            <ul class="feature-list">
+                <li>Dynamic table header generation</li>
+                <li>Event delegation for performance</li>
+                <li>HTML escaping for security</li>
+                <li>Batch operations for efficiency</li>
+                <li>Error handling and validation</li>
+                <li>Memory-efficient storage</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Use Cases</h3>
+            <p>Perfect for adding administrative data like:</p>
+            <ul>
+                <li><strong>Commune:</strong> Administrative division</li>
+                <li><strong>District:</strong> Local district name</li>
+                <li><strong>Neighborhood:</strong> Area designation</li>
+                <li><strong>Zone:</strong> Planning zone identifier</li>
+                <li><strong>Status:</strong> Property status</li>
+                <li><strong>Owner:</strong> Property owner information</li>
+            </ul>
+        </div>
+
+        <p style="text-align: center; margin-top: 30px; color: #666;">
+            <a href="index.html" style="color: #007bff; text-decoration: none; font-weight: bold;">
+                ← Back to Cadastral Mapping App
+            </a>
+        </p>
+    </div>
+</body>
+</html>

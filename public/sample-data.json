@@ -1,0 +1,27 @@
+[
+  {
+    "House Name": "Maison 1",
+    "Coordinates": "14.756751, -17.439457",
+    "Street Name": "Rue 1"
+  },
+  {
+    "House Name": "Maison 2",
+    "Coordinates": "14.756851, -17.439557",
+    "Street Name": "Rue 2"
+  },
+  {
+    "House Name": "Maison 3",
+    "Coordinates": "14.756951, -17.439657",
+    "Street Name": "Rue 3"
+  },
+  {
+    "House Name": "Maison 4",
+    "Coordinates": "14.757051, -17.439757",
+    "Street Name": "Rue 4"
+  },
+  {
+    "House Name": "Maison 5",
+    "Coordinates": "14.757151, -17.439857",
+    "Street Name": "Rue 5"
+  }
+]

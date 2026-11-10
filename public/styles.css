@@ -1,0 +1,3282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f0f0;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: white;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Header Styles */
+.header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 16px 20px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.header p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+/* Control Panel Styles */
+.control-panel {
+    background: #2c3e50;
+    color: white;
+    padding: 8px 25px;
+    border-bottom: 1px solid #1a252f;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    position: relative;
+}
+
+.control-panel h2 {
+    color: white;
+    font-size: 1.4rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-direction: column;
+}
+
+.control-group:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.file-upload-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.file-upload-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(52, 152, 219, 0.3);
+}
+
+.file-type-info {
+    margin-top: 4px;
+}
+
+.file-type-info small {
+    color: #666;
+    font-size: 11px;
+}
+
+/* File Type Indicator */
+.file-type-indicator {
+    background: white;
+    padding: 8px 16px;
+    margin: 0 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid;
+    font-size: 13px;
+    animation: slideIn 0.3s ease;
+}
+
+.file-type-indicator.geotiff-indicator {
+    border-left-color: #27ae60;
+    background: linear-gradient(90deg, #d5f4e6 0%, white 100%);
+}
+
+.file-type-indicator.image-indicator {
+    border-left-color: #f39c12;
+    background: linear-gradient(90deg, #fef9e7 0%, white 100%);
+}
+
+/* Map Layer Switcher */
+.map-layer-switcher {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 800;
+    /* Lower than OSM panel (900) so it doesn't cover the close button */
+    transition: right 0.3s ease;
+    /* Smooth transition when OSM panel opens/closes */
+}
+
+.layer-switch-btn {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #3498db;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #2c3e50;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    min-width: 80px;
+    text-align: center;
+}
+
+.layer-switch-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.layer-switch-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.layer-switch-btn.esri-active {
+    border-color: #e67e22;
+    color: #d35400;
+}
+
+.layer-switch-btn.osm-active {
+    border-color: #27ae60;
+    color: #229954;
+}
+
+.layer-switch-btn.google-active {
+    border-color: #3498db;
+    color: #2980b9;
+}
+
+.layer-switch-btn.yandex-active {
+    border-color: #e74c3c;
+    color: #c0392b;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .map-layer-switcher {
+        top: 5px;
+        right: 5px;
+    }
+
+    .layer-switch-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+        min-width: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .layer-switch-btn {
+        padding: 5px 8px;
+        font-size: 10px;
+        min-width: 60px;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slider,
+.toolbar-slider {
+    width: 120px;
+    height: 5px;
+    border-radius: 3px;
+    background: #ddd;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb,
+.toolbar-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3498db;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.slider::-moz-range-thumb,
+.toolbar-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3498db;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Styles */
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Keyboard shortcut indicators in buttons */
+.btn small {
+    opacity: 0.7;
+    font-size: 10px;
+    font-weight: 400;
+    margin-left: 2px;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-small {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    color: white;
+}
+
+/* Visual: when continuous mode active, show both Range Fill and Quick Pin as green */
+.button-row .btn-success {
+    filter: saturate(1.05);
+}
+
+/* 4-column grid buttons - compact styling */
+.button-row[style*="grid-template-columns"] .btn {
+    padding: 8px 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.button-row[style*="grid-template-columns"] .btn small {
+    display: none;
+    /* Hide small text in compact mode */
+}
+
+/* Adjustment Toolbar */
+.adjustment-toolbar {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    width: 280px;
+    border: 2px solid #3498db;
+}
+
+
+
+.toolbar-header {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toolbar-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.toolbar-content {
+    padding: 16px;
+}
+
+.toolbar-group {
+    margin-bottom: 12px;
+}
+
+.toolbar-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+}
+
+.toolbar-buttons {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.toolbar-info {
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 4px;
+    border-left: 3px solid #3498db;
+}
+
+.toolbar-info small {
+    color: #666;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Main Content Layout */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    height: calc(100vh - 40px);
+    /* Full viewport height minus status bar */
+}
+
+.map-container {
+    flex: 1;
+    position: relative;
+    background: #f0f0f0;
+    height: 100%;
+    min-height: 400px;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Data Panel Styles */
+.data-panel {
+    width: 450px;
+    min-width: 450px;
+    background: white;
+    border-left: 1px solid #e0e0e0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Make the table take remaining height */
+.data-table-container {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 0;
+}
+
+/* Style the table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.data-table th,
+.data-table td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.data-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.sidebar-controls {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 12px;
+}
+
+/* Button row for side-by-side buttons */
+.button-row {
+    display: flex;
+    margin: 0 -4px 8px -4px;
+    width: calc(100% + 8px);
+}
+
+.sidebar-controls .btn,
+.sidebar-controls .file-upload-btn {
+    margin: 0 4px 8px 4px;
+    display: block;
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Button colors */
+.btn-primary {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #e67e22, #d35400);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: white;
+}
+
+.sidebar-controls .file-upload-btn {
+    width: 100%;
+    margin: 0 0 4px 0;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.sidebar-controls .btn:hover,
+.sidebar-controls .file-upload-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-controls .file-upload-btn input[type="file"] {
+    display: none;
+}
+
+.sidebar-controls .file-type-info {
+    text-align: center;
+    margin: 0 0 8px 0;
+    color: #666;
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* Slider styles */
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #e0e0e0;
+    outline: none;
+    margin: 4px 0 0 0;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #3498db;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.data-panel h3 {
+    padding: 16px;
+    margin: 0;
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.data-table-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 16px 16px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.data-table th {
+    background: #34495e;
+    color: white;
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.data-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 12px;
+}
+
+.data-table tr:hover {
+    background: #f8f9fa;
+}
+
+/* Selected row styling */
+.data-table tr.selected,
+.data-table tr.selected td {
+    background-color: #dbeafe !important;
+}
+.data-table tr.selected td:first-child {
+    border-left: 4px solid #1f6feb !important;
+}
+
+.pin-selected-tooltip .leaflet-tooltip {
+    color: #1f6feb !important;
+    font-weight: 700 !important;
+}
+
+/* Road name tooltip on hover */
+.road-tooltip {
+    background: rgba(0, 0, 0, 0.85) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    white-space: nowrap !important;
+}
+
+.data-table .coordinates {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    color: #666;
+}
+
+.geotiff-badge {
+    background: #27ae60;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 3px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Coordinates copy button */
+.coords-copy {
+    margin-left: 6px;
+    padding: 2px 6px;
+    font-size: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+    background: #f1f3f5;
+    color: #495057;
+    cursor: pointer;
+}
+
+.coords-copy:hover {
+    background: #e9ecef;
+}
+
+/* Status Bar */
+.status-bar {
+    background: #34495e;
+    color: white;
+    padding: 8px 20px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+}
+
+/* Custom Column Button */
+.add-column-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.add-column-btn:hover {
+    background: #218838;
+    transform: scale(1.1);
+}
+
+.custom-column-header {
+    position: relative;
+}
+
+.clickable-header {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.clickable-header:hover {
+    background-color: #f8f9fa !important;
+}
+
+.clickable-header .column-name {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.clickable-header:hover .column-name {
+    background-color: #e9ecef;
+}
+
+.remove-column-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-left: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.remove-column-btn:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+.house-name-cell,
+.street-name-cell,
+.custom-column-cell {
+    position: relative;
+}
+
+.edit-column-value,
+.edit-house-name,
+.edit-street-name {
+    background: none;
+    border: 1px solid transparent;
+    padding: 2px 4px;
+    border-radius: 3px;
+    cursor: text;
+    width: 100%;
+    min-width: 80px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+.edit-house-name {
+    font-weight: bold;
+}
+
+.edit-column-value:hover,
+.edit-house-name:hover,
+.edit-street-name:hover {
+    border-color: #ddd;
+    background: #f8f9fa;
+}
+
+.edit-column-value:focus,
+.edit-house-name:focus,
+.edit-street-name:focus {
+    border-color: #007bff;
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 24px;
+    border-radius: 10px;
+    width: 380px;
+    max-width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h3 {
+    margin-bottom: 16px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 6px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e9ecef;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    background-color: #f8fff8;
+}
+
+/* Ensure input field is immediately focusable */
+.modal-content input {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* Prevent any interference with input focus */
+.modal-content input:not(:focus) {
+    cursor: text;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* Voice Input Styles */
+.input-with-voice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.input-with-voice input {
+    flex: 1;
+    margin-bottom: 0;
+    padding-right: 50px;
+}
+
+.voice-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #3498db;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+}
+
+.voice-btn:hover {
+    background: #2980b9;
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+.voice-btn.listening {
+    background: #e74c3c;
+    animation: pulse 1.5s infinite;
+}
+
+.voice-btn.processing {
+    background: #f39c12;
+    animation: spin 1s linear infinite;
+}
+
+.voice-btn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+    transform: translateY(-50%);
+    box-shadow: none;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: translateY(-50%) scale(1);
+        box-shadow: 0 2px 6px rgba(231, 76, 60, 0.3);
+    }
+
+    50% {
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5);
+    }
+}
+
+.voice-status {
+    background: #e8f4ff;
+    border: 1px solid #3498db;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: #2c3e50;
+    animation: fadeIn 0.3s ease;
+}
+
+.voice-status.listening {
+    background: #ffeaea;
+    border-color: #e74c3c;
+    color: #c0392b;
+}
+
+.voice-status.processing {
+    background: #fef9e7;
+    border-color: #f39c12;
+    color: #d68910;
+}
+
+.voice-status.success {
+    background: #d5f4e6;
+    border-color: #27ae60;
+    color: #1e8449;
+}
+
+.voice-status.error {
+    background: #fdeaea;
+    border-color: #e74c3c;
+    color: #c0392b;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Edit Mode Styles */
+.edit-mode-active {
+    cursor: crosshair !important;
+}
+
+.quick-mode-active {
+    cursor: copy !important;
+}
+
+/* Range Fill mode cursor */
+.range-mode-active {
+    cursor: crosshair !important;
+}
+
+/* Optional: style the dotted guide if needed via Leaflet default polyline styling */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-container {
+        margin: 4px;
+    }
+
+    .main-content {
+        flex-direction: column;
+    }
+
+    .data-panel {
+        width: 100%;
+        height: 250px;
+        border-left: none;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .control-panel {
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+        padding: 10px;
+    }
+
+    .control-group {
+        justify-content: center;
+        flex-direction: row;
+    }
+
+    .control-group:first-child {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header h1 {
+        font-size: 1.4rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 16px;
+    }
+
+    .adjustment-toolbar {
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+    }
+
+    .file-type-indicator {
+        margin: 0 10px;
+        font-size: 12px;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Success/Error Messages */
+.message {
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin: 8px 0;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Leaflet Popup Customization */
+.leaflet-popup-content-wrapper {
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+    margin: 10px 12px;
+    font-size: 13px;
+}
+
+/* GeoTIFF Specific Styles */
+.geotiff-overlay {
+    animation: geoTiffLoad 0.5s ease-in-out;
+}
+
+/* Prevent Leaflet from overriding our CSS rotation by keeping transform origin centered */
+.leaflet-image-layer {
+    transform-origin: center center !important;
+}
+
+@keyframes geoTiffLoad {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+/* Enhanced Visual Feedback */
+.transform-handle.corner-handle-0,
+.transform-handle.corner-handle-1,
+.transform-handle.corner-handle-2,
+.transform-handle.corner-handle-3 {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Side handles visual emphasis */
+.transform-handle.side-handle-0,
+.transform-handle.side-handle-1,
+.transform-handle.side-handle-2,
+.transform-handle.side-handle-3 {
+    box-shadow: 0 2px 8px rgba(142, 68, 173, 0.35);
+}
+
+.rotation-handle {
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+}
+
+.rotation-line {
+    pointer-events: none;
+}
+
+/* Search and Filter Controls */
+.search-filter-container {
+    padding: 10px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 10px;
+}
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 30px 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+}
+
+.filter-select {
+    flex: 1;
+    padding: 6px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: white;
+    font-size: 14px;
+    color: #495057;
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Highlight matching search results */
+.highlight {
+    background-color: #fff3cd;
+    font-weight: bold;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* Keyboard Shortcuts Info */
+.keyboard-shortcuts {
+    position: fixed;
+    bottom: 60px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.keyboard-shortcuts.show {
+    opacity: 1;
+}
+
+.keyboard-shortcuts kbd {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+/* Pin Label Styles */
+/* Pin label - completely transparent background */
+.pin-label,
+.pin-label.leaflet-tooltip,
+.leaflet-tooltip.pin-label {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-color: transparent !important;
+    color: #000 !important;
+    font-weight: bold !important;
+    font-size: 9px !important;
+    text-align: center !important;
+    min-width: 15px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-shadow: none !important;
+    line-height: 1 !important;
+}
+
+.pin-label:before,
+.pin-label:after,
+.pin-label.leaflet-tooltip:before,
+.pin-label.leaflet-tooltip:after {
+    display: none !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/* OCR Overlay highlighting styles */
+.overlay-highlight {
+    pointer-events: none;
+    z-index: 900;
+}
+
+.overlay-mask {
+    pointer-events: none;
+    z-index: 850;
+}
+
+/* OCR Button enhanced styling */
+#runOcr {
+    background: linear-gradient(135deg, #8e44ad, #9b59b6);
+    border: none;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#runOcr:hover {
+    background: linear-gradient(135deg, #9b59b6, #a569bd);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(142, 68, 173, 0.3);
+}
+
+#runOcr:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* OCR Success feedback */
+.ocr-success {
+    background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+    animation: successPulse 0.6s ease-in-out;
+}
+
+@keyframes successPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Polygon Selection Export Options */
+.export-options-container {
+    margin: 8px 0;
+    padding: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.export-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.export-options strong {
+    font-size: 12px;
+    color: #495057;
+    white-space: nowrap;
+}
+
+.export-options .btn-small {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+.export-options .btn-primary {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.export-options .btn-success {
+    background: linear-gradient(135deg, #27ae60, #229954);
+}
+
+.export-options .btn-warning {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.export-options .btn-danger {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.export-options .btn-info {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+/* Custom SVG Pin Icons */
+.custom-pin-icon {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Optimized Pin System Styles */
+.optimized-pin-icon {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.optimized-pin-tooltip {
+    background: rgba(0, 0, 0, 0.8) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+/* Optimization Panel */
+.optimization-panel {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.optimization-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.optimization-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #495057;
+    font-weight: 600;
+}
+
+.optimization-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    background: white;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 11px;
+    color: #495057;
+    font-weight: 600;
+}
+
+.optimization-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.optimization-actions .btn {
+    flex: 1;
+    min-width: 60px;
+}
+
+/* Migration Dialog */
+.migration-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(4px);
+}
+
+.migration-content {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: migrationSlideIn 0.3s ease;
+}
+
+@keyframes migrationSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.migration-content h3 {
+    margin: 0 0 16px 0;
+    color: #2c3e50;
+    font-weight: 600;
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 14px;
+    color: #495057;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.migration-stats {
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border-left: 3px solid #3498db;
+}
+
+.migration-stats div {
+    font-size: 12px;
+    color: #495057;
+    margin-bottom: 4px;
+}
+
+.migration-stats div:last-child {
+    margin-bottom: 0;
+}
+
+/* Performance Dashboard */
+.performance-dashboard {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    z-index: 1000;
+    min-width: 150px;
+    backdrop-filter: blur(4px);
+}
+
+.performance-dashboard h4 {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: #fff;
+    text-align: center;
+}
+
+.performance-dashboard div {
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.performance-dashboard div:last-child {
+    margin-bottom: 0;
+}
+
+/* Optimization Success Indicators */
+.optimization-enabled {
+    border-left: 4px solid #27ae60 !important;
+}
+
+.optimization-enabled .optimization-header h4::after {
+    content: " ✅";
+    color: #27ae60;
+}
+
+.memory-savings {
+    background: linear-gradient(90deg, #d5f4e6, #ffffff) !important;
+    border-color: #27ae60 !important;
+}
+
+/* Mobile Optimization Panel */
+@media (max-width: 768px) {
+    .optimization-panel {
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+
+    .optimization-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .optimization-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .optimization-actions {
+        flex-direction: column;
+    }
+
+    .migration-content {
+        width: 95%;
+        padding: 16px;
+    }
+
+    .performance-dashboard {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 8px 0;
+        background: rgba(0, 0, 0, 0.9);
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .optimization-panel {
+        border: 2px solid #000;
+        background: #fff;
+    }
+
+    .stat-item {
+        border: 1px solid #000;
+    }
+
+    .progress-fill {
+        background: #000;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .migration-content {
+        animation: none;
+    }
+
+    .progress-fill {
+        transition: none;
+    }
+
+    .optimization-panel * {
+        transition: none;
+    }
+}
+
+/* Ultra-Lightweight Hollow Pin Icons - Maximum Memory Efficiency */
+.custom-pin-icon-hollow {
+    pointer-events: auto;
+    /* Optimize for outline-only rendering */
+    image-rendering: crisp-edges;
+    /* Reduce GPU memory usage */
+    transform: translateZ(0);
+}
+
+/* Optimize SVG rendering for hollow pins (outline only) */
+.custom-pin-icon-hollow svg {
+    /* Hardware acceleration for better performance */
+    transform: translateZ(0);
+    /* Optimize for outline rendering */
+    shape-rendering: crispEdges;
+    /* Fast text rendering */
+    text-rendering: optimizeSpeed;
+    /* Optimize stroke rendering */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Optimized pin icon class for the optimized pin manager */
+.optimized-pin-icon-hollow {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    /* Maximum performance for hollow pins */
+    will-change: transform;
+    backface-visibility: hidden;
+    pointer-events: auto;
+    /* Crisp outline rendering */
+    image-rendering: crisp-edges;
+    transform: translateZ(0);
+}
+
+/* Hollow pin color palette - outline only for memory efficiency */
+.pin-hollow-coral {
+    fill: none !important;
+    stroke: #e67e7e !important;
+    stroke-width: 2 !important;
+}
+
+.pin-hollow-blue {
+    fill: none !important;
+    stroke: #7fb3ff !important;
+    stroke-width: 2 !important;
+}
+
+.pin-hollow-green {
+    fill: none !important;
+    stroke: #7fcc7f !important;
+    stroke-width: 2 !important;
+}
+
+.pin-hollow-amber {
+    fill: none !important;
+    stroke: #ffbf7f !important;
+    stroke-width: 2 !important;
+}
+
+/* Memory optimization for hollow pin rendering */
+.optimized-pin-icon svg,
+.optimized-pin-icon-hollow svg {
+    /* Reduce memory footprint - no fill buffers */
+    vector-effect: non-scaling-stroke;
+    /* Disable unnecessary color processing */
+    color-interpolation-filters: auto;
+    /* Optimize for outline-only rendering */
+    fill-rule: nonzero;
+    /* Enable efficient stroke caching */
+    stroke-dasharray: none;
+}
+
+/* Performance boost for hollow pins */
+.custom-pin-icon-hollow svg path,
+.optimized-pin-icon-hollow svg path {
+    /* Ensure no fill is rendered */
+    fill: none !important;
+    /* Optimize stroke rendering */
+    stroke-opacity: 1;
+    /* Disable fill-related processing */
+    fill-opacity: 0;
+}
+
+/* Variable Help Styles */
+.variable-help {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border: 1px solid #e9ecef;
+}
+
+.variable-help small {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.variable-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.variable-item {
+    background: #007bff;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.variable-item:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+.variable-example {
+    display: block;
+    margin-top: 8px;
+    font-style: italic;
+    color: #28a745;
+}
+
+/* OSM Road Management Panel Styles */
+.osm-road-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 450px;
+    height: 100%;
+    background: white;
+    border-left: 2px solid #3498db;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.osm-panel-header {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1e8449;
+    position: relative;
+    z-index: 950;
+    /* Higher than layer switcher */
+}
+
+.osm-panel-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.osm-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1000;
+    /* Ensure it's above everything */
+}
+
+.osm-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.osm-close-btn:active {
+    transform: scale(0.95);
+}
+
+.osm-road-controls {
+    flex-shrink: 0;
+}
+
+.osm-road-table-container {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#osmRoadTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#osmRoadTable th {
+    background: #f8f9fa;
+    padding: 10px;
+    text-align: left;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#osmRoadTable td {
+    padding: 10px;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+}
+
+#osmRoadTable tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* OSM Road Polyline Styles - Slim for fast loading */
+.leaflet-interactive.osm-road-line {
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.leaflet-interactive.osm-road-line:hover {
+    stroke-width: 2.5;
+}
+
+/* Road line color classes */
+.osm-road-named {
+    stroke: #27ae60 !important;
+    stroke-width: 1.5 !important;
+}
+
+.osm-road-unnamed {
+    stroke: #e67e22 !important;
+    stroke-width: 1.5 !important;
+}
+
+.osm-road-selected {
+    stroke: #3498db !important;
+    stroke-width: 3 !important;
+}
+
+/* Adjust data panel when OSM panel is active */
+.data-panel.osm-mode-active {
+    right: 450px;
+    width: calc(33.33% - 450px);
+}
+
+/* Intersection marker tooltip */
+.intersection-tooltip {
+    background: rgba(255, 0, 0, 0.9) !important;
+    color: white !important;
+    border: 1px solid white !important;
+    border-radius: 3px !important;
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.intersection-tooltip::before {
+    border-top-color: rgba(255, 0, 0, 0.9) !important;
+}
+
+/* Endpoint marker tooltip */
+.endpoint-tooltip {
+    background: rgba(0, 255, 0, 0.9) !important;
+    color: black !important;
+    border: 1px solid white !important;
+    border-radius: 3px !important;
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+    white-space: pre-line !important;
+}
+
+.endpoint-tooltip::before {
+    border-top-color: rgba(0, 255, 0, 0.9) !important;
+}
+
+/* Endpoint marker styling */
+.endpoint-marker {
+    cursor: pointer !important;
+    z-index: 1000 !important;
+}
+
+/* Duplicate Management Mode Styles */
+.duplicate-management-info kbd {
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    color: #333;
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 1;
+    padding: 2px 4px;
+    white-space: nowrap;
+}
+
+.duplicate-management-info .close-btn:hover {
+    background: #c0392b;
+}
+
+.duplicate-management-info h4 {
+    color: #2c3e50;
+}
+
+.duplicate-management-info ul {
+    list-style-type: none;
+}
+
+.duplicate-management-info ul li {
+    margin: 3px 0;
+    padding-left: 0;
+}
+
+/* Overlay layers panel */
+#overlayLayersPanel {
+    animation: slideIn 0.3s ease;
+}
+
+.layer-item {
+    transition: all 0.2s ease;
+}
+
+.layer-item:hover {
+    transform: translateX(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.layer-item.active {
+    font-weight: 600;
+}
+
+.layer-visibility-btn,
+.layer-delete-btn {
+    transition: all 0.15s ease;
+}
+
+.layer-visibility-btn:hover,
+.layer-delete-btn:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Multi-Layer System Styles */
+.layer-item {
+    transition: all 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+    will-change: background-color, border-color, transform;
+}
+
+.layer-item:hover {
+    background: #f0f8ff !important;
+    border-color: #2196f3 !important;
+    transform: translateX(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.layer-item:active {
+    transform: translateX(1px);
+    transition: all 0.1s ease;
+}
+
+.layer-item input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+}
+
+.layer-item input[type="range"] {
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(to right, #2196f3 0%, #ddd 0%);
+    border-radius: 2px;
+    outline: none;
+    transition: background 0.1s ease;
+}
+
+.layer-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #2196f3;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.layer-item input[type="range"]::-webkit-slider-thumb:hover {
+    width: 16px;
+    height: 16px;
+    background: #1976d2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.layer-item input[type="range"]::-webkit-slider-thumb:active {
+    width: 18px;
+    height: 18px;
+    background: #1565c0;
+}
+
+.layer-item input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #2196f3;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.layer-item input[type="range"]::-moz-range-thumb:hover {
+    width: 16px;
+    height: 16px;
+    background: #1976d2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.layer-item input[type="range"]::-moz-range-thumb:active {
+    width: 18px;
+    height: 18px;
+    background: #1565c0;
+}
+
+.layer-item button {
+    transition: all 0.2s ease;
+}
+
+.layer-item button:hover {
+    background: #c0392b !important;
+    transform: scale(1.1);
+}
+
+#overlayLayersPanel {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+
+    to {
+        opacity: 1;
+        max-height: 300px;
+    }
+}
+
+#overlayLayersList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#overlayLayersList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+#overlayLayersList::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+#overlayLayersList::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+
+/* Smooth opacity slider with progress fill */
+.layer-opacity-slider {
+    position: relative;
+}
+
+/* Add visual feedback for active layer */
+.layer-item[data-active="true"] {
+    box-shadow: 0 0 0 2px #2196f3;
+    animation: pulseActive 2s ease-in-out infinite;
+}
+
+@keyframes pulseActive {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.8);
+    }
+}
+
+/* Smooth checkbox transitions */
+.layer-item input[type="checkbox"] {
+    transition: all 0.2s ease;
+}
+
+.layer-item input[type="checkbox"]:hover {
+    transform: scale(1.1);
+}
+
+/* Delete button hover effect */
+.layer-item button:hover {
+    background: #c0392b !important;
+    transform: scale(1.15);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.layer-item button:active {
+    transform: scale(1.05);
+}
+
+/* Layer name hover effect */
+.layer-item span:hover {
+    color: #2196f3;
+}
+
+/* Smooth panel transitions */
+#overlayLayersPanel {
+    transition: all 0.3s ease;
+}
+
+#overlayLayersList {
+    transition: max-height 0.3s ease;
+}
+
+/* Loading state for layers */
+.layer-item.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.layer-item.loading::after {
+    content: '⏳';
+    position: absolute;
+    right: 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Smooth scrollbar */
+#overlayLayersList {
+    scroll-behavior: smooth;
+}
+
+/* Layer item entrance animation */
+.layer-item {
+    animation: slideInLayer 0.3s ease;
+}
+
+@keyframes slideInLayer {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Improved focus states */
+.layer-item:focus-within {
+    outline: 2px solid #2196f3;
+    outline-offset: 2px;
+}
+
+/* Better visual hierarchy */
+.layer-item input[type="range"]:focus {
+    outline: none;
+}
+
+.layer-item input[type="range"]:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.2);
+}
+
+.layer-item input[type="range"]:focus::-moz-range-thumb {
+    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.2);
+}
+
+
+/* Split Image Buttons */
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #138496, #117a8b);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(23, 162, 184, 0.3);
+}
+
+.btn-info:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(23, 162, 184, 0.2);
+}
+
+/* Split button icons */
+#splitHorizontal::before,
+#splitVertical::before {
+    content: '✂️';
+    margin-right: 4px;
+}
+
+/* Toolbar buttons grid for split buttons */
+.toolbar-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.toolbar-buttons button {
+    width: 100%;
+}
+
+/* Split confirmation dialog styling */
+.split-preview {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #17a2b8;
+    margin: 5px;
+    position: relative;
+}
+
+.split-preview.horizontal::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #17a2b8;
+    transform: translateY(-50%);
+}
+
+.split-preview.vertical::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #17a2b8;
+    transform: translateX(-50%);
+}
+
+/* ==================== SPLIT TOOLBAR COMPACT STYLES ==================== */
+
+/* Compact split toolbar */
+#splitToolbar {
+    max-width: 100%;
+}
+
+/* Extra compact buttons for split toolbar */
+#splitToolbar .btn {
+    font-size: 9px !important;
+    padding: 4px 2px !important;
+    line-height: 1.2;
+    min-height: 24px;
+}
+
+#splitToolbar .btn-small {
+    font-size: 9px !important;
+    padding: 4px 2px !important;
+}
+
+/* Compact split instructions */
+#splitInstructions {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    padding: 2px 0;
+}
+
+/* Split status icon */
+#splitStatusIcon {
+    font-size: 8px;
+}
+
+/* Split toolbar title */
+#splitToolbar>div:first-child {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    margin-bottom: 3px !important;
+}
+
+/* ==================== FORCE TRANSPARENT PIN LABELS ==================== */
+/* Override ALL Leaflet tooltip defaults for pin labels */
+.leaflet-tooltip.pin-label,
+.leaflet-tooltip-top.pin-label,
+.leaflet-tooltip-bottom.pin-label,
+.leaflet-tooltip-left.pin-label,
+.leaflet-tooltip-right.pin-label {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Remove the tooltip arrow/pointer */
+.leaflet-tooltip.pin-label::before,
+.leaflet-tooltip-top.pin-label::before,
+.leaflet-tooltip-bottom.pin-label::before,
+.leaflet-tooltip-left.pin-label::before,
+.leaflet-tooltip-right.pin-label::before {
+    display: none !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+/* ====
+================ ADMINISTRATIVE BOUNDARY PANEL STYLES ==================== */
+
+/* Administrative Boundary Management Panel */
+.admin-boundary-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 450px;
+    height: 100%;
+    background: white;
+    border-left: 2px solid #9b59b6;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.admin-panel-header {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #7d3c98;
+    position: relative;
+    z-index: 950;
+}
+
+.admin-panel-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.admin-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1000;
+}
+
+.admin-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.admin-close-btn:active {
+    transform: scale(0.95);
+}
+
+.admin-boundary-controls {
+    flex-shrink: 0;
+}
+
+.admin-boundary-table-container {
+    flex: 1;
+    overflow-y: auto;
+}
+
+#adminBoundaryTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#adminBoundaryTable th {
+    background: #f8f9fa;
+    padding: 10px;
+    text-align: left;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#adminBoundaryTable td {
+    padding: 10px;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+}
+
+#adminBoundaryTable tr:hover {
+    background-color: #f8f9fa;
+}
+
+#adminBoundaryTable tr.selected {
+    background-color: #e8daef;
+    border-left: 3px solid #9b59b6;
+}
+
+/* Boundary polygon styles */
+.admin-boundary-polygon {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-boundary-polygon:hover {
+    fill-opacity: 0.4 !important;
+}
+
+.admin-boundary-polygon.selected {
+    stroke: #9b59b6 !important;
+    stroke-width: 4 !important;
+    fill-opacity: 0.3 !important;
+}
+
+/* Boundary tooltip */
+.boundary-tooltip {
+    background: rgba(155, 89, 182, 0.95) !important;
+    color: white !important;
+    border: 1px solid white !important;
+    border-radius: 4px !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.boundary-tooltip::before {
+    border-top-color: rgba(155, 89, 182, 0.95) !important;
+}
+
+/* Admin level color coding */
+.admin-level-2 {
+    border-left: 3px solid #e74c3c !important;
+}
+
+.admin-level-3 {
+    border-left: 3px solid #e67e22 !important;
+}
+
+.admin-level-4 {
+    border-left: 3px solid #f1c40f !important;
+}
+
+.admin-level-5 {
+    border-left: 3px solid #2ecc71 !important;
+}
+
+.admin-level-6 {
+    border-left: 3px solid #3498db !important;
+}
+
+.admin-level-7 {
+    border-left: 3px solid #9b59b6 !important;
+}
+
+.admin-level-8 {
+    border-left: 3px solid #1abc9c !important;
+}
+
+.admin-level-9 {
+    border-left: 3px solid #34495e !important;
+}
+
+.admin-level-10 {
+    border-left: 3px solid #95a5a6 !important;
+}
+
+/* Boundary tags modal */
+#boundaryTagsModal .modal-content {
+    max-width: 600px;
+}
+
+.boundary-tag-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.boundary-tag-row input {
+    flex: 1;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.boundary-tag-row input:first-child {
+    max-width: 150px;
+    font-weight: 600;
+    background: #e9ecef;
+}
+
+.boundary-tag-row .delete-tag-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.boundary-tag-row .delete-tag-btn:hover {
+    background: #c0392b;
+}
+
+/* Search results styling */
+#adminBoundarySearchResults .search-result-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#adminBoundarySearchResults .search-result-item:hover {
+    background: #f0f0f0;
+}
+
+#adminBoundarySearchResults .search-result-item:last-child {
+    border-bottom: none;
+}
+
+#adminBoundarySearchResults .result-name {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+#adminBoundarySearchResults .result-details {
+    font-size: 11px;
+    color: #666;
+}
+
+/* Boundary mode active indicator */
+.admin-boundary-mode-active {
+    box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.3);
+}
+
+/* ==================== BOUNDARY DRAW TOOLBAR ==================== */
+.boundary-draw-toolbar {
+    position: absolute;
+    /* Changed to absolute to be relative to map container usually, but fixed works too if z-index is high */
+    top: 80px;
+    /* Below zoom controls (usually ~10px + 2*30px + margin) */
+    left: 10px;
+    z-index: 1000;
+    /* Match Leaflet controls */
+    background: white;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    background-clip: padding-box;
+    padding: 0;
+    box-shadow: none;
+    animation: fadeIn 0.3s ease;
+    width: 34px;
+    /* Standard Leaflet control width */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.draw-toolbar-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.draw-toolbar-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444;
+    transition: background-color 0.1s;
+    border-bottom: 1px solid #ccc;
+    border-radius: 0;
+}
+
+.draw-toolbar-btn:first-child {
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+
+.draw-toolbar-btn:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+.draw-toolbar-btn:hover {
+    background-color: #f4f4f4;
+    color: black;
+    transform: none;
+    /* overrides previous transform */
+    box-shadow: none;
+    /* overrides previous shadow */
+}
+
+/* Specific colors for icons on hover/active if desired, or keep generic Leaflet style */
+.draw-toolbar-btn.finish-btn:hover {
+    color: #27ae60;
+    background: #eafaf1;
+}
+
+.draw-toolbar-btn.delete-btn:hover {
+    color: #e67e22;
+    background: #fdf2e9;
+}
+
+.draw-toolbar-btn.cancel-btn:hover {
+    color: #c0392b;
+    background: #fdedec;
+}
+
+/* Override previous specific styling */
+.draw-toolbar-btn.finish-btn,
+.draw-toolbar-btn.delete-btn,
+.draw-toolbar-btn.cancel-btn,
+.draw-toolbar-btn.parallel-btn,
+.draw-toolbar-btn.contiguous-btn,
+.draw-toolbar-btn.road-middle-btn {
+    background: white;
+}
+
+/* Parallel button specific styling */
+.draw-toolbar-btn.parallel-btn:hover {
+    color: #8e44ad;
+    background: #f5eef8;
+}
+
+.draw-toolbar-btn.parallel-btn.active {
+    background: #8e44ad;
+    color: white;
+}
+
+/* Contiguous button specific styling */
+.draw-toolbar-btn.contiguous-btn:hover {
+    color: #2c3e50;
+    background: #eaeded;
+}
+
+.draw-toolbar-btn.contiguous-btn.active {
+    background: #2c3e50;
+    color: white;
+}
+
+/* Road Middle button specific styling */
+.draw-toolbar-btn.road-middle-btn:hover {
+    color: #00bc8c;
+    background: #e8f8f5;
+}
+
+.draw-toolbar-btn.road-middle-btn.active {
+    background: #00bc8c;
+    color: white;
+}
+
+/* Road Middle Centerline Tooltips and Badges */
+.road-middle-tooltip {
+    background: rgba(13, 27, 42, 0.9) !important;
+    border: 1px solid #00bc8c !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    border-radius: 6px !important;
+    padding: 3px 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 188, 140, 0.3) !important;
+}
+
+.road-middle-tooltip::before {
+    border-right-color: #00bc8c !important;
+}
+
+.road-middle-badge {
+    background: linear-gradient(135deg, #00bc8c, #009688);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    white-space: nowrap;
+}
+
+.road-middle-label {
+    background: transparent !important;
+    border: none !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+
+/* Parallel boundary preview line */
+.parallel-preview-line {
+    stroke: #8e44ad;
+    stroke-width: 3;
+    stroke-dasharray: 8, 8;
+    fill: none;
+    opacity: 0.8;
+}
+
+/* Reference boundary highlight */
+.parallel-reference-highlight {
+    stroke: #e74c3c !important;
+    stroke-width: 4 !important;
+    stroke-dasharray: 10, 5 !important;
+}
+
+/* Point markers for parallel mode */
+.parallel-point-marker {
+    background: #8e44ad;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Laser Mode Styles */
+.laser-line {
+    filter: drop-shadow(0 0 5px #00ffff) drop-shadow(0 0 10px #00ffff);
+    stroke: #00ffff;
+    stroke-width: 3;
+    stroke-dasharray: 5, 5;
+    animation: laser-dash 1s linear infinite;
+    pointer-events: none;
+    /* Let clicks pass through */
+    opacity: 0.8;
+}
+
+@keyframes laser-dash {
+    to {
+        stroke-dashoffset: -10;
+    }
+}
+
+/* Custom Leaflet Control for Laser All */
+.leaflet-control-laser-all a {
+    font-size: 18px;
+    /* Slightly larger icon */
+    color: #333;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    /* Standard Leaflet size */
+    height: 30px;
+}
+
+.leaflet-control-laser-all a.active {
+    background-color: #00ffff;
+    /* Neon cyan to match laser */
+    color: #000;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Disable all interactions, cursor changes, and hover tooltips for boundaries when boundary mode is inactive */
+.admin-boundary-inactive .admin-boundary-polygon,
+.admin-boundary-inactive .admin-boundary-hit-area {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+/* ==================== BOUNDARY CYCLE HINT POPUP ==================== */
+.boundary-cycle-hint-popup .leaflet-popup-content-wrapper {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15), 0 1px 4px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(52, 152, 219, 0.25);
+    padding: 0;
+    min-width: 120px;
+}
+
+.boundary-cycle-hint-popup .leaflet-popup-content {
+    margin: 8px 12px;
+    line-height: 1.4;
+}
+
+.boundary-cycle-hint-popup .leaflet-popup-tip {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(52, 152, 219, 0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ==================== FRONTIÈRE BOUNDARY STREETS MODAL ==================== */
+#frontierStreetsModal.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+#frontierStreetsModal .frontier-modal-card {
+    background: #ffffff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    animation: frontierModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+}
+
+@keyframes frontierModalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.frontier-modal-header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    border-bottom: 2px solid rgba(230, 126, 34, 0.3);
+}
+
+.frontier-modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #e67e22, #f39c12, #27ae60);
+}
+
+.frontier-modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.frontier-modal-icon-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(230, 126, 34, 0.2), rgba(243, 156, 18, 0.1));
+    border: 1px solid rgba(230, 126, 34, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.frontier-modal-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+
+.frontier-modal-subtitle {
+    margin: 2px 0 0 0;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.frontier-modal-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.15s ease;
+}
+
+.frontier-modal-close:hover {
+    background: rgba(231, 76, 60, 0.2);
+    border-color: rgba(231, 76, 60, 0.5);
+    color: #ff6b6b;
+    transform: scale(1.05);
+}
+
+.frontier-modal-body {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.frontier-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.frontier-field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.frontier-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.frontier-input,
+.frontier-select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    outline: none;
+    font-family: inherit;
+    height: 36px;
+}
+
+.frontier-input:focus,
+.frontier-select:focus {
+    background: #ffffff;
+    border-color: #e67e22;
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.15);
+}
+
+.frontier-target-boundary-box {
+    padding: 2px 4px;
+    background: #f1f5f9;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    box-sizing: border-box;
+}
+
+.frontier-target-boundary-box select {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+    outline: none;
+    cursor: pointer;
+}
+
+.frontier-toggle-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.frontier-toggle-card:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.frontier-toggle-card input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    accent-color: #e67e22;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.frontier-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.frontier-toggle-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.frontier-toggle-desc {
+    font-size: 10.5px;
+    color: #64748b;
+    line-height: 1.2;
+}
+
+.frontier-modal-footer {
+    padding: 12px 20px 16px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.frontier-btn-primary {
+    flex: 1;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+    transition: all 0.2s ease;
+}
+
+.frontier-btn-primary:hover {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    box-shadow: 0 6px 16px rgba(230, 126, 34, 0.45);
+    transform: translateY(-1px);
+}
+
+.frontier-btn-primary:active {
+    transform: translateY(0);
+}
+
+.frontier-btn-secondary {
+    padding: 10px 16px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.frontier-btn-secondary:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #1e293b;
+}

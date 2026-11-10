@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Variables Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .demo-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .demo-section h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .columns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .column-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .column-card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 16px;
+        }
+        .column-values {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+        .pattern {
+            background: #e7f3ff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .no-pattern {
+            background: #fff3cd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            color: #856404;
+        }
+        .variable-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        .variable-badge {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+        }
+        .variable-badge.builtin {
+            background: #28a745;
+        }
+        .variable-badge.custom {
+            background: #667eea;
+        }
+        .variable-badge.excluded {
+            background: #dc3545;
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .info-box strong {
+            color: #0c5460;
+        }
+        .example-flow {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        .flow-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .flow-content {
+            flex: 1;
+        }
+        .arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Dynamic Variables & Universal Pattern Detection</h1>
+        <p class="subtitle">See how the system automatically detects patterns and generates dynamic variable lists</p>
+
+        <!-- Demo Section 1: Sample Data -->
+        <div class="demo-section">
+            <h2>📊 Sample Data (3 Pins)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pin</th>
+                        <th>House Name</th>
+                        <th>Street</th>
+                        <th>Commune</th>
+                        <th>Building Levels</th>
+                        <th>Zone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pin 1</td>
+                        <td>264</td>
+                        <td>Main St</td>
+                        <td>Dakar</td>
+                        <td>2</td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td>Pin 2</td>
+                        <td>369</td>
+                        <td>Oak Ave</td>
+                        <td>Pikine</td>
+                        <td>3</td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td>Pin 3</td>
+                        <td>471</td>
+                        <td>Elm Rd</td>
+                        <td>Rufisque</td>
+                        <td>1</td>
+                        <td>A</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Demo Section 2: Custom Columns with Patterns -->
+        <div class="demo-section">
+            <h2>🔍 Custom Columns & Detected Patterns</h2>
+            <div class="columns-grid">
+                <div class="column-card">
+                    <h3>📝 Column: "name"</h3>
+                    <div class="column-values">
+                        <strong>Values:</strong><br>
+                        • Villa 264<br>
+                        • Villa 369<br>
+                        • Villa 471
+                    </div>
+                    <div class="pattern">
+                        ✅ Pattern: Villa (house_name)
+                    </div>
+                </div>
+
+                <div class="column-card">
+                    <h3>📍 Column: "address"</h3>
+                    <div class="column-values">
+                        <strong>Values:</strong><br>
+                        • 264 Main St<br>
+                        • 369 Oak Ave<br>
+                        • 471 Elm Rd
+                    </div>
+                    <div class="pattern">
+                        ✅ Pattern: (house_name) (street_name)
+                    </div>
+                </div>
+
+                <div class="column-card">
+                    <h3>🏢 Column: "building:levels"</h3>
+                    <div class="column-values">
+                        <strong>Values:</strong><br>
+                        • 2 floors<br>
+                        • 3 floors<br>
+                        • 1 floors
+                    </div>
+                    <div class="pattern">
+                        ✅ Pattern: (building_levels) floors
+                    </div>
+                </div>
+
+                <div class="column-card">
+                    <h3>🌍 Column: "full_location"</h3>
+                    <div class="column-values">
+                        <strong>Values:</strong><br>
+                        • House 264, Dakar<br>
+                        • House 369, Pikine<br>
+                        • House 471, Rufisque
+                    </div>
+                    <div class="pattern">
+                        ✅ Pattern: House (house_name), (commune)
+                    </div>
+                </div>
+
+                <div class="column-card">
+                    <h3>📌 Column: "zone"</h3>
+                    <div class="column-values">
+                        <strong>Values:</strong><br>
+                        • A<br>
+                        • A<br>
+                        • A
+                    </div>
+                    <div class="no-pattern">
+                        ⚠️ No pattern (constant value)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Section 3: Dynamic Variables -->
+        <div class="demo-section">
+            <h2>🎨 Dynamic Variables for Each Column</h2>
+            
+            <div class="info-box">
+                <strong>Key Rule:</strong> Only columns with <span class="highlight">varying values</span> appear as variables. Constant-value columns (like "zone") are excluded.
+            </div>
+
+            <div class="example-flow">
+                <h3>When Editing "name" Column:</h3>
+                <div class="variable-list">
+                    <span class="variable-badge builtin">(house_name)</span>
+                    <span class="variable-badge builtin">(coordinates)</span>
+                    <span class="variable-badge builtin">(latitude)</span>
+                    <span class="variable-badge builtin">(longitude)</span>
+                    <span class="variable-badge builtin">(street_name)</span>
+                    <span class="variable-badge custom">(address)</span>
+                    <span class="variable-badge custom">(building_levels)</span>
+                    <span class="variable-badge custom">(commune)</span>
+                    <span class="variable-badge custom">(full_location)</span>
+                    <span class="variable-badge excluded">(zone)</span>
+                    <span class="variable-badge excluded">(name)</span>
+                </div>
+                <div class="info-box">
+                    <strong>Excluded:</strong> "zone" (constant value) and "name" (editing itself)
+                </div>
+            </div>
+
+            <div class="example-flow">
+                <h3>When Editing "building:levels" Column:</h3>
+                <div class="variable-list">
+                    <span class="variable-badge builtin">(house_name)</span>
+                    <span class="variable-badge builtin">(coordinates)</span>
+                    <span class="variable-badge builtin">(latitude)</span>
+                    <span class="variable-badge builtin">(longitude)</span>
+                    <span class="variable-badge builtin">(street_name)</span>
+                    <span class="variable-badge custom">(name)</span>
+                    <span class="variable-badge custom">(address)</span>
+                    <span class="variable-badge custom">(building_levels)</span>
+                    <span class="variable-badge custom">(commune)</span>
+                    <span class="variable-badge custom">(full_location)</span>
+                    <span class="variable-badge excluded">(zone)</span>
+                    <span class="variable-badge excluded">(building_levels)</span>
+                </div>
+                <div class="info-box">
+                    <strong>Note:</strong> "building_levels" raw column is available, allowing pattern like "(building_levels) floors"
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Section 4: Example Workflow -->
+        <div class="demo-section">
+            <h2>🚀 Example Workflow</h2>
+            
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content">
+                    <strong>Create "building_levels" column</strong><br>
+                    Values: 1, 2, 3 (varying values)
+                </div>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content">
+                    <strong>Create "building:levels" column</strong><br>
+                    Click "Add Custom Column" → System shows <span class="variable-badge custom">(building_levels)</span> as available variable
+                </div>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content">
+                    <strong>Enter template</strong><br>
+                    Type: <code>(building_levels) floors</code>
+                </div>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div class="flow-content">
+                    <strong>Result</strong><br>
+                    Pin 1: "2 floors"<br>
+                    Pin 2: "3 floors"<br>
+                    Pin 3: "1 floors"
+                </div>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <div class="flow-step">
+                <div class="flow-number">5</div>
+                <div class="flow-content">
+                    <strong>Edit "building:levels" column</strong><br>
+                    Click column header → Modal shows template <code>(building_levels) floors</code> (not "2 floors")
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Section 5: Benefits -->
+        <div class="demo-section">
+            <h2>✨ Key Benefits</h2>
+            <div class="columns-grid">
+                <div class="column-card">
+                    <h3>🎯 Universal</h3>
+                    <p>Works with ANY column name, not just "name" or "address"</p>
+                </div>
+                <div class="column-card">
+                    <h3>🧠 Intelligent</h3>
+                    <p>Automatically detects patterns without manual configuration</p>
+                </div>
+                <div class="column-card">
+                    <h3>🔄 Dynamic</h3>
+                    <p>Variable list adapts based on which columns have varying values</p>
+                </div>
+                <div class="column-card">
+                    <h3>🎨 Flexible</h3>
+                    <p>Create complex cross-column references and templates</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

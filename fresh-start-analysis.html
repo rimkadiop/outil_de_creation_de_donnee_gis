@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Start Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .analysis-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .code-block {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            border-left: 4px solid #007bff;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button.danger {
+            background: #dc3545;
+        }
+        .test-button:hover {
+            opacity: 0.8;
+        }
+        .results {
+            background: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="analysis-container">
+        <h1>🔄 Fresh Start Analysis - Pin Auto-Loading Disabled</h1>
+        
+        <div class="section">
+            <h3>✅ Problem Identified & Fixed</h3>
+            <div class="status success">
+                ✅ Automatic pin loading has been disabled. App will now start fresh each time.
+            </div>
+            
+            <h4>Change Made:</h4>
+            <div class="code-block">// BEFORE (line 5846)
+await app.loadPins();
+
+// AFTER (line 5846)
+// Automatic pin loading disabled - app starts fresh
+// await app.loadPins();</div>
+        </div>
+
+        <div class="section">
+            <h3>🔍 Auto-Loading Sources Analyzed</h3>
+            
+            <h4>1. Main Initialization (FIXED):</h4>
+            <div class="code-block">// Line 5846 - DISABLED
+// await app.loadPins();</div>
+            
+            <h4>2. Event Listeners (ALREADY DISABLED):</h4>
+            <div class="code-block">// Line 641 - ALREADY COMMENTED OUT
+// window.addEventListener('load', () => this.loadPins());</div>
+            
+            <div class="status info">
+                ℹ️ Both automatic loading sources have been disabled
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>💾 localStorage Data Management</h3>
+            <p>The app stores data in localStorage under these keys:</p>
+            <ul>
+                <li><code>cadastral_pins</code> - Pin location data</li>
+                <li><code>cadastral_house_data</code> - House data with custom columns</li>
+                <li><code>cadastral_custom_columns</code> - Custom column definitions</li>
+                <li><code>rangeFillAutoStart</code> - Range fill mode setting</li>
+                <li><code>searchTerm</code> - Last search term</li>
+            </ul>
+            
+            <div class="status warning">
+                ⚠️ Data is still stored in localStorage but won't load automatically
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🧹 Clear All Data (Optional)</h3>
+            <p>If you want to completely clear all stored data:</p>
+            
+            <button class="test-button" onclick="checkStoredData()">Check Stored Data</button>
+            <button class="test-button danger" onclick="clearAllData()">Clear All Data</button>
+            <button class="test-button" onclick="clearPinsOnly()">Clear Pins Only</button>
+            
+            <div id="storage-results" class="results"></div>
+        </div>
+
+        <div class="section">
+            <h3>🎯 Expected Behavior</h3>
+            <div class="status success">
+                <strong>✅ Fresh Start:</strong> App loads with no pins on the map<br>
+                <strong>✅ Clean Slate:</strong> Empty table, no house data<br>
+                <strong>✅ Manual Loading:</strong> Data only loads when you import CSV/Excel<br>
+                <strong>✅ Custom Columns:</strong> Still preserved (if you want to keep them)
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🔧 Manual Data Loading</h3>
+            <p>You can still load data manually using:</p>
+            <ul>
+                <li><strong>Import CSV:</strong> Use the import button to load CSV files</li>
+                <li><strong>Import Excel:</strong> Use the import button to load Excel files</li>
+                <li><strong>Add Pins:</strong> Manually add pins by clicking on the map</li>
+            </ul>
+        </div>
+
+        <p style="text-align: center; margin-top: 30px; color: #666;">
+            <a href="index.html" style="color: #007bff; text-decoration: none; font-weight: bold;">
+                ← Back to Cadastral Mapping App (Fresh Start)
+            </a>
+        </p>
+    </div>
+
+    <script>
+        function checkStoredData() {
+            const results = document.getElementById('storage-results');
+            let output = 'Stored Data Analysis:\n\n';
+            
+            const keys = [
+                'cadastral_pins',
+                'cadastral_house_data', 
+                'cadastral_custom_columns',
+                'rangeFillAutoStart',
+                'searchTerm'
+            ];
+            
+            keys.forEach(key => {
+                const data = localStorage.getItem(key);
+                if (data) {
+                    try {
+                        const parsed = JSON.parse(data);
+                        if (Array.isArray(parsed)) {
+                            output += `${key}: ${parsed.length} items\n`;
+                        } else {
+                            output += `${key}: ${typeof parsed} data\n`;
+                        }
+                    } catch (e) {
+                        output += `${key}: ${data.length} characters\n`;
+                    }
+                } else {
+                    output += `${key}: No data\n`;
+                }
+            });
+            
+            results.textContent = output;
+        }
+        
+        function clearAllData() {
+            if (!confirm('Are you sure you want to clear ALL stored data? This cannot be undone.')) {
+                return;
+            }
+            
+            const keys = [
+                'cadastral_pins',
+                'cadastral_house_data', 
+                'cadastral_custom_columns',
+                'rangeFillAutoStart',
+                'searchTerm'
+            ];
+            
+            keys.forEach(key => localStorage.removeItem(key));
+            
+            const results = document.getElementById('storage-results');
+            results.textContent = 'All data cleared! Refresh the app for a completely fresh start.';
+        }
+        
+        function clearPinsOnly() {
+            if (!confirm('Clear only pin data? Custom columns will be preserved.')) {
+                return;
+            }
+            
+            localStorage.removeItem('cadastral_pins');
+            localStorage.removeItem('cadastral_house_data');
+            
+            const results = document.getElementById('storage-results');
+            results.textContent = 'Pin data cleared! Custom columns preserved. Refresh the app.';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Reconnaissance Vocale Française Sans Points</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin: 25px 0;
+            border: 2px solid #27ae60;
+        }
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+            text-align: center;
+        }
+        .modal-content label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .input-with-voice {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .input-with-voice input {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 15px;
+            padding-right: 55px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .input-with-voice input:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+            background: #f8fff8;
+        }
+        .voice-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #27ae60;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 18px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(39, 174, 96, 0.3);
+        }
+        .voice-btn:hover {
+            background: #229954;
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        .voice-btn.listening {
+            background: #e74c3c;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                transform: translateY(-50%) scale(1);
+                box-shadow: 0 3px 10px rgba(231, 76, 60, 0.3);
+            }
+            50% {
+                transform: translateY(-50%) scale(1.1);
+                box-shadow: 0 8px 20px rgba(231, 76, 60, 0.5);
+            }
+        }
+        .auto-voice-hint {
+            background: linear-gradient(135deg, #d5f4e6 0%, #e8f5e8 100%);
+            border: 1px solid #27ae60;
+            border-radius: 8px;
+            padding: 12px 15px;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.1);
+            margin-bottom: 15px;
+        }
+        .auto-voice-hint strong {
+            color: #1e8449;
+        }
+        .voice-status {
+            background: #e8f4ff;
+            border: 1px solid #3498db;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #2c3e50;
+            animation: fadeIn 0.3s ease;
+            font-weight: 500;
+        }
+        .voice-status.listening {
+            background: linear-gradient(135deg, #ffeaea 0%, #ffe0e0 100%);
+            border-color: #e74c3c;
+            color: #c0392b;
+        }
+        .voice-status.success {
+            background: linear-gradient(135deg, #d5f4e6 0%, #c8e6c9 100%);
+            border-color: #27ae60;
+            color: #1e8449;
+        }
+        .voice-status.error {
+            background: linear-gradient(135deg, #fdeaea 0%, #ffcdd2 100%);
+            border-color: #e74c3c;
+            color: #c0392b;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            margin: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        .test-examples {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .example-item {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 15px;
+            text-align: center;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        .example-item:hover {
+            background: #e8f4ff;
+            border-color: #3498db;
+            transform: scale(1.02);
+        }
+        .example-item.number {
+            border-color: #f39c12;
+            background: #fef9e7;
+        }
+        .example-item.letter {
+            border-color: #9b59b6;
+            background: #f4ecf7;
+        }
+        .test-results {
+            background: linear-gradient(135deg, #e8f4ff 0%, #f0f8ff 100%);
+            border: 2px solid #3498db;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .test-results h4 {
+            margin-top: 0;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .result-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .result-label {
+            font-weight: 500;
+            color: #555;
+        }
+        .result-value {
+            font-weight: bold;
+            color: #3498db;
+            font-family: monospace;
+        }
+        .dot-test {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .dot-test h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="header">
+            <h1>🇫🇷 Test Reconnaissance Vocale Française</h1>
+            <p>Vérification de la reconnaissance française sans points automatiques</p>
+        </div>
+        
+        <div class="dot-test">
+            <h4>🎯 Test Principal: Suppression des Points</h4>
+            <p>Ce test vérifie que les points automatiques sont supprimés du texte reconnu</p>
+        </div>
+        
+        <div class="modal-content">
+            <h3>Ajouter les Informations de la Maison</h3>
+            <label for="houseName">Nom/Numéro de la Maison:</label>
+            <div class="input-with-voice">
+                <input type="text" id="houseName" placeholder="ex: Maison 101, Bâtiment A-5" autofocus>
+                <button id="voiceInputBtn" class="voice-btn" title="Cliquez pour parler en français">
+                    🎤
+                </button>
+            </div>
+            <div class="auto-voice-hint">
+                🎤 <strong>Reconnaissance française:</strong> Parlez clairement en français
+            </div>
+            <div id="voiceStatus" class="voice-status" style="display: none;">
+                <span id="voiceStatusText">Écoute...</span>
+            </div>
+            <div class="modal-buttons">
+                <button id="confirmName" class="btn btn-primary">Tester</button>
+                <button id="clearInput" class="btn btn-secondary">Effacer</button>
+            </div>
+        </div>
+        
+        <div class="test-examples">
+            <h4>🏠 Exemples à Tester (Nombres Français)</h4>
+            <div class="examples-grid">
+                <div class="example-item number">Maison cent un</div>
+                <div class="example-item number">Bâtiment vingt-trois</div>
+                <div class="example-item number">Appartement quarante-cinq</div>
+                <div class="example-item number">Villa deux cents</div>
+                <div class="example-item number">Studio trente et un</div>
+                <div class="example-item number">Logement cinquante-six</div>
+            </div>
+            
+            <h4>🔤 Exemples à Tester (Lettres Françaises)</h4>
+            <div class="examples-grid">
+                <div class="example-item letter">Bâtiment ah cinq</div>
+                <div class="example-item letter">Studio trois say</div>
+                <div class="example-item letter">Appartement bay douze</div>
+                <div class="example-item letter">Local day sept</div>
+                <div class="example-item letter">Bureau euh quinze</div>
+                <div class="example-item letter">Maison eff dix</div>
+            </div>
+        </div>
+        
+        <div class="test-results">
+            <h4>📊 Résultats du Test</h4>
+            <div class="result-item">
+                <span class="result-label">Texte Original:</span>
+                <span class="result-value" id="originalText">Aucun</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Texte Nettoyé:</span>
+                <span class="result-value" id="cleanedText">Aucun</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Points Supprimés:</span>
+                <span class="result-value" id="dotsRemoved">Non</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Nombres Convertis:</span>
+                <span class="result-value" id="numbersConverted">Non</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Lettres Converties:</span>
+                <span class="result-value" id="lettersConverted">Non</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class FrenchVoiceNoDotTest {
+            constructor() {
+                this.recognition = null;
+                this.setupEventListeners();
+            }
+            
+            setupEventListeners() {
+                document.getElementById('voiceInputBtn').addEventListener('click', () => {
+                    this.startVoiceInput();
+                });
+                
+                document.getElementById('confirmName').addEventListener('click', () => {
+                    const houseName = document.getElementById('houseName').value.trim();
+                    if (houseName) {
+                        alert(`Nom de maison testé: "${houseName}"`);
+                    } else {
+                        alert('Veuillez entrer ou dire un nom de maison');
+                    }
+                });
+                
+                document.getElementById('clearInput').addEventListener('click', () => {
+                    document.getElementById('houseName').value = '';
+                    this.resetResults();
+                    this.hideVoiceStatus();
+                });
+            }
+            
+            startVoiceInput() {
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                    this.showVoiceStatus('Saisie vocale non supportée dans ce navigateur', 'error');
+                    return;
+                }
+
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                this.recognition = new SpeechRecognition();
+                
+                // Configuration française
+                this.recognition.continuous = false;
+                this.recognition.interimResults = false;
+                this.recognition.lang = 'fr-FR'; // FRANÇAIS
+                this.recognition.maxAlternatives = 3;
+
+                const voiceBtn = document.getElementById('voiceInputBtn');
+                const houseNameInput = document.getElementById('houseName');
+
+                voiceBtn.classList.add('listening');
+                voiceBtn.innerHTML = '🔴';
+                this.showVoiceStatus('Écoute... Parlez clairement en français', 'listening');
+
+                this.recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    const confidence = event.results[0][0].confidence;
+                    
+                    console.log('Résultat reconnaissance vocale française:', transcript, 'Confiance:', confidence);
+                    
+                    // Nettoyer le texte français et supprimer les points
+                    const cleanedTranscript = this.sophisticatedFrenchCleaning(transcript);
+                    
+                    // Analyser les changements
+                    this.analyzeChanges(transcript, cleanedTranscript);
+                    
+                    // Insérer le texte nettoyé
+                    houseNameInput.value = cleanedTranscript;
+                    houseNameInput.focus();
+                    
+                    // Afficher le succès en français
+                    this.showVoiceStatus(`Reconnu: "${cleanedTranscript}" (${Math.round(confidence * 100)}% de confiance)`, 'success');
+                    
+                    setTimeout(() => {
+                        this.hideVoiceStatus();
+                    }, 3000);
+                    
+                    this.resetVoiceButton();
+                };
+
+                this.recognition.onerror = (event) => {
+                    console.error('Erreur reconnaissance vocale française:', event.error);
+                    
+                    let errorMessage = 'Échec de la reconnaissance vocale';
+                    switch (event.error) {
+                        case 'no-speech':
+                            errorMessage = 'Aucune parole détectée. Veuillez réessayer.';
+                            break;
+                        case 'audio-capture':
+                            errorMessage = 'Microphone non accessible. Vérifiez les permissions.';
+                            break;
+                        case 'not-allowed':
+                            errorMessage = 'Permission du microphone refusée.';
+                            break;
+                        case 'network':
+                            errorMessage = 'Erreur réseau. Vérifiez votre connexion.';
+                            break;
+                        default:
+                            errorMessage = `Erreur: ${event.error}`;
+                    }
+                    
+                    this.showVoiceStatus(errorMessage, 'error');
+                    this.resetVoiceButton();
+                    
+                    setTimeout(() => {
+                        this.hideVoiceStatus();
+                    }, 5000);
+                };
+
+                this.recognition.onend = () => {
+                    this.resetVoiceButton();
+                };
+
+                try {
+                    this.recognition.start();
+                } catch (error) {
+                    this.showVoiceStatus('Échec du démarrage de la reconnaissance vocale', 'error');
+                    this.resetVoiceButton();
+                }
+            }
+            
+            sophisticatedFrenchCleaning(transcript) {
+                if (!transcript) return '';
+                
+                let cleaned = transcript.trim();
+                
+                // SUPPRIMER LES POINTS AUTOMATIQUES
+                cleaned = cleaned.replace(/\.$/, ''); // Point final
+                cleaned = cleaned.replace(/\.\s*$/, ''); // Point final avec espaces
+                cleaned = cleaned.replace(/\s*\.\s*/g, ' '); // Points au milieu
+                
+                let lowerCleaned = cleaned.toLowerCase();
+                
+                // Nombres français
+                const numberReplacements = {
+                    'un': '1', 'deux': '2', 'trois': '3', 'quatre': '4', 'cinq': '5',
+                    'six': '6', 'sept': '7', 'huit': '8', 'neuf': '9', 'dix': '10',
+                    'onze': '11', 'douze': '12', 'treize': '13', 'quatorze': '14', 'quinze': '15',
+                    'seize': '16', 'vingt': '20', 'trente': '30', 'quarante': '40', 'cinquante': '50',
+                    'soixante': '60', 'cent': '100', 'deux cents': '200'
+                };
+                
+                for (const [french, digit] of Object.entries(numberReplacements)) {
+                    const regex = new RegExp(`\\b${french}\\b`, 'gi');
+                    lowerCleaned = lowerCleaned.replace(regex, digit);
+                }
+                
+                // Nombres composés
+                lowerCleaned = lowerCleaned.replace(/vingt[- ]et[- ]un/gi, '21');
+                lowerCleaned = lowerCleaned.replace(/vingt[- ]trois/gi, '23');
+                lowerCleaned = lowerCleaned.replace(/trente[- ]et[- ]un/gi, '31');
+                lowerCleaned = lowerCleaned.replace(/quarante[- ]cinq/gi, '45');
+                lowerCleaned = lowerCleaned.replace(/cinquante[- ]six/gi, '56');
+                lowerCleaned = lowerCleaned.replace(/cent[- ]un/gi, '101');
+                
+                // Types de bâtiments
+                const buildingReplacements = {
+                    'maison': 'Maison', 'bâtiment': 'Bâtiment', 'appartement': 'Appartement',
+                    'villa': 'Villa', 'studio': 'Studio', 'logement': 'Logement',
+                    'local': 'Local', 'bureau': 'Bureau'
+                };
+                
+                for (const [variation, standard] of Object.entries(buildingReplacements)) {
+                    const regex = new RegExp(`\\b${variation}\\b`, 'gi');
+                    lowerCleaned = lowerCleaned.replace(regex, standard);
+                }
+                
+                // Lettres françaises
+                const letterReplacements = {
+                    'ah': 'A', 'bay': 'B', 'say': 'C', 'day': 'D', 'euh': 'E', 'eff': 'F'
+                };
+                
+                for (const [pronunciation, letter] of Object.entries(letterReplacements)) {
+                    const regex = new RegExp(`\\b${pronunciation}\\b`, 'gi');
+                    lowerCleaned = lowerCleaned.replace(regex, letter);
+                }
+                
+                // Nettoyage final
+                lowerCleaned = lowerCleaned.replace(/\s+/g, ' ').trim();
+                lowerCleaned = lowerCleaned.replace(/\b\w/g, l => l.toUpperCase());
+                
+                return lowerCleaned;
+            }
+            
+            analyzeChanges(original, cleaned) {
+                document.getElementById('originalText').textContent = original;
+                document.getElementById('cleanedText').textContent = cleaned;
+                
+                // Vérifier suppression des points
+                const hadDots = original.includes('.');
+                const dotsRemoved = hadDots && !cleaned.includes('.');
+                document.getElementById('dotsRemoved').textContent = dotsRemoved ? 'Oui ✅' : (hadDots ? 'Non ❌' : 'N/A');
+                
+                // Vérifier conversion des nombres
+                const frenchNumbers = ['un', 'deux', 'trois', 'quatre', 'cinq', 'vingt', 'trente', 'cent'];
+                const hadFrenchNumbers = frenchNumbers.some(num => original.toLowerCase().includes(num));
+                const hasDigits = /\d/.test(cleaned);
+                document.getElementById('numbersConverted').textContent = 
+                    (hadFrenchNumbers && hasDigits) ? 'Oui ✅' : (hadFrenchNumbers ? 'Non ❌' : 'N/A');
+                
+                // Vérifier conversion des lettres
+                const frenchLetters = ['ah', 'bay', 'say', 'day', 'euh', 'eff'];
+                const hadFrenchLetters = frenchLetters.some(letter => original.toLowerCase().includes(letter));
+                const hasConvertedLetters = /[A-F]/.test(cleaned);
+                document.getElementById('lettersConverted').textContent = 
+                    (hadFrenchLetters && hasConvertedLetters) ? 'Oui ✅' : (hadFrenchLetters ? 'Non ❌' : 'N/A');
+            }
+            
+            resetResults() {
+                document.getElementById('originalText').textContent = 'Aucun';
+                document.getElementById('cleanedText').textContent = 'Aucun';
+                document.getElementById('dotsRemoved').textContent = 'Non';
+                document.getElementById('numbersConverted').textContent = 'Non';
+                document.getElementById('lettersConverted').textContent = 'Non';
+            }
+            
+            resetVoiceButton() {
+                const voiceBtn = document.getElementById('voiceInputBtn');
+                voiceBtn.classList.remove('listening');
+                voiceBtn.innerHTML = '🎤';
+            }
+
+            showVoiceStatus(message, type = 'info') {
+                const statusDiv = document.getElementById('voiceStatus');
+                const statusText = document.getElementById('voiceStatusText');
+                
+                statusText.textContent = message;
+                statusDiv.className = `voice-status ${type}`;
+                statusDiv.style.display = 'block';
+            }
+
+            hideVoiceStatus() {
+                const statusDiv = document.getElementById('voiceStatus');
+                statusDiv.style.display = 'none';
+            }
+        }
+        
+        // Initialiser le test
+        const frenchVoiceTest = new FrenchVoiceNoDotTest();
+    </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Detect Custom Columns Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            border-left: 4px solid #007bff;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .test-button:hover {
+            background: #0056b3;
+        }
+
+        .sample-data {
+            background: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .feature-card h4 {
+            margin-top: 0;
+            color: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>🔄 Auto-Detect Custom Columns - Feature Test</h1>
+
+        <div class="section">
+            <h3>✅ Feature Implementation Complete</h3>
+            <div class="status success">
+                The auto-detect custom columns feature has been successfully implemented and is ready for testing!
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔍 Smart Detection</h4>
+                    <p>Automatically scans CSV/Excel headers and identifies custom columns beyond the standard ones
+                        (House Name, Coordinates, Street Name).</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🎯 Intelligent Defaults</h4>
+                    <p>Analyzes imported data to determine the most common value for each column and sets it as the
+                        default value.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🚫 Duplicate Prevention</h4>
+                    <p>Prevents creating duplicate columns by checking existing custom columns with case-insensitive
+                        comparison.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>⚡ Seamless Integration</h4>
+                    <p>Works with existing custom column system, search functionality, and export features without any
+                        configuration.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📊 Sample Data for Testing</h3>
+            <p>Here's the sample data from your "unite 14 showcase.csv" file that will be auto-detected:</p>
+
+            <div class="sample-data">House Name,Coordinates,Street Name,commune,region,commune
+                d'arrondissement,subdivision,departement
+                264,"14.751737, -17.437481",Rue PO-02,parcelles assainies,Dakar,parcelles assainies,unite 14,Dakar
+                369,"14.752853, -17.435428",Rue PA14-29,parcelles assainies,Dakar,parcelles assainies,unite 14,Dakar
+                341,"14.752758, -17.435575",Rue PA14-29,parcelles assainies,Dakar,parcelles assainies,unite 14,Dakar
+            </div>
+
+            <div class="status info">
+                <strong>Auto-Detected Columns:</strong> commune, region, commune d'arrondissement, subdivision,
+                departement
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🔧 How It Works</h3>
+
+            <h4>1. Header Analysis</h4>
+            <div class="code-block">// Scan all headers in the imported file
+                const firstRow = data[0];
+                const existingHeaders = ['House Name', 'Coordinates', 'Street Name'];
+
+                // Find custom headers (not standard columns)
+                const customHeaders = Object.keys(firstRow).filter(header =>
+                !existingHeaders.includes(header) &&
+                header.trim() !== '' &&
+                !this.customColumns.some(col => col.name.toLowerCase() === header.toLowerCase())
+                );</div>
+
+            <h4>2. Smart Default Detection</h4>
+            <div class="code-block">// Analyze data to find most common value
+                getMostCommonValue(values) {
+                const counts = {};
+                values.forEach(value => {
+                const cleanValue = String(value).trim();
+                if (cleanValue) {
+                counts[cleanValue] = (counts[cleanValue] || 0) + 1;
+                }
+                });
+
+                // Return the most frequent value
+                let mostCommon = '';
+                let maxCount = 0;
+                for (const [value, count] of Object.entries(counts)) {
+                if (count > maxCount) {
+                maxCount = count;
+                mostCommon = value;
+                }
+                }
+                return mostCommon;
+                }</div>
+
+            <h4>3. Column Creation</h4>
+            <div class="code-block">// Create custom column for each detected header
+                for (const header of customHeaders) {
+                const columnId = Date.now() + Math.random();
+                const values = data.map(row => row[header]).filter(val => val && val.trim() !== '');
+                const defaultValue = this.getMostCommonValue(values) || '';
+
+                const newColumn = {
+                id: columnId,
+                name: header.trim(),
+                defaultValue: defaultValue
+                };
+
+                this.customColumns.push(newColumn);
+                }</div>
+        </div>
+
+        <div class="section">
+            <h3>🎯 Testing Instructions</h3>
+            <ol>
+                <li><strong>Open Main App:</strong> Go back to the main cadastral mapping application</li>
+                <li><strong>Import File:</strong> Click the import button and select your CSV/Excel file</li>
+                <li><strong>Watch Auto-Detection:</strong> Observe status messages showing column detection</li>
+                <li><strong>Verify Columns:</strong> Check that new custom columns appear in the table</li>
+                <li><strong>Check Data:</strong> Verify that all imported data is properly populated</li>
+                <li><strong>Test Export:</strong> Export the data to confirm custom columns are included</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h3>📋 Expected Results</h3>
+
+            <h4>Status Messages You'll See:</h4>
+            <div class="status info">
+                Auto-detecting 5 custom columns: commune, region, commune d'arrondissement, subdivision, departement
+            </div>
+            <div class="status success">
+                Created 5 new custom columns from import file
+            </div>
+            <div class="status success">
+                Successfully imported 150 house pins
+            </div>
+
+            <h4>Table Changes:</h4>
+            <ul>
+                <li>✅ New columns appear automatically in the table header</li>
+                <li>✅ Each column has a remove (×) button for deletion</li>
+                <li>✅ All imported data is populated in the appropriate columns</li>
+                <li>✅ Default values are applied to existing pins</li>
+                <li>✅ Columns are immediately editable and searchable</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>🔍 Advanced Features</h3>
+
+            <h4>Intelligent Default Values</h4>
+            <p>For your sample data, the system will detect these defaults:</p>
+            <ul>
+                <li><strong>commune:</strong> "parcelles assainies" (most common value)</li>
+                <li><strong>region:</strong> "Dakar" (most common value)</li>
+                <li><strong>subdivision:</strong> "unite 14" (most common value)</li>
+                <li><strong>departement:</strong> "Dakar" (most common value)</li>
+            </ul>
+
+            <h4>Error Handling</h4>
+            <ul>
+                <li>✅ Skips empty or whitespace-only headers</li>
+                <li>✅ Handles missing/null values gracefully</li>
+                <li>✅ Prevents duplicate column creation</li>
+                <li>✅ Continues processing if individual rows fail</li>
+            </ul>
+
+            <h4>Performance Optimization</h4>
+            <ul>
+                <li>✅ Processes data in chunks to avoid UI blocking</li>
+                <li>✅ Efficient most-common-value calculation</li>
+                <li>✅ Minimal DOM updates during import</li>
+                <li>✅ Batch operations for better performance</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>🎨 Integration Benefits</h3>
+
+            <div class="status warning">
+                <strong>Seamless Workflow:</strong> Import any CSV/Excel file with additional columns and they'll
+                automatically become part of your custom column system.
+            </div>
+
+            <h4>Works With:</h4>
+            <ul>
+                <li>✅ <strong>Search & Filter:</strong> New columns are immediately searchable</li>
+                <li>✅ <strong>Export System:</strong> Custom columns included in all exports</li>
+                <li>✅ <strong>Polygon Selection:</strong> Custom data preserved in batch operations</li>
+                <li>✅ <strong>Reupload Feature:</strong> Custom columns maintained during reupload</li>
+                <li>✅ <strong>Data Persistence:</strong> Columns saved to localStorage</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>🚀 Ready to Test!</h3>
+            <p>The auto-detect custom columns feature is now fully implemented and ready for use. Simply import your
+                CSV/Excel file and watch as the system automatically creates and populates custom columns for all your
+                additional data.</p>
+
+            <div class="status success">
+                <strong>Zero Configuration Required!</strong> The system handles everything automatically while
+                preserving all your data integrity.
+            </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 30px; color: #666;">
+            <a href="index.html" style="color: #007bff; text-decoration: none; font-weight: bold;">
+                ← Back to Cadastral Mapping App (Test Auto-Detect Feature)
+            </a>
+        </p>
+    </div>
+</body>
+
+</html>

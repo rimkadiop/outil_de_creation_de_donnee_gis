@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Pattern Detection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .test-case {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e7f3ff;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .variable-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .variable-item {
+            background: #007bff;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        .column-info {
+            background: #fff3cd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Universal Pattern Detection Test</h1>
+    <p>This test verifies that pattern detection works for ANY column, not just "name", and that available variables are dynamic based on which columns have varying values.</p>
+
+    <div class="test-section">
+        <h2>Test Scenario</h2>
+        <div class="test-case">
+            <h3>Setup:</h3>
+            <p>We have 3 pins with the following data:</p>
+            <ul>
+                <li><strong>Pin 1:</strong> House Name: "264", Street: "Main St", Building Levels: "2", Zone: "A"</li>
+                <li><strong>Pin 2:</strong> House Name: "369", Street: "Oak Ave", Building Levels: "3", Zone: "A"</li>
+                <li><strong>Pin 3:</strong> House Name: "471", Street: "Elm Rd", Building Levels: "1", Zone: "A"</li>
+            </ul>
+            
+            <h3>Custom Columns:</h3>
+            <div class="column-info">
+                <strong>1. "name" column:</strong> Values are "Villa 264", "Villa 369", "Villa 471"<br>
+                → Should detect pattern: <code>Villa (house_name)</code>
+            </div>
+            <div class="column-info">
+                <strong>2. "address" column:</strong> Values are "264 Main St", "369 Oak Ave", "471 Elm Rd"<br>
+                → Should detect pattern: <code>(house_name) (street_name)</code>
+            </div>
+            <div class="column-info">
+                <strong>3. "building:levels" column:</strong> Values are "2 floors", "3 floors", "1 floors"<br>
+                → Should detect pattern: <code>(building_levels) floors</code>
+            </div>
+            <div class="column-info">
+                <strong>4. "zone" column:</strong> All values are "A"<br>
+                → Should NOT appear as a variable (constant value)
+            </div>
+        </div>
+        
+        <button onclick="runTest()">Run Test</button>
+        <button onclick="clearResults()">Clear Results</button>
+    </div>
+
+    <div id="results" class="test-section" style="display: none;">
+        <h2>Test Results</h2>
+        <div id="resultsContent"></div>
+    </div>
+
+    <script>
+        // Simulate the app's data structure
+        let testData = {
+            houseData: [
+                {
+                    id: 1,
+                    name: '264',
+                    lat: 14.7167,
+                    lng: -17.4677,
+                    streetName: 'Main St',
+                    customData: {
+                        1: 'Villa 264',      // name column
+                        2: '264 Main St',    // address column
+                        3: '2 floors',       // building:levels column
+                        4: 'A',              // zone column
+                        5: '2'               // building_levels (raw) column
+                    }
+                },
+                {
+                    id: 2,
+                    name: '369',
+                    lat: 14.7168,
+                    lng: -17.4678,
+                    streetName: 'Oak Ave',
+                    customData: {
+                        1: 'Villa 369',
+                        2: '369 Oak Ave',
+                        3: '3 floors',
+                        4: 'A',
+                        5: '3'
+                    }
+                },
+                {
+                    id: 3,
+                    name: '471',
+                    lat: 14.7169,
+                    lng: -17.4679,
+                    streetName: 'Elm Rd',
+                    customData: {
+                        1: 'Villa 471',
+                        2: '471 Elm Rd',
+                        3: '1 floors',
+                        4: 'A',
+                        5: '1'
+                    }
+                }
+            ],
+            customColumns: [
+                { id: 1, name: 'name', defaultValue: 'Villa 264' },
+                { id: 2, name: 'address', defaultValue: '264 Main St' },
+                { id: 3, name: 'building:levels', defaultValue: '2 floors' },
+                { id: 4, name: 'zone', defaultValue: 'A' },
+                { id: 5, name: 'building_levels', defaultValue: '2' }
+            ]
+        };
+
+        function runTest() {
+            const resultsDiv = document.getElementById('results');
+            const resultsContent = document.getElementById('resultsContent');
+            resultsDiv.style.display = 'block';
+            resultsContent.innerHTML = '';
+
+            // Test 1: Pattern detection for "name" column
+            addTestResult('Test 1: Pattern Detection for "name" Column', () => {
+                const column = testData.customColumns[0];
+                const actualValues = testData.houseData.map(pin => pin.customData[column.id]);
+                const availableVars = getAvailableVariablesForColumn(column.id);
+                const pattern = detectUniversalPattern(actualValues, availableVars);
+                
+                return {
+                    expected: 'Villa (house_name)',
+                    actual: pattern,
+                    pass: pattern === 'Villa (house_name)',
+                    details: `Detected pattern: ${pattern || 'none'}`
+                };
+            });
+
+            // Test 2: Pattern detection for "address" column
+            addTestResult('Test 2: Pattern Detection for "address" Column', () => {
+                const column = testData.customColumns[1];
+                const actualValues = testData.houseData.map(pin => pin.customData[column.id]);
+                const availableVars = getAvailableVariablesForColumn(column.id);
+                const pattern = detectUniversalPattern(actualValues, availableVars);
+                
+                return {
+                    expected: '(house_name) (street_name)',
+                    actual: pattern,
+                    pass: pattern === '(house_name) (street_name)',
+                    details: `Detected pattern: ${pattern || 'none'}`
+                };
+            });
+
+            // Test 3: Pattern detection for "building:levels" column
+            addTestResult('Test 3: Pattern Detection for "building:levels" Column', () => {
+                const column = testData.customColumns[2];
+                const actualValues = testData.houseData.map(pin => pin.customData[column.id]);
+                const availableVars = getAvailableVariablesForColumn(column.id);
+                const pattern = detectUniversalPattern(actualValues, availableVars);
+                
+                return {
+                    expected: '(building_levels) floors',
+                    actual: pattern,
+                    pass: pattern === '(building_levels) floors',
+                    details: `Detected pattern: ${pattern || 'none'}`
+                };
+            });
+
+            // Test 4: Available variables for "name" column (should exclude itself)
+            addTestResult('Test 4: Available Variables for "name" Column', () => {
+                const vars = getAvailableVariablesForColumn(1);
+                const varNames = vars.map(v => v.name);
+                const hasBuiltins = ['house_name', 'coordinates', 'latitude', 'longitude', 'street_name'].every(v => varNames.includes(v));
+                const hasAddress = varNames.includes('address');
+                const hasBuildingLevels = varNames.some(v => v.includes('building'));
+                const hasZone = varNames.includes('zone');
+                const hasName = varNames.includes('name');
+                
+                return {
+                    expected: 'Built-ins + address + building_levels (NO zone, NO name)',
+                    actual: varNames.join(', '),
+                    pass: hasBuiltins && hasAddress && hasBuildingLevels && !hasZone && !hasName,
+                    details: `Variables: ${vars.map(v => v.label).join(', ')}`
+                };
+            });
+
+            // Test 5: Available variables for "zone" column (constant value)
+            addTestResult('Test 5: Zone Column Should NOT Appear as Variable', () => {
+                const vars = getAvailableVariablesForColumn(2); // Exclude address column
+                const varNames = vars.map(v => v.name);
+                const hasZone = varNames.includes('zone');
+                
+                return {
+                    expected: 'zone should NOT be in variable list (constant value)',
+                    actual: hasZone ? 'zone IS in list (WRONG)' : 'zone NOT in list (CORRECT)',
+                    pass: !hasZone,
+                    details: `Variables: ${vars.map(v => v.label).join(', ')}`
+                };
+            });
+        }
+
+        function addTestResult(testName, testFn) {
+            const resultsContent = document.getElementById('resultsContent');
+            const result = testFn();
+            
+            const testDiv = document.createElement('div');
+            testDiv.className = 'test-case';
+            testDiv.innerHTML = `
+                <h3>${testName}</h3>
+                <div class="result ${result.pass ? 'success' : 'error'}">
+                    <strong>${result.pass ? '✅ PASS' : '❌ FAIL'}</strong><br>
+                    Expected: ${result.expected}<br>
+                    Actual: ${result.actual}<br>
+                    ${result.details}
+                </div>
+            `;
+            resultsContent.appendChild(testDiv);
+        }
+
+        function clearResults() {
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('resultsContent').innerHTML = '';
+        }
+
+        // Implement the pattern detection functions (simplified versions)
+        function getAvailableVariablesForColumn(excludeColumnId) {
+            const variables = [];
+            
+            // Built-in variables
+            variables.push(
+                { name: 'house_name', label: '(house_name)', source: 'builtin' },
+                { name: 'coordinates', label: '(coordinates)', source: 'builtin' },
+                { name: 'latitude', label: '(latitude)', source: 'builtin' },
+                { name: 'longitude', label: '(longitude)', source: 'builtin' },
+                { name: 'street_name', label: '(street_name)', source: 'builtin' }
+            );
+            
+            // Custom columns with varying values
+            testData.customColumns.forEach(col => {
+                if (col.id === excludeColumnId) return;
+                
+                const values = testData.houseData.map(pin => pin.customData?.[col.id]).filter(v => v);
+                const uniqueValues = new Set(values);
+                
+                if (uniqueValues.size > 1) {
+                    const varName = col.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+                    variables.push({
+                        name: varName,
+                        label: `(${varName})`,
+                        source: 'custom',
+                        columnId: col.id,
+                        columnName: col.name
+                    });
+                }
+            });
+            
+            return variables;
+        }
+
+        function detectUniversalPattern(actualValues, availableVars) {
+            if (actualValues.length < 2) return null;
+            
+            for (const variable of availableVars) {
+                const template = tryPatternWithVariable(actualValues, variable);
+                if (template) return template;
+            }
+            
+            return null;
+        }
+
+        function tryPatternWithVariable(actualValues, variable) {
+            const varValues = testData.houseData.map(pin => {
+                if (variable.source === 'builtin') {
+                    switch (variable.name) {
+                        case 'house_name': return pin.name;
+                        case 'street_name': return pin.streetName;
+                        case 'latitude': return pin.lat?.toString();
+                        case 'longitude': return pin.lng?.toString();
+                        case 'coordinates': return `${pin.lat}, ${pin.lng}`;
+                        default: return null;
+                    }
+                } else if (variable.source === 'custom') {
+                    return pin.customData?.[variable.columnId];
+                }
+                return null;
+            }).filter(val => val);
+            
+            if (varValues.length === 0) return null;
+            
+            let matchCount = 0;
+            let detectedPattern = null;
+            
+            for (let i = 0; i < actualValues.length && i < varValues.length; i++) {
+                const actual = actualValues[i];
+                const varVal = varValues[i];
+                
+                if (!actual || !varVal) continue;
+                
+                if (actual.includes(varVal)) {
+                    const pattern = actual.replace(varVal, variable.label);
+                    
+                    if (!detectedPattern) {
+                        detectedPattern = pattern;
+                        matchCount = 1;
+                    } else if (pattern === detectedPattern) {
+                        matchCount++;
+                    }
+                }
+            }
+            
+            if (matchCount >= actualValues.length * 0.7) {
+                return detectedPattern;
+            }
+            
+            return null;
+        }
+    </script>
+</body>
+</html>

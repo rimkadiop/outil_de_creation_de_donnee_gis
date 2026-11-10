@@ -1,0 +1,150 @@
+// This patch adds polygon selection functionality to the Enhanced Cadastral Mapping App
+
+// First, we need to add the polygon selection properties to the constructor:
+// Add these lines after the rangeFillMode property in the constructor:
+//        // Polygon selection mode
+//        this.polygonSelectMode = false;
+//        this.drawnItems = null;
+//        this.drawControl = null;
+
+// Then, add these methods to the class before the closing brace:
+
+    // Polygon Selection Methods
+    initPolygonSelectMode() {
+        const polygonSelectBtn = document.getElementById('polygonSelectMode');
+        if (!polygonSelectBtn) return;
+        
+        polygonSelectBtn.addEventListener('click', () => {
+            this.togglePolygonSelectMode();
+        });
+    }
+
+    togglePolygonSelectMode() {
+        this.polygonSelectMode = !this.polygonSelectMode;
+        const polygonSelectBtn = document.getElementById('polygonSelectMode');
+        
+        if (this.polygonSelectMode) {
+            // Enable polygon drawing mode
+            polygonSelectBtn.classList.remove('btn-secondary');
+            polygonSelectBtn.classList.add('btn-success');
+            polygonSelectBtn.textContent = '🔷 Polygon Select (Active)';
+            
+            // Initialize the feature group for drawn items
+            if (!this.drawnItems) {
+                this.drawnItems = new L.FeatureGroup();
+                this.map.addLayer(this.drawnItems);
+            }
+            
+            // Initialize the draw control
+            if (!this.drawControl) {
+                this.drawControl = new L.Control.Draw({
+                    edit: {
+                        featureGroup: this.drawnItems
+                    },
+                    draw: {
+                        polyline: false,
+                        polygon: {
+                            allowIntersection: false,
+                            drawError: {
+                                color: '#e1e100',
+                                message: '<strong>Error:</strong> polygon edges cannot intersect!'
+                            },
+                            shapeOptions: {
+                                color: '#9700a3',
+                                weight: 3,
+                                opacity: 0.8,
+                                fillOpacity: 0.2,
+                                dashArray: '10,10'
+                            }
+                        },
+                        rectangle: false,
+                        circle: false,
+                        marker: false,
+                        circlemarker: false
+                    }
+                });
+                this.map.addControl(this.drawControl);
+            }
+            
+            // Add event listener for when a polygon is created
+            this.map.on(L.Draw.Event.CREATED, (e) => {
+                const layer = e.layer;
+                this.drawnItems.addLayer(layer);
+                
+                // Get the polygon coordinates
+                if (e.layerType === 'polygon') {
+                    const polygon = layer.toGeoJSON();
+                    this.selectPinsInPolygon(polygon);
+                }
+            });
+            
+            this.updateStatus('🔷 Polygon Select Mode activated. Click to start drawing a polygon. Click on the first point to finish.');
+        } else {
+            // Disable polygon drawing mode
+            polygonSelectBtn.classList.remove('btn-success');
+            polygonSelectBtn.classList.add('btn-secondary');
+            polygonSelectBtn.textContent = '🔷 Polygon Select';
+            
+            // Remove the draw control
+            if (this.drawControl) {
+                this.map.removeControl(this.drawControl);
+                this.drawControl = null;
+            }
+            
+            // Remove the drawn items
+            if (this.drawnItems) {
+                this.map.removeLayer(this.drawnItems);
+                this.drawnItems = null;
+            }
+            
+            this.updateStatus('Polygon Select Mode deactivated.');
+        }
+    }
+
+    selectPinsInPolygon(polygon) {
+        // Get all house pins
+        const pins = this.houseData;
+        const selectedPins = [];
+        
+        // Check each pin to see if it's inside the polygon
+        pins.forEach(pin => {
+            const point = turf.point([pin.lng, pin.lat]);
+            // Convert polygon coordinates to the correct format for Turf.js
+            const poly = turf.polygon([polygon.geometry.coordinates[0]]);
+            
+            if (turf.booleanPointInPolygon(point, poly)) {
+                selectedPins.push(pin);
+            }
+        });
+        
+        // Highlight selected pins
+        this.highlightSelectedPins(selectedPins);
+        
+        // Update status
+        this.updateStatus(`Selected ${selectedPins.length} pins inside the polygon.`);
+        
+        // Remove the polygon after selection
+        if (this.drawnItems) {
+            this.drawnItems.clearLayers();
+        }
+    }
+
+    highlightSelectedPins(selectedPins) {
+        // Reset all pins to normal style
+        this.houseData.forEach(house => {
+            if (house.marker) {
+                house.marker.setIcon(this.pinIcon);
+            }
+        });
+        
+        // Highlight selected pins
+        selectedPins.forEach(pin => {
+            if (pin.marker) {
+                pin.marker.setIcon(this.pinIconSelected);
+            }
+        });
+    }
+
+// Finally, initialize the polygon select mode in the DOMContentLoaded event handler:
+// Add this line after app.initZigzagModeUI();
+//    app.initPolygonSelectMode();

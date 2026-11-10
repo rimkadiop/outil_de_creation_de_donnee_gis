@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Input Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+        }
+        .modal-content h3 {
+            margin-bottom: 16px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .modal-content label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .input-with-voice {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .input-with-voice input {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 10px;
+            padding-right: 50px;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        .input-with-voice input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        .voice-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #3498db;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+        }
+        .voice-btn:hover {
+            background: #2980b9;
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+        }
+        .voice-btn.listening {
+            background: #e74c3c;
+            animation: pulse 1.5s infinite;
+        }
+        .voice-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+            box-shadow: none;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                transform: translateY(-50%) scale(1);
+                box-shadow: 0 2px 6px rgba(231, 76, 60, 0.3);
+            }
+            50% {
+                transform: translateY(-50%) scale(1.1);
+                box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5);
+            }
+        }
+        .voice-status {
+            background: #e8f4ff;
+            border: 1px solid #3498db;
+            border-radius: 5px;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #2c3e50;
+            animation: fadeIn 0.3s ease;
+        }
+        .voice-status.listening {
+            background: #ffeaea;
+            border-color: #e74c3c;
+            color: #c0392b;
+        }
+        .voice-status.success {
+            background: #d5f4e6;
+            border-color: #27ae60;
+            color: #1e8449;
+        }
+        .voice-status.error {
+            background: #fdeaea;
+            border-color: #e74c3c;
+            color: #c0392b;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            margin: 5px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-box h4 {
+            margin-top: 0;
+            color: #495057;
+        }
+        .info-box ul {
+            margin-bottom: 0;
+        }
+        .support-status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .support-yes {
+            background: #d5f4e6;
+            color: #1e8449;
+            border: 1px solid #27ae60;
+        }
+        .support-no {
+            background: #fdeaea;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎤 Voice Input Test</h1>
+        <p>This test verifies that the voice input functionality works correctly for house name entry.</p>
+        
+        <div id="supportStatus" class="support-status">
+            Checking browser support...
+        </div>
+        
+        <div class="modal-content">
+            <h3>Add House Information</h3>
+            <label for="houseName">House Name/Number:</label>
+            <div class="input-with-voice">
+                <input type="text" id="houseName" placeholder="e.g., House 101, Building A-5" autofocus>
+                <button id="voiceInputBtn" class="voice-btn" title="Click to speak house name">
+                    🎤
+                </button>
+            </div>
+            <div id="voiceStatus" class="voice-status" style="display: none;">
+                <span id="voiceStatusText">Listening...</span>
+            </div>
+            <div class="modal-buttons">
+                <button id="confirmName" class="btn btn-primary">Add Pin</button>
+                <button id="cancelName" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h4>🧪 Test Instructions:</h4>
+            <ol>
+                <li>Click the microphone button (🎤) next to the input field</li>
+                <li>Allow microphone access when prompted by your browser</li>
+                <li>Speak a house name clearly (e.g., "House 101", "Building A-5", "Apartment 23B")</li>
+                <li>The recognized text should appear in the input field</li>
+                <li>Test different types of house names and numbers</li>
+            </ol>
+        </div>
+        
+        <div class="info-box">
+            <h4>📝 Test Results:</h4>
+            <p>Last Recognition: <span id="lastRecognition">None</span></p>
+            <p>Confidence: <span id="lastConfidence">N/A</span></p>
+            <p>Status: <span id="testStatus">Ready</span></p>
+        </div>
+        
+        <div class="info-box">
+            <h4>💡 Tips for Better Recognition:</h4>
+            <ul>
+                <li>Speak clearly and at normal pace</li>
+                <li>Use a quiet environment</li>
+                <li>Say numbers as digits (e.g., "one zero one" for 101)</li>
+                <li>Include building/house prefixes for context</li>
+                <li>Try different phrasings if recognition fails</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        class VoiceInputTest {
+            constructor() {
+                this.recognition = null;
+                this.checkBrowserSupport();
+                this.setupEventListeners();
+            }
+            
+            checkBrowserSupport() {
+                const supportDiv = document.getElementById('supportStatus');
+                
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    supportDiv.textContent = '✅ Voice input is supported in this browser';
+                    supportDiv.className = 'support-status support-yes';
+                } else {
+                    supportDiv.textContent = '❌ Voice input is not supported in this browser';
+                    supportDiv.className = 'support-status support-no';
+                    document.getElementById('voiceInputBtn').disabled = true;
+                }
+            }
+            
+            setupEventListeners() {
+                document.getElementById('voiceInputBtn').addEventListener('click', () => {
+                    this.startVoiceInput();
+                });
+                
+                document.getElementById('confirmName').addEventListener('click', () => {
+                    const houseName = document.getElementById('houseName').value.trim();
+                    if (houseName) {
+                        alert(`House name confirmed: "${houseName}"`);
+                        document.getElementById('houseName').value = '';
+                    } else {
+                        alert('Please enter a house name');
+                    }
+                });
+                
+                document.getElementById('cancelName').addEventListener('click', () => {
+                    document.getElementById('houseName').value = '';
+                    this.hideVoiceStatus();
+                });
+            }
+            
+            startVoiceInput() {
+                // Check if Web Speech API is supported
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                    this.showVoiceStatus('Voice input not supported in this browser', 'error');
+                    return;
+                }
+
+                // Initialize speech recognition
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                this.recognition = new SpeechRecognition();
+                
+                // Configure recognition settings
+                this.recognition.continuous = false;
+                this.recognition.interimResults = false;
+                this.recognition.lang = 'en-US';
+                this.recognition.maxAlternatives = 1;
+
+                const voiceBtn = document.getElementById('voiceInputBtn');
+                const houseNameInput = document.getElementById('houseName');
+
+                // Update UI to show listening state
+                voiceBtn.classList.add('listening');
+                voiceBtn.disabled = true;
+                voiceBtn.innerHTML = '🔴';
+                this.showVoiceStatus('Listening... Speak the house name clearly', 'listening');
+                document.getElementById('testStatus').textContent = 'Listening...';
+
+                // Handle successful recognition
+                this.recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    const confidence = event.results[0][0].confidence;
+                    
+                    console.log('Voice recognition result:', transcript, 'Confidence:', confidence);
+                    
+                    // Insert the recognized text into the input field
+                    houseNameInput.value = transcript;
+                    houseNameInput.focus();
+                    
+                    // Update test results
+                    document.getElementById('lastRecognition').textContent = transcript;
+                    document.getElementById('lastConfidence').textContent = `${Math.round(confidence * 100)}%`;
+                    document.getElementById('testStatus').textContent = 'Success';
+                    
+                    // Show success feedback
+                    this.showVoiceStatus(`Recognized: "${transcript}" (${Math.round(confidence * 100)}% confidence)`, 'success');
+                    
+                    // Auto-hide status after 3 seconds
+                    setTimeout(() => {
+                        this.hideVoiceStatus();
+                    }, 3000);
+                    
+                    this.resetVoiceButton();
+                };
+
+                // Handle recognition errors
+                this.recognition.onerror = (event) => {
+                    console.error('Voice recognition error:', event.error);
+                    
+                    let errorMessage = 'Voice recognition failed';
+                    switch (event.error) {
+                        case 'no-speech':
+                            errorMessage = 'No speech detected. Please try again.';
+                            break;
+                        case 'audio-capture':
+                            errorMessage = 'Microphone not accessible. Check permissions.';
+                            break;
+                        case 'not-allowed':
+                            errorMessage = 'Microphone permission denied. Please allow microphone access.';
+                            break;
+                        case 'network':
+                            errorMessage = 'Network error. Check your internet connection.';
+                            break;
+                        case 'service-not-allowed':
+                            errorMessage = 'Speech service not allowed. Try again later.';
+                            break;
+                        default:
+                            errorMessage = `Voice recognition error: ${event.error}`;
+                    }
+                    
+                    document.getElementById('testStatus').textContent = `Error: ${event.error}`;
+                    this.showVoiceStatus(errorMessage, 'error');
+                    this.resetVoiceButton();
+                    
+                    // Auto-hide error after 5 seconds
+                    setTimeout(() => {
+                        this.hideVoiceStatus();
+                    }, 5000);
+                };
+
+                // Handle recognition end
+                this.recognition.onend = () => {
+                    this.resetVoiceButton();
+                };
+
+                // Start recognition
+                try {
+                    this.recognition.start();
+                } catch (error) {
+                    console.error('Failed to start voice recognition:', error);
+                    this.showVoiceStatus('Failed to start voice recognition', 'error');
+                    document.getElementById('testStatus').textContent = 'Failed to start';
+                    this.resetVoiceButton();
+                }
+            }
+            
+            resetVoiceButton() {
+                const voiceBtn = document.getElementById('voiceInputBtn');
+                voiceBtn.classList.remove('listening', 'processing');
+                voiceBtn.disabled = false;
+                voiceBtn.innerHTML = '🎤';
+            }
+
+            showVoiceStatus(message, type = 'info') {
+                const statusDiv = document.getElementById('voiceStatus');
+                const statusText = document.getElementById('voiceStatusText');
+                
+                statusText.textContent = message;
+                statusDiv.className = `voice-status ${type}`;
+                statusDiv.style.display = 'block';
+            }
+
+            hideVoiceStatus() {
+                const statusDiv = document.getElementById('voiceStatus');
+                statusDiv.style.display = 'none';
+            }
+        }
+        
+        // Initialize the test
+        const voiceTest = new VoiceInputTest();
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSM Export Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .output { background: #f5f5f5; padding: 10px; margin: 10px 0; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>🗺️ OSM Export Test</h1>
+    
+    <div class="test-section">
+        <h2>Test OSM Export Functionality</h2>
+        <button onclick="testOSMExport()">Test OSM Export</button>
+        <button onclick="testXMLEscape()">Test XML Escaping</button>
+        <button onclick="testTagMapping()">Test Tag Mapping</button>
+        <div id="output" class="output"></div>
+    </div>
+
+    <script>
+        // Mock data similar to the actual application
+        const mockHouseData = [
+            {
+                name: "Villa 264",
+                lat: 14.751737,
+                lng: -17.437481,
+                customData: {
+                    'col1': 'SN',
+                    'col2': 'Dakar',
+                    'col3': 'commune de parcelles assainies',
+                    'col4': 'Parcelles Assainies',
+                    'col5': 'Unite 14'
+                }
+            },
+            {
+                name: "Villa 369",
+                lat: 14.752853,
+                lng: -17.435428,
+                customData: {
+                    'col1': 'SN',
+                    'col2': 'Dakar',
+                    'col3': 'commune de parcelles assainies',
+                    'col4': 'Parcelles Assainies',
+                    'col5': 'Unite 14'
+                }
+            }
+        ];
+
+        const mockCustomColumns = [
+            { id: 'col1', name: 'country', defaultValue: 'SN' },
+            { id: 'col2', name: 'region', defaultValue: 'Dakar' },
+            { id: 'col3', name: 'city', defaultValue: 'commune de parcelles assainies' },
+            { id: 'col4', name: 'suburb', defaultValue: 'Parcelles Assainies' },
+            { id: 'col5', name: 'neighbourhood', defaultValue: 'Unite 14' }
+        ];
+
+        function escapeXML(str) {
+            if (!str) return '';
+            return str.toString()
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;');
+        }
+
+        function convertToOSMTag(columnName) {
+            if (!columnName) return 'custom';
+            
+            const tagMappings = {
+                'country': 'addr:country',
+                'region': 'addr:region',
+                'county': 'addr:county',
+                'city': 'addr:city',
+                'suburb': 'addr:suburb',
+                'neighbourhood': 'addr:neighbourhood',
+                'street': 'addr:street',
+                'housenumber': 'addr:housenumber',
+                'place': 'addr:place',
+                'building': 'building',
+                'ref': 'ref',
+                'commune': 'addr:city',
+                'district': 'addr:suburb',
+                'zone': 'addr:neighbourhood'
+            };
+            
+            const lowerName = columnName.toLowerCase().trim();
+            if (tagMappings[lowerName]) {
+                return tagMappings[lowerName];
+            }
+            
+            for (const [key, value] of Object.entries(tagMappings)) {
+                if (lowerName.includes(key)) {
+                    return value;
+                }
+            }
+            
+            return columnName.toLowerCase()
+                .replace(/[^a-z0-9]/g, '_')
+                .replace(/_+/g, '_')
+                .replace(/^_|_$/g, '');
+        }
+
+        function testOSMExport() {
+            let osmContent = `<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="cadastral-mapping-app">`;
+
+            mockHouseData.forEach((house, index) => {
+                const nodeId = -(index + 1);
+                
+                osmContent += `<node id="${nodeId}" lat="${house.lat.toFixed(6)}" lon="${house.lng.toFixed(6)}">`;
+                
+                if (house.name) {
+                    const escapedName = escapeXML(house.name);
+                    osmContent += `<tag k="name" v="${escapedName}" />`;
+                }
+                
+                mockCustomColumns.forEach(column => {
+                    const value = house.customData?.[column.id] || column.defaultValue || '';
+                    if (value) {
+                        const tagKey = convertToOSMTag(column.name);
+                        const escapedValue = escapeXML(value);
+                        osmContent += `<tag k="${tagKey}" v="${escapedValue}" />`;
+                    }
+                });
+                
+                osmContent += `</node>`;
+            });
+
+            osmContent += `</osm>`;
+
+            document.getElementById('output').textContent = osmContent;
+            
+            // Also create download
+            const blob = new Blob([osmContent], { type: 'application/xml;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'test_export.osm');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function testXMLEscape() {
+            const testStrings = [
+                'Normal text',
+                'Text with & ampersand',
+                'Text with < less than',
+                'Text with > greater than',
+                'Text with "quotes"',
+                "Text with 'apostrophes'",
+                'Complex: <tag attr="value"> & more'
+            ];
+
+            let output = 'XML Escaping Test:\n\n';
+            testStrings.forEach(str => {
+                output += `Original: ${str}\n`;
+                output += `Escaped:  ${escapeXML(str)}\n\n`;
+            });
+
+            document.getElementById('output').textContent = output;
+        }
+
+        function testTagMapping() {
+            const testColumns = [
+                'country', 'region', 'county', 'city', 'suburb', 'neighbourhood',
+                'street', 'housenumber', 'place', 'building', 'ref',
+                'commune', 'district', 'zone',
+                'Custom Column', 'Special-Chars!@#', 'Multiple   Spaces'
+            ];
+
+            let output = 'Tag Mapping Test:\n\n';
+            testColumns.forEach(col => {
+                output += `Column: "${col}" → Tag: "${convertToOSMTag(col)}"\n`;
+            });
+
+            document.getElementById('output').textContent = output;
+        }
+    </script>
+</body>
+</html>

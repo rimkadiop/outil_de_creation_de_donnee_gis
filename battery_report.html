@@ -1,0 +1,2523 @@
+﻿<!DOCTYPE html>
+<!-- saved from url=(0016)http://localhost -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ms="urn:schemas-microsoft-com:xslt" xmlns:bat="http://schemas.microsoft.com/battery/2012" xmlns:js="http://microsoft.com/kernel"><head><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="ReportUtcOffset" content="+0:00"/><title>Battery report</title><style type="text/css">
+      body {
+          font-family: Segoe UI Light;
+          letter-spacing: 0.02em;
+          background-color: #181818;
+          color: #F0F0F0;
+          margin-left: 5.5em;
+      }
+
+      h1 {
+          color: #11D8E8;
+          font-size: 42pt;
+      }
+
+      h2 {
+          font-size: 15pt;
+          color: #11EEF4;
+          margin-top: 4em;
+          margin-bottom: 0em;
+          letter-spacing: 0.08em;
+      }
+
+      td {
+          padding-left: 0.3em;
+          padding-right: 0.3em;
+      }
+
+      .nobatts {
+          font-family: Segoe UI Semibold;
+          background: #272727;
+          color: #ACAC60;
+          font-size: 13pt;
+          padding-left:0.4em;
+          padding-right:0.4em;
+          padding-top:0.3em;
+          padding-bottom:0.3em;
+      }
+
+      .explanation {
+          color: #777777;
+          font-size: 12pt;
+          margin-bottom: 1em;
+      }
+
+      .explanation2 {
+          color: #777777;
+          font-size: 12pt;
+          margin-bottom: 0.1em;
+      }
+
+      table {
+          border-width: 0;
+          table-layout: fixed;
+          font-family: Segoe UI Light;
+          letter-spacing: 0.02em;
+          background-color: #181818;
+          color: #f0f0f0;
+      }
+
+      .even { background: #272727; }
+      .odd { background: #1E1E1E; }
+      .even.suspend { background: #1A1A28; }
+      .odd.suspend { background: #1A1A2C; }
+
+      thead {
+          font-family: Segoe UI Semibold;
+          font-size: 85%;
+          color: #BCBCBC;
+      }
+
+      text {
+          font-size: 12pt;
+          font-family: Segoe UI Light;
+          fill: #11EEF4;
+      }
+
+      .centered { text-align: center; }
+
+      .label {
+          font-family: Segoe UI Semibold;
+          font-size: 85%;
+          color: #BCBCBC;
+      }
+
+      .dc.even { background: #40182C; }
+      .dc.odd { background: #30141F; }
+
+      td.colBreak {
+          padding: 0;
+          width: 0.15em;
+      }
+
+      td.state { text-align: center; }
+
+      td.hms {
+          font-family: Segoe UI Symbol;
+          text-align: right;
+          padding-right: 3.4em;
+      }
+
+      td.dateTime { font-family: Segoe UI Symbol; }
+      td.nullValue { text-align: center; }
+
+      td.percent {
+          font-family: Segoe UI Symbol;
+          text-align: right;
+          padding-right: 2.5em;
+      }
+
+      col:first-child { width: 13em; }
+      col.col2 { width: 10.4em; }
+      col.percent { width: 7.5em; }
+
+      td.mw {
+          text-align: right;
+          padding-right: 2.5em;
+      }
+
+      td.acdc { text-align: center; }
+
+      span.date {
+          display: inline-block;
+          width: 5.5em;
+      }
+
+      span.time {
+          text-align: right;
+          width: 4.2em;
+          display: inline-block;
+      }
+
+      text { font-family: Segoe UI Symbol; }
+
+      .noncontigbreak {
+          height: 0.3em;
+          background-color: #1A1A28;
+      }
+    </style><script type="text/javascript">
+    // Formats a number using the current locale (to handle the 1000's separator).
+    // The result is rounded so no decimal point is shown.
+    function numberToLocaleString(value) {
+        var localeString = Math.round(parseFloat(value + '')).toLocaleString();
+        return localeString.substring(0, localeString.indexOf('.'));
+    }
+
+    function padLeft(number, length) {
+        var str = '' + number;
+        while (str.length < length) {
+            str = '0' + str;
+        }
+
+        return str;
+    }
+
+    // Returns the number of milliseconds between 2 date-times represented as strings.
+    function msBetween(startTime, endTime) {
+        return startTime > endTime
+               ? msBetween(endTime, startTime)
+               : parseDateTime(endTime) - parseDateTime(startTime);
+    }
+
+    var dateFormat = /(\d{4})-(\d{2})-(\d{2})[T](\d{2}):(\d{2}):(\d{2})/
+
+    // Parses a date-time string and returns a Date (i.e. number of milliseconds)
+    function parseDateTime(value) {
+        if (!value) {
+            return 0;
+        }
+
+        var match = dateFormat.exec(value)
+        if (!match) {
+            return 0;
+        }
+
+        return Date.parse(match[1] + '/' + match[2] + '/' +
+                          match[3] + ' ' + match[4] + ':' +
+                          match[5] + ':' + match[6])
+    }
+
+    // Parses just the date portion of a date-time string and returns a Date
+    // (i.e. number of milliseconds)
+    function parseDate(value) {
+        if (!value) {
+            return 0;
+        }
+
+        var match = dateFormat.exec(value)
+        if (!match) {
+            return 0;
+        }
+
+        return Date.parse(match[1] + '/' + match[2] + '/' + match[3])
+    }
+
+    var durationFormat = /P((\d+)D)?T((\d+)H)?((\d+)M)?(\d+)S/
+
+    // Convert a string of the form P10DT1H15M40S to a count of milliseconds
+    function parseDurationToMs(value) {
+        var match = durationFormat.exec(value)
+        if (!match) {
+            return 0
+        }
+
+        var days = parseInt(match[2] || '0');
+        var hrs = parseInt(match[4] || '0');
+        var mins = parseInt(match[6] || '0');
+        var secs = parseInt(match[7] || '0');
+        return ((((((days * 24) + hrs) * 60) + mins) * 60) +  secs) * 1000;
+    }
+
+    // Converts milliseconds to days
+    function msToDays(ms) {
+        return (ms / 1000 / 60 / 60 / 24);
+    }
+
+    function daysToMs(days) {
+        return (days * 24 * 60 * 60 * 1000);
+    }
+
+    // Formats a number of milliseconds as h:mm:ss
+    function formatDurationMs(value) {
+        var ms = parseInt(value);
+        var secs = ms / 1000;
+        var mins = secs / 60;
+        var hrs = Math.floor(mins / 60);
+        mins = Math.floor(mins % 60);
+        secs = Math.floor(secs % 60);
+        return hrs + ':' + padLeft(mins,2) + ':' + padLeft(secs,2);
+    }
+
+    // Converts a millisecond timestamp to a day and month string
+    // Note: dayOffset is forward from date.
+    function dateToDayAndMonth(ms, dayOffset) {
+        var adjustedDate = new Date(ms + (dayOffset * 24 * 60 * 60 * 1000));
+        return padLeft(adjustedDate.getMonth() + 1, 2) + "-" +
+               padLeft(adjustedDate.getDate(), 2);
+    }
+
+    // Takes a millisecond timestamp and returns a new millisecond timestamp
+    // rounded down to the current day.
+    function dateFloor(ms) {
+        var dt = new Date(ms);
+        return Date.parse(dt.getFullYear() + '/' + (dt.getMonth() + 1) + '/' + dt.getDate());
+    }
+    
+    Timegraph = {
+        axisTop: 9.5,
+        axisRight: 24.5,
+        axisBottom: 25.5,
+        axisLeft: 25.5,
+        ticks: 10,
+
+        // Maximum number of 24 hour ticks for showing 12 and 6 hour ticks
+
+        ticks12Hour: 8,
+        ticks6Hour: 4,
+
+        // Shading
+
+        lineColor: "#B82830",
+        shadingColor: "#4d1d35",
+
+        precompute: function (graph) {
+            var canvas = graph.canvas;
+            var data = graph.data;
+            var min = 0;
+            var max = 0;
+
+            graph.height = canvas.height - Timegraph.axisTop - Timegraph.axisBottom;
+            graph.width = canvas.width - Timegraph.axisLeft - Timegraph.axisRight;
+            for (var i = 0; i < data.length; i++) {
+                data[i].t0 = parseDateTime(data[i].x0);
+                data[i].t1 = parseDateTime(data[i].x1);
+
+                if (i == 0) {
+                    min = data[i].t0;
+                    max = data[i].t1;
+                }
+
+                if (data[i].t0 < min) {
+                    min = data[i].t0;
+                }
+
+                if (data[i].t1 > max) {
+                    max = data[i].t1;
+                }
+
+                data[i].yy0 =
+                    Timegraph.axisTop + graph.height - data[i].y0 * graph.height;
+
+                data[i].yy1 =
+                    Timegraph.axisTop + graph.height - data[i].y1 * graph.height;
+            }
+
+            if (graph.startTime != null) {
+                graph.startMs = parseDateTime(graph.startTime);
+
+            } else {
+                graph.startMs = min;
+            }
+
+            graph.endMs = max;
+            graph.durationMs = max - min;
+        },
+
+        drawFrame: function (graph) {
+            var canvas = graph.canvas;
+            var context = graph.context;
+
+            graph.width =
+                canvas.width - Timegraph.axisRight - Timegraph.axisLeft;
+
+            graph.height =
+                canvas.height - Timegraph.axisTop - Timegraph.axisBottom;
+
+            context.beginPath();
+            context.moveTo(Timegraph.axisLeft, Timegraph.axisTop);
+            context.lineTo(Timegraph.axisLeft + graph.width,
+                           Timegraph.axisTop);
+
+            context.lineTo(Timegraph.axisLeft + graph.width,
+                           Timegraph.axisTop + graph.height);
+
+            context.lineTo(Timegraph.axisLeft,
+                           Timegraph.axisTop + graph.height);
+
+            context.lineTo(Timegraph.axisLeft, Timegraph.axisTop);
+            context.strokeStyle = "#c0c0c0";
+            context.stroke();
+        },
+
+        drawRange: function (graph) {
+            var canvas = graph.canvas;
+            var context = graph.context;
+
+            context.font = "12pt Segoe UI";
+            context.fillStyle = "#00b0f0";
+            context.fillText("%", 0, Timegraph.axisTop + 5, Timegraph.axisLeft);
+
+            var tickSpacing = graph.height / 10;
+            var offset = Timegraph.axisTop + tickSpacing;
+            var tickValue = 90;
+            for (var i = 0; i < 9; i++) {
+                context.beginPath();
+                context.moveTo(Timegraph.axisLeft, offset);
+                context.lineTo(Timegraph.axisLeft + graph.width,
+                               offset);
+
+                context.stroke();
+                context.fillText(tickValue.toString(),
+                                 0,
+                                 offset + 5,
+                                 Timegraph.axisLeft);
+
+                offset += tickSpacing;
+                tickValue -= 10;
+            }
+        },
+
+        drawDomain: function (graph, start, end) {
+            var canvas = graph.canvas;
+            var context = graph.context;
+            var data = graph.data;
+            var duration = end - start;
+            if ((end < start)) {
+                return;
+            }
+
+            var startDay = dateFloor(start);
+            var t0 = startDay;
+            var t1 = dateFloor(end);
+            var dayOffset = 0;
+            if (start > t0) {
+                t0 = t0 + daysToMs(1);
+                dayOffset++;
+            }
+
+            if (t0 >= t1) {
+                return;
+            }
+
+            var increment =
+                Math.max(Math.floor((t1 - t0) / daysToMs(Timegraph.ticks)), 1);
+
+            var incrementMs = daysToMs(increment);
+            var spacing = (incrementMs / duration) * graph.width;
+            var offset = (t0 - start) / duration;
+            var ticksCount = Math.floor((t1 - t0) / incrementMs);
+            for (offset = offset * graph.width + Timegraph.axisLeft;
+                 offset < (graph.width + Timegraph.axisLeft);
+                 offset += spacing) {
+
+                context.beginPath();
+                context.moveTo(offset, Timegraph.axisTop);
+                context.lineTo(offset, Timegraph.axisTop + graph.height);
+                context.stroke();
+                context.fillText(dateToDayAndMonth(startDay, dayOffset),
+                                 offset,
+                                 Timegraph.axisTop + graph.height + 15,
+                                 spacing);
+
+                dayOffset += increment;
+            }
+        },
+
+        plot: function (graph, start, end) {
+            var canvas = graph.canvas;
+            var context = graph.context
+            var data = graph.data;
+
+            if ((end < start)) {
+                return;
+            }
+
+            var duration = end - start;
+            Timegraph.drawDomain(graph, start, end);
+            context.fillStyle = Timegraph.shadingColor;
+            for (var i = 0; i < data.length - 1; i++) {
+                if ((data[i].t0 < start) || (data[i].t0 > end) ||
+                    (data[i].t1 > end)) {
+
+                    continue;
+                }
+
+                var x1 = (data[i].t0 - start) / duration;
+                x1 = x1 * graph.width + Timegraph.axisLeft;
+
+                var x2 = (data[i].t1 - start) / duration;
+                x2 = x2 * graph.width + Timegraph.axisLeft;
+
+                context.globalAlpha = 0.3;
+                context.fillRect(x1, Timegraph.axisTop, (x2 - x1), graph.height);
+                context.globalAlpha = 1;
+                context.beginPath();
+                context.strokeStyle = Timegraph.lineColor;
+                context.lineWidth = 1.5;
+                context.moveTo(x1, data[i].yy0);
+                context.lineTo(x2, data[i].yy1);
+                context.stroke();
+            }
+        },
+
+        draw: function (graph) {
+            var canvas = document.getElementById(graph.element);
+            if (canvas == null) {
+                return;
+            }
+
+            var context = canvas.getContext('2d');
+            if (context == null) {
+                return;
+            }
+
+            graph.width = 0;
+            graph.height = 0;
+            graph.context = context;
+            graph.canvas = canvas;
+
+            Timegraph.precompute(graph);
+            Timegraph.drawFrame(graph);
+            Timegraph.drawRange(graph);
+            Timegraph.plot(graph, graph.startMs, graph.endMs);
+        }
+    };
+    
+    drainGraphData = [
+    { x0: "2026-07-04T11:01:33", x1: "2026-07-04T11:01:47", y0: 0.28383128295254833, y1: 0.27372583479789103 }, 
+{ x0: "2026-07-04T11:01:47", x1: "2026-07-04T11:02:08", y0: 0.27372583479789103, y1: 0.26537785588752194 }, 
+{ x0: "2026-07-04T11:02:08", x1: "2026-07-04T11:02:08", y0: 0.26537785588752194, y1: 0.26537785588752194 }, 
+{ x0: "2026-07-04T11:02:08", x1: "2026-07-04T11:02:49", y0: 0.26537785588752194, y1: 0.2438488576449912 }, 
+{ x0: "2026-07-04T11:02:49", x1: "2026-07-04T11:03:06", y0: 0.2438488576449912, y1: 0.23550087873462214 }, 
+{ x0: "2026-07-04T11:03:06", x1: "2026-07-04T11:04:15", y0: 0.23550087873462214, y1: 0.22363796133567662 }, 
+{ x0: "2026-07-04T11:04:15", x1: "2026-07-04T11:05:57", y0: 0.22363796133567662, y1: 0.21704745166959577 }, 
+{ x0: "2026-07-04T12:55:08", x1: "2026-07-04T12:55:08", y0: 0.9868189806678383, y1: 0.9868189806678383 }, 
+{ x0: "2026-07-04T12:55:08", x1: "2026-07-04T12:56:30", y0: 0.9868189806678383, y1: 0.9734182776801405 }, 
+{ x0: "2026-07-04T12:56:30", x1: "2026-07-04T16:08:20", y0: 0.9734182776801405, y1: 0.7880052724077329 }, 
+{ x0: "2026-07-04T16:08:20", x1: "2026-07-04T16:08:23", y0: 0.7880052724077329, y1: 0.781414762741652 }, 
+{ x0: "2026-07-04T16:08:23", x1: "2026-07-04T16:08:28", y0: 0.781414762741652, y1: 0.7781195079086116 }, 
+{ x0: "2026-07-04T16:09:03", x1: "2026-07-04T16:09:03", y0: 0.7647188049209139, y1: 0.7647188049209139 }, 
+{ x0: "2026-07-04T17:21:17", x1: "2026-07-04T17:21:17", y0: 0.9850615114235501, y1: 0.9850615114235501 }, 
+{ x0: "2026-07-04T17:21:17", x1: "2026-07-04T17:21:22", y0: 0.9850615114235501, y1: 0.9800087873462214 }, 
+{ x0: "2026-07-04T17:21:22", x1: "2026-07-04T17:30:23", y0: 0.9800087873462214, y1: 0.953427065026362 }, 
+{ x0: "2026-07-04T17:30:23", x1: "2026-07-04T17:30:25", y0: 0.953427065026362, y1: 0.953427065026362 }, 
+{ x0: "2026-07-04T19:22:37", x1: "2026-07-04T19:23:12", y0: 0.8631370826010545, y1: 0.8631370826010545 }, 
+{ x0: "2026-07-04T20:35:06", x1: "2026-07-04T20:35:08", y0: 1, y1: 0.9617750439367311 }, 
+{ x0: "2026-07-04T20:35:08", x1: "2026-07-04T20:35:14", y0: 0.9617750439367311, y1: 0.9499121265377856 }, 
+{ x0: "2026-07-04T20:35:14", x1: "2026-07-04T20:35:35", y0: 0.9499121265377856, y1: 0.9433216168717048 }, 
+{ x0: "2026-07-04T20:35:35", x1: "2026-07-04T20:36:16", y0: 0.9433216168717048, y1: 0.9382688927943761 }, 
+{ x0: "2026-07-04T20:36:16", x1: "2026-07-04T20:37:33", y0: 0.9382688927943761, y1: 0.8615992970123023 }, 
+{ x0: "2026-07-04T23:17:12", x1: "2026-07-04T23:17:12", y0: 0.9600175746924429, y1: 0.9600175746924429 }, 
+{ x0: "2026-07-04T23:17:12", x1: "2026-07-04T23:17:38", y0: 0.9600175746924429, y1: 0.953427065026362 }, 
+{ x0: "2026-07-04T23:17:38", x1: "2026-07-04T23:17:38", y0: 0.953427065026362, y1: 0.953427065026362 }, 
+{ x0: "2026-07-04T23:55:00", x1: "2026-07-05T00:50:28", y0: 1, y1: 0.9617750439367311 }, 
+{ x0: "2026-07-05T10:28:25", x1: "2026-07-05T10:28:26", y0: 0.6460896309314587, y1: 0.6460896309314587 }, 
+{ x0: "2026-07-05T10:28:26", x1: "2026-07-05T10:28:31", y0: 0.6460896309314587, y1: 0.6445518453427065 }, 
+{ x0: "2026-07-05T10:28:31", x1: "2026-07-05T10:29:08", y0: 0.6445518453427065, y1: 0.6344463971880492 }, 
+{ x0: "2026-07-05T10:29:08", x1: "2026-07-05T10:29:17", y0: 0.6344463971880492, y1: 0.632688927943761 }, 
+{ x0: "2026-07-05T10:32:33", x1: "2026-07-05T10:41:17", y0: 0.6544376098418277, y1: 0.7212214411247804 }, 
+{ x0: "2026-07-05T10:41:17", x1: "2026-07-05T10:50:53", y0: 0.7212214411247804, y1: 0.43409490333919154 }, 
+{ x0: "2026-07-05T10:50:53", x1: "2026-07-05T10:51:14", y0: 0.43409490333919154, y1: 0.42069420035149385 }, 
+{ x0: "2026-07-05T14:03:05", x1: "2026-07-05T14:03:40", y0: 0.9499121265377856, y1: 0.9433216168717048 }, 
+{ x0: "2026-07-05T14:58:40", x1: "2026-07-05T17:55:30", y0: 1, y1: 0.9466168717047452 }, 
+{ x0: "2026-07-05T17:55:24", x1: "2026-07-05T17:55:49", y0: 0.9516695957820738, y1: 0.9382688927943761 }, 
+{ x0: "2026-07-05T17:55:49", x1: "2026-07-05T17:55:52", y0: 0.9382688927943761, y1: 0.9382688927943761 }, 
+{ x0: "2026-07-05T18:28:49", x1: "2026-07-05T18:28:52", y0: 0.9266256590509666, y1: 0.9266256590509666 }, 
+{ x0: "2026-07-05T18:28:52", x1: "2026-07-05T18:28:57", y0: 0.9266256590509666, y1: 0.921572934973638 }, 
+{ x0: "2026-07-05T18:28:57", x1: "2026-07-05T18:29:37", y0: 0.921572934973638, y1: 0.9132249560632689 }, 
+{ x0: "2026-07-05T18:29:37", x1: "2026-07-05T18:30:24", y0: 0.9132249560632689, y1: 0.9081722319859402 }, 
+{ x0: "2026-07-05T18:30:24", x1: "2026-07-05T18:30:25", y0: 0.9081722319859402, y1: 0.9081722319859402 }, 
+{ x0: "2026-07-05T18:30:26", x1: "2026-07-05T18:42:27", y0: 0.9081722319859402, y1: 0.9951669595782073 }, 
+{ x0: "2026-07-05T18:42:27", x1: "2026-07-05T18:42:29", y0: 0.9951669595782073, y1: 0.9916520210896309 }, 
+{ x0: "2026-07-05T18:42:29", x1: "2026-07-05T18:42:30", y0: 0.9916520210896309, y1: 0.9916520210896309 }, 
+{ x0: "2026-07-05T18:42:30", x1: "2026-07-05T18:43:56", y0: 0.9916520210896309, y1: 1 }, 
+{ x0: "2026-07-05T23:45:31", x1: "2026-07-05T23:45:31", y0: 0.9784710017574693, y1: 0.9784710017574693 }, 
+{ x0: "2026-07-05T23:45:31", x1: "2026-07-05T23:56:56", y0: 0.9784710017574693, y1: 0.7328646748681898 }, 
+{ x0: "2026-07-05T23:56:56", x1: "2026-07-05T23:57:12", y0: 0.7328646748681898, y1: 0.7245166959578207 }, 
+{ x0: "2026-07-05T23:57:12", x1: "2026-07-06T00:15:36", y0: 0.7245166959578207, y1: 0.39740773286467484 }, 
+{ x0: "2026-07-06T12:58:22", x1: "2026-07-06T12:58:24", y0: 0.9901142355008787, y1: 0.9901142355008787 }, 
+{ x0: "2026-07-06T12:58:24", x1: "2026-07-06T12:58:24", y0: 0.9901142355008787, y1: 0.9901142355008787 }, 
+{ x0: "2026-07-06T17:12:17", x1: "2026-07-06T17:12:17", y0: 0.5629279223204282, y1: 0.5629279223204282 }, 
+{ x0: "2026-07-06T17:12:17", x1: "2026-07-06T17:12:17", y0: 0.5629279223204282, y1: 0.5629279223204282 }, 
+{ x0: "2026-07-06T17:12:17", x1: "2026-07-06T17:12:17", y0: 0.5629279223204282, y1: 0.5629279223204282 }, 
+{ x0: "2026-07-06T17:12:52", x1: "2026-07-06T17:13:27", y0: 0.5487364620938628, y1: 0.5392754886094858 }, 
+{ x0: "2026-07-06T17:13:27", x1: "2026-07-06T17:16:01", y0: 0.5392754886094858, y1: 0.5028631893439561 }, 
+{ x0: "2026-07-06T17:16:01", x1: "2026-07-06T17:16:02", y0: 0.5028631893439561, y1: 0.5028631893439561 }, 
+{ x0: "2026-07-06T17:16:02", x1: "2026-07-06T17:16:03", y0: 0.5028631893439561, y1: 0.5028631893439561 }, 
+{ x0: "2026-07-06T17:16:03", x1: "2026-07-06T17:17:54", y0: 0.5028631893439561, y1: 0.069525706460849 }, 
+{ x0: "2026-07-06T17:17:54", x1: "2026-07-06T17:17:57", y0: 0.069525706460849, y1: 0.06672476036350056 }, 
+{ x0: "2026-07-06T17:18:33", x1: "2026-07-06T17:18:33", y0: 0.05390265156230549, y1: 0.05390265156230549 }, 
+{ x0: "2026-07-06T17:18:33", x1: "2026-07-06T17:20:21", y0: 0.05390265156230549, y1: 0.012759865554587328 }, 
+{ x0: "2026-07-06T17:37:44", x1: "2026-07-06T17:39:28", y0: 0.007153965785381027, y1: 0.028304821150855364 }, 
+{ x0: "2026-07-06T17:39:50", x1: "2026-07-06T17:39:55", y0: 0.018973561430793158, y1: 0.018973561430793158 }, 
+{ x0: "2026-07-06T17:39:57", x1: "2026-07-06T17:42:22", y0: 0.018973561430793158, y1: 0.017729393468118196 }, 
+{ x0: "2026-07-06T17:42:25", x1: "2026-07-06T17:45:51", y0: 0.017729393468118196, y1: 0.015396578538102643 }, 
+{ x0: "2026-07-06T17:45:52", x1: "2026-07-06T17:46:17", y0: 0.015396578538102643, y1: 0.015396578538102643 }, 
+{ x0: "2026-07-06T17:46:18", x1: "2026-07-06T17:50:22", y0: 0.015396578538102643, y1: 0.060342146189735615 }, 
+{ x0: "2026-07-06T17:50:22", x1: "2026-07-06T17:53:21", y0: 0.060342146189735615, y1: 0.013063763608087092 }, 
+{ x0: "2026-07-06T18:16:36", x1: "2026-07-06T18:16:49", y0: 0.016485225505443235, y1: 0.016485225505443235 }, 
+{ x0: "2026-07-06T18:16:50", x1: "2026-07-06T18:16:52", y0: 0.016485225505443235, y1: 0.016485225505443235 }, 
+{ x0: "2026-07-06T18:16:56", x1: "2026-07-06T18:16:58", y0: 0.014152410575427682, y1: 0.014152410575427682 }, 
+{ x0: "2026-07-06T18:17:04", x1: "2026-07-06T18:21:52", y0: 0.010575427682737169, y1: 0.05194401244167963 }, 
+{ x0: "2026-07-06T18:25:53", x1: "2026-07-06T18:25:54", y0: 0.001244167962674961, y1: 0 }, 
+{ x0: "2026-07-06T18:25:56", x1: "2026-07-06T18:26:13", y0: 0, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:26:15", x1: "2026-07-06T18:26:19", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:26:20", x1: "2026-07-06T18:26:23", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:26:25", x1: "2026-07-06T18:26:33", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:26:35", x1: "2026-07-06T18:26:46", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:26:48", x1: "2026-07-06T18:29:47", y0: 0.001244167962674961, y1: 0.013063763608087092 }, 
+{ x0: "2026-07-06T18:29:52", x1: "2026-07-06T18:29:54", y0: 0.01181959564541213, y1: 0.01181959564541213 }, 
+{ x0: "2026-07-06T18:30:03", x1: "2026-07-06T18:30:13", y0: 0.010575427682737169, y1: 0.010575427682737169 }, 
+{ x0: "2026-07-06T18:30:16", x1: "2026-07-06T18:30:17", y0: 0.010575427682737169, y1: 0.010575427682737169 }, 
+{ x0: "2026-07-06T18:30:17", x1: "2026-07-06T18:31:00", y0: 0.010575427682737169, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:31:00", x1: "2026-07-06T18:32:41", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:32:41", x1: "2026-07-06T18:34:51", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:34:51", x1: "2026-07-06T18:35:04", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T18:35:04", x1: "2026-07-06T18:35:04", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T20:17:04", x1: "2026-07-06T20:17:39", y0: 0.018973561430793158, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T20:17:39", x1: "2026-07-06T20:17:39", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T20:17:39", x1: "2026-07-06T20:17:39", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T20:17:39", x1: "2026-07-06T20:17:39", y0: 0.001244167962674961, y1: 0.001244167962674961 }, 
+{ x0: "2026-07-06T20:18:04", x1: "2026-07-06T20:19:02", y0: 0, y1: 0.010575427682737169 }, 
+{ x0: "2026-07-06T21:03:41", x1: "2026-07-06T21:04:16", y0: 0.009486780715396579, y1: 0.014152410575427682 }, 
+{ x0: "2026-07-06T21:04:16", x1: "2026-07-06T21:04:16", y0: 0.014152410575427682, y1: 0.014152410575427682 }, 
+{ x0: "2026-07-06T21:04:16", x1: "2026-07-06T21:04:16", y0: 0.014152410575427682, y1: 0.014152410575427682 }, 
+{ x0: "2026-07-06T21:04:16", x1: "2026-07-06T21:04:16", y0: 0.014152410575427682, y1: 0.014152410575427682 }, 
+{ x0: "2026-07-06T21:16:55", x1: "2026-07-06T21:33:47", y0: 0.1583203732503888, y1: 0.33561430793157076 }, 
+{ x0: "2026-07-06T21:33:47", x1: "2026-07-06T21:37:33", y0: 0.33561430793157076, y1: 0.2800933125972006 }, 
+{ x0: "2026-07-06T21:37:33", x1: "2026-07-06T21:37:33", y0: 0.2800933125972006, y1: 0.2800933125972006 }, 
+{ x0: "2026-07-06T22:56:39", x1: "2026-07-06T23:02:20", y0: 0.6642301710730949, y1: 0.7091757387247278 }, 
+{ x0: "2026-07-06T23:02:20", x1: "2026-07-06T23:02:52", y0: 0.7091757387247278, y1: 0.05785381026438569 }, 
+{ x0: "2026-07-06T23:02:52", x1: "2026-07-06T23:02:52", y0: 0.05785381026438569, y1: 0.05785381026438569 }, 
+{ x0: "2026-07-07T08:55:04", x1: "2026-07-07T08:55:04", y0: 0.2871265377855888, y1: 0.2871265377855888 }, 
+
+    ];
+    
+    function main() {
+        Timegraph.draw({
+            element: "drain-graph",
+            data: drainGraphData,
+            startTime: "2026-07-04T08:57:50",
+            endTime: "2026-07-07T08:57:51",
+        });
+    }
+
+    if (window.addEventListener != null) {
+        window.addEventListener("load", main, false);
+
+    } else if (window.attachEvent != null) {
+        window.attachEvent("onload", main);
+    }
+    </script></head><body><h1>
+      Battery report
+    </h1><table style="margin-bottom: 6em;"><col/><tr><td class="label">
+          COMPUTER NAME
+        </td><td>DESKTOP-A663E1R</td></tr><tr><td class="label">
+          SYSTEM PRODUCT NAME
+        </td><td>Dell Inc. Latitude 7400</td></tr><tr><td class="label">
+          BIOS
+        </td><td>1.37.0 12/10/2024</td></tr><tr><td class="label">
+          OS BUILD
+        </td><td>22621.1.amd64fre.ni_release.220506-1250</td></tr><tr><td class="label">
+          PLATFORM ROLE
+        </td><td>Mobile</td></tr><tr><td class="label">
+          CONNECTED STANDBY
+        </td><td>Supported</td></tr><tr><td class="label">
+          REPORT TIME
+        </td><td class="dateTime"><span class="date">2026-07-07 </span><span class="time">08:57:51</span></td></tr></table><h2>
+      Installed batteries
+    </h2><div class="explanation">
+      Information about each currently installed battery
+    </div><table><colgroup><col style="width: 15em;"/><col style="width: 14em;"/></colgroup><thead><tr><td> </td><td>
+                  BATTERY
+                  1</td></tr></thead><tr><td><span class="label">NAME</span></td><td>DELL K4Y2J98</td></tr><tr><td><span class="label">MANUFACTURER</span></td><td>Samsung SDI</td></tr><tr><td><span class="label">SERIAL NUMBER</span></td><td>20719</td></tr><tr><td><span class="label">CHEMISTRY</span></td><td>LION</td></tr><tr><td><span class="label">DESIGN CAPACITY</span></td><td>60 002 mWh
+      </td></tr><tr style="height:0.4em;"></tr><tr><td><span class="label">FULL CHARGE CAPACITY</span></td><td>4 552 mWh
+      </td></tr><tr><td><span class="label">CYCLE COUNT</span></td><td>
+        -
+      </td></tr></table><h2>Recent usage</h2><div class="explanation">
+      Power states over the last 3 days
+    </div><table><colgroup><col/><col class="col2"/><col style="width: 4.2em;"/><col class="percent"/><col style="width: 11em;"/></colgroup><thead><tr><td>
+            START TIME
+          </td><td class="centered">
+            STATE
+          </td><td class="centered">
+            SOURCE
+          </td><td colspan="2" class="centered">
+            CAPACITY REMAINING
+          </td></tr></thead><tr class="even dc 1"><td class="dateTime"><span class="date">2026-07-04 </span><span class="time">11:01:33</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">28 %
+        </td><td class="mw">1 292 mWh
+        </td></tr><tr class="odd dc 2"><td class="dateTime"><span class="date"> </span><span class="time">11:02:08</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">27 %
+        </td><td class="mw">1 208 mWh
+        </td></tr><tr class="even dc 3"><td class="dateTime"><span class="date"> </span><span class="time">11:02:08</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">27 %
+        </td><td class="mw">1 208 mWh
+        </td></tr><tr class="odd  4"><td class="dateTime"><span class="date"> </span><span class="time">11:05:58</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">22 %
+        </td><td class="mw">988 mWh
+        </td></tr><tr class="even  5"><td class="dateTime"><span class="date"> </span><span class="time">11:05:58</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">22 %
+        </td><td class="mw">988 mWh
+        </td></tr><tr class="odd  6"><td class="dateTime"><span class="date"> </span><span class="time">11:38:30</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">50 %
+        </td><td class="mw">2 280 mWh
+        </td></tr><tr class="even  7"><td class="dateTime"><span class="date"> </span><span class="time">11:53:26</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">64 %
+        </td><td class="mw">2 934 mWh
+        </td></tr><tr class="odd  8"><td class="dateTime"><span class="date"> </span><span class="time">11:54:05</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">65 %
+        </td><td class="mw">2 941 mWh
+        </td></tr><tr class="even dc 9"><td class="dateTime"><span class="date"> </span><span class="time">12:55:08</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">99 %
+        </td><td class="mw">4 492 mWh
+        </td></tr><tr class="odd suspend 10"><td class="dateTime"><span class="date"> </span><span class="time">16:08:28</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">78 %
+        </td><td class="mw">3 542 mWh
+        </td></tr><tr class="even dc 11"><td class="dateTime"><span class="date"> </span><span class="time">16:09:03</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">76 %
+        </td><td class="mw">3 481 mWh
+        </td></tr><tr class="odd dc 12"><td class="dateTime"><span class="date"> </span><span class="time">16:09:03</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">76 %
+        </td><td class="mw">3 481 mWh
+        </td></tr><tr class="even  13"><td class="dateTime"><span class="date"> </span><span class="time">16:09:03</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">76 %
+        </td><td class="mw">3 481 mWh
+        </td></tr><tr class="odd  14"><td class="dateTime"><span class="date"> </span><span class="time">16:54:39</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even dc 15"><td class="dateTime"><span class="date"> </span><span class="time">17:21:17</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">99 %
+        </td><td class="mw">4 484 mWh
+        </td></tr><tr class="odd suspend 16"><td class="dateTime"><span class="date"> </span><span class="time">17:30:25</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">95 %
+        </td><td class="mw">4 340 mWh
+        </td></tr><tr class="even dc 17"><td class="dateTime"><span class="date"> </span><span class="time">19:22:37</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">86 %
+        </td><td class="mw">3 929 mWh
+        </td></tr><tr class="odd dc 18"><td class="dateTime"><span class="date"> </span><span class="time">19:23:12</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">86 %
+        </td><td class="mw">3 929 mWh
+        </td></tr><tr class="even  19"><td class="dateTime"><span class="date"> </span><span class="time">19:23:12</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">86 %
+        </td><td class="mw">3 929 mWh
+        </td></tr><tr class="odd  20"><td class="dateTime"><span class="date"> </span><span class="time">20:14:48</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  21"><td class="dateTime"><span class="date"> </span><span class="time">20:20:42</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  22"><td class="dateTime"><span class="date"> </span><span class="time">20:35:06</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even dc 23"><td class="dateTime"><span class="date"> </span><span class="time">20:35:08</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">96 %
+        </td><td class="mw">4 378 mWh
+        </td></tr><tr class="odd dc 24"><td class="dateTime"><span class="date"> </span><span class="time">20:36:16</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">94 %
+        </td><td class="mw">4 271 mWh
+        </td></tr><tr class="even suspend 25"><td class="dateTime"><span class="date"> </span><span class="time">20:37:33</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">86 %
+        </td><td class="mw">3 922 mWh
+        </td></tr><tr class="odd  26"><td class="dateTime"><span class="date"> </span><span class="time">20:48:30</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  27"><td class="dateTime"><span class="date"> </span><span class="time">20:51:17</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  28"><td class="dateTime"><span class="date"> </span><span class="time">20:52:16</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  29"><td class="dateTime"><span class="date"> </span><span class="time">22:14:29</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd dc 30"><td class="dateTime"><span class="date"> </span><span class="time">23:17:12</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">96 %
+        </td><td class="mw">4 370 mWh
+        </td></tr><tr class="even suspend 31"><td class="dateTime"><span class="date"> </span><span class="time">23:17:38</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">95 %
+        </td><td class="mw">4 340 mWh
+        </td></tr><tr class="odd dc 32"><td class="dateTime"><span class="date"> </span><span class="time">23:37:54</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  33"><td class="dateTime"><span class="date"> </span><span class="time">23:38:29</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  34"><td class="dateTime"><span class="date"> </span><span class="time">23:38:29</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even dc 35"><td class="dateTime"><span class="date">2026-07-05 </span><span class="time">00:50:28</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">96 %
+        </td><td class="mw">4 378 mWh
+        </td></tr><tr class="odd  36"><td class="dateTime"><span class="date"> </span><span class="time">00:50:30</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">96 %
+        </td><td class="mw">4 362 mWh
+        </td></tr><tr class="even  37"><td class="dateTime"><span class="date"> </span><span class="time">00:52:30</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd suspend 38"><td class="dateTime"><span class="date"> </span><span class="time">00:52:30</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  39"><td class="dateTime"><span class="date"> </span><span class="time">09:50:55</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">34 %
+        </td><td class="mw">1 558 mWh
+        </td></tr><tr class="odd  40"><td class="dateTime"><span class="date"> </span><span class="time">09:52:16</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">34 %
+        </td><td class="mw">1 543 mWh
+        </td></tr><tr class="even  41"><td class="dateTime"><span class="date"> </span><span class="time">09:52:16</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">34 %
+        </td><td class="mw">1 543 mWh
+        </td></tr><tr class="odd suspend 42"><td class="dateTime"><span class="date"> </span><span class="time">09:52:16</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">34 %
+        </td><td class="mw">1 543 mWh
+        </td></tr><tr class="even  43"><td class="dateTime"><span class="date"> </span><span class="time">09:52:51</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">34 %
+        </td><td class="mw">1 558 mWh
+        </td></tr><tr class="odd  44"><td class="dateTime"><span class="date"> </span><span class="time">09:53:26</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">35 %
+        </td><td class="mw">1 573 mWh
+        </td></tr><tr class="even  45"><td class="dateTime"><span class="date"> </span><span class="time">10:07:24</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">44 %
+        </td><td class="mw">2 014 mWh
+        </td></tr><tr class="odd dc 46"><td class="dateTime"><span class="date"> </span><span class="time">10:28:26</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">65 %
+        </td><td class="mw">2 941 mWh
+        </td></tr><tr class="even  47"><td class="dateTime"><span class="date"> </span><span class="time">10:29:17</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">63 %
+        </td><td class="mw">2 880 mWh
+        </td></tr><tr class="odd  48"><td class="dateTime"><span class="date"> </span><span class="time">10:32:33</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">65 %
+        </td><td class="mw">2 979 mWh
+        </td></tr><tr class="even dc 49"><td class="dateTime"><span class="date"> </span><span class="time">10:41:17</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">72 %
+        </td><td class="mw">3 283 mWh
+        </td></tr><tr class="odd  50"><td class="dateTime"><span class="date"> </span><span class="time">10:51:32</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">40 %
+        </td><td class="mw">1 832 mWh
+        </td></tr><tr class="even  51"><td class="dateTime"><span class="date"> </span><span class="time">10:52:02</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">39 %
+        </td><td class="mw">1 794 mWh
+        </td></tr><tr class="odd suspend 52"><td class="dateTime"><span class="date"> </span><span class="time">10:52:02</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">39 %
+        </td><td class="mw">1 794 mWh
+        </td></tr><tr class="even  53"><td class="dateTime"><span class="date"> </span><span class="time">10:57:28</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">44 %
+        </td><td class="mw">1 991 mWh
+        </td></tr><tr class="odd  54"><td class="dateTime"><span class="date"> </span><span class="time">10:58:03</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">44 %
+        </td><td class="mw">2 022 mWh
+        </td></tr><tr class="even  55"><td class="dateTime"><span class="date"> </span><span class="time">11:17:09</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">61 %
+        </td><td class="mw">2 789 mWh
+        </td></tr><tr class="odd  56"><td class="dateTime"><span class="date"> </span><span class="time">11:32:43</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">76 %
+        </td><td class="mw">3 473 mWh
+        </td></tr><tr class="even  57"><td class="dateTime"><span class="date"> </span><span class="time">11:32:45</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">76 %
+        </td><td class="mw">3 473 mWh
+        </td></tr><tr class="odd suspend 58"><td class="dateTime"><span class="date"> </span><span class="time">11:32:45</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">76 %
+        </td><td class="mw">3 473 mWh
+        </td></tr><tr class="even dc 59"><td class="dateTime"><span class="date"> </span><span class="time">14:03:05</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">95 %
+        </td><td class="mw">4 324 mWh
+        </td></tr><tr class="odd dc 60"><td class="dateTime"><span class="date"> </span><span class="time">14:03:40</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">94 %
+        </td><td class="mw">4 294 mWh
+        </td></tr><tr class="even  61"><td class="dateTime"><span class="date"> </span><span class="time">14:03:40</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">94 %
+        </td><td class="mw">4 294 mWh
+        </td></tr><tr class="odd  62"><td class="dateTime"><span class="date"> </span><span class="time">14:41:34</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  63"><td class="dateTime"><span class="date"> </span><span class="time">14:58:14</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  64"><td class="dateTime"><span class="date"> </span><span class="time">14:58:40</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even suspend 65"><td class="dateTime"><span class="date"> </span><span class="time">17:55:30</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">95 %
+        </td><td class="mw">4 309 mWh
+        </td></tr><tr class="odd  66"><td class="dateTime"><span class="date"> </span><span class="time">17:55:22</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even suspend 67"><td class="dateTime"><span class="date"> </span><span class="time">17:55:24</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">95 %
+        </td><td class="mw">4 332 mWh
+        </td></tr><tr class="odd dc 68"><td class="dateTime"><span class="date"> </span><span class="time">17:55:49</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">94 %
+        </td><td class="mw">4 271 mWh
+        </td></tr><tr class="even suspend 69"><td class="dateTime"><span class="date"> </span><span class="time">17:55:52</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">94 %
+        </td><td class="mw">4 271 mWh
+        </td></tr><tr class="odd dc 70"><td class="dateTime"><span class="date"> </span><span class="time">18:26:52</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">91 %
+        </td><td class="mw">4 165 mWh
+        </td></tr><tr class="even  71"><td class="dateTime"><span class="date"> </span><span class="time">18:27:27</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">91 %
+        </td><td class="mw">4 165 mWh
+        </td></tr><tr class="odd  72"><td class="dateTime"><span class="date"> </span><span class="time">18:27:27</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">91 %
+        </td><td class="mw">4 165 mWh
+        </td></tr><tr class="even  73"><td class="dateTime"><span class="date"> </span><span class="time">18:28:49</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">93 %
+        </td><td class="mw">4 218 mWh
+        </td></tr><tr class="odd dc 74"><td class="dateTime"><span class="date"> </span><span class="time">18:28:52</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">93 %
+        </td><td class="mw">4 218 mWh
+        </td></tr><tr class="even dc 75"><td class="dateTime"><span class="date"> </span><span class="time">18:30:25</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">91 %
+        </td><td class="mw">4 134 mWh
+        </td></tr><tr class="odd  76"><td class="dateTime"><span class="date"> </span><span class="time">18:30:26</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">91 %
+        </td><td class="mw">4 134 mWh
+        </td></tr><tr class="even dc 77"><td class="dateTime"><span class="date"> </span><span class="time">18:42:27</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">100 %
+        </td><td class="mw">4 530 mWh
+        </td></tr><tr class="odd dc 78"><td class="dateTime"><span class="date"> </span><span class="time">18:42:30</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">99 %
+        </td><td class="mw">4 514 mWh
+        </td></tr><tr class="even  79"><td class="dateTime"><span class="date"> </span><span class="time">18:43:56</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  80"><td class="dateTime"><span class="date"> </span><span class="time">18:43:57</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  81"><td class="dateTime"><span class="date"> </span><span class="time">19:15:56</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd suspend 82"><td class="dateTime"><span class="date"> </span><span class="time">19:15:56</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  83"><td class="dateTime"><span class="date"> </span><span class="time">20:54:26</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  84"><td class="dateTime"><span class="date"> </span><span class="time">20:55:01</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  85"><td class="dateTime"><span class="date"> </span><span class="time">21:42:13</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd suspend 86"><td class="dateTime"><span class="date"> </span><span class="time">21:42:15</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  87"><td class="dateTime"><span class="date"> </span><span class="time">21:42:50</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  88"><td class="dateTime"><span class="date"> </span><span class="time">21:42:50</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  89"><td class="dateTime"><span class="date"> </span><span class="time">21:42:51</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  90"><td class="dateTime"><span class="date"> </span><span class="time">21:49:56</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  91"><td class="dateTime"><span class="date"> </span><span class="time">23:16:25</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd  92"><td class="dateTime"><span class="date"> </span><span class="time">23:44:48</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  93"><td class="dateTime"><span class="date"> </span><span class="time">23:44:52</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="odd suspend 94"><td class="dateTime"><span class="date"> </span><span class="time">23:44:55</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">100 %
+        </td><td class="mw">4 552 mWh
+        </td></tr><tr class="even  95"><td class="dateTime"><span class="date"> </span><span class="time">23:45:30</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">98 %
+        </td><td class="mw">4 454 mWh
+        </td></tr><tr class="odd  96"><td class="dateTime"><span class="date"> </span><span class="time">23:45:30</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">98 %
+        </td><td class="mw">4 454 mWh
+        </td></tr><tr class="even  97"><td class="dateTime"><span class="date"> </span><span class="time">23:45:31</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">98 %
+        </td><td class="mw">4 454 mWh
+        </td></tr><tr class="odd dc 98"><td class="dateTime"><span class="date"> </span><span class="time">23:45:31</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">98 %
+        </td><td class="mw">4 454 mWh
+        </td></tr><tr class="even suspend 99"><td class="dateTime"><span class="date">2026-07-06 </span><span class="time">00:15:36</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">40 %
+        </td><td class="mw">1 809 mWh
+        </td></tr><tr class="odd dc 100"><td class="dateTime"><span class="date"> </span><span class="time">10:06:21</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">29 %
+        </td><td class="mw">1 322 mWh
+        </td></tr><tr class="even  101"><td class="dateTime"><span class="date"> </span><span class="time">10:06:56</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">29 %
+        </td><td class="mw">1 330 mWh
+        </td></tr><tr class="odd  102"><td class="dateTime"><span class="date"> </span><span class="time">10:06:56</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">29 %
+        </td><td class="mw">1 330 mWh
+        </td></tr><tr class="even  103"><td class="dateTime"><span class="date"> </span><span class="time">10:26:34</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">46 %
+        </td><td class="mw">2 098 mWh
+        </td></tr><tr class="odd  104"><td class="dateTime"><span class="date"> </span><span class="time">10:26:51</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">46 %
+        </td><td class="mw">2 113 mWh
+        </td></tr><tr class="even  105"><td class="dateTime"><span class="date"> </span><span class="time">12:58:22</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">99 %
+        </td><td class="mw">4 507 mWh
+        </td></tr><tr class="odd dc 106"><td class="dateTime"><span class="date"> </span><span class="time">12:58:24</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">99 %
+        </td><td class="mw">4 507 mWh
+        </td></tr><tr class="even suspend 107"><td class="dateTime"><span class="date"> </span><span class="time">12:58:24</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">99 %
+        </td><td class="mw">4 507 mWh
+        </td></tr><tr class="odd dc 108"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+        Battery changed
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">56 %
+        </td><td class="mw">9 044 mWh
+        </td></tr><tr class="even dc 109"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">56 %
+        </td><td class="mw">9 044 mWh
+        </td></tr><tr class="odd dc 110"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">56 %
+        </td><td class="mw">9 044 mWh
+        </td></tr><tr class="even dc 111"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">56 %
+        </td><td class="mw">9 044 mWh
+        </td></tr><tr class="odd suspend 112"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">56 %
+        </td><td class="mw">9 044 mWh
+        </td></tr><tr class="even dc 113"><td class="dateTime"><span class="date"> </span><span class="time">17:12:52</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">55 %
+        </td><td class="mw">8 816 mWh
+        </td></tr><tr class="odd dc 114"><td class="dateTime"><span class="date"> </span><span class="time">17:13:27</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">54 %
+        </td><td class="mw">8 664 mWh
+        </td></tr><tr class="even dc 115"><td class="dateTime"><span class="date"> </span><span class="time">17:16:02</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">50 %
+        </td><td class="mw">8 079 mWh
+        </td></tr><tr class="odd dc 116"><td class="dateTime"><span class="date"> </span><span class="time">17:16:03</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">50 %
+        </td><td class="mw">8 079 mWh
+        </td></tr><tr class="even dc 117"><td class="dateTime"><span class="date"> </span><span class="time">17:17:54</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">7 %
+        </td><td class="mw">1 117 mWh
+        </td></tr><tr class="odd suspend 118"><td class="dateTime"><span class="date"> </span><span class="time">17:17:57</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">7 %
+        </td><td class="mw">1 072 mWh
+        </td></tr><tr class="even dc 119"><td class="dateTime"><span class="date"> </span><span class="time">17:18:33</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">5 %
+        </td><td class="mw">866 mWh
+        </td></tr><tr class="odd dc 120"><td class="dateTime"><span class="date"> </span><span class="time">17:18:33</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">5 %
+        </td><td class="mw">866 mWh
+        </td></tr><tr class="even suspend 121"><td class="dateTime"><span class="date"> </span><span class="time">17:20:21</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">1 %
+        </td><td class="mw">205 mWh
+        </td></tr><tr class="odd  122"><td class="dateTime"><span class="date"> </span><span class="time">17:37:44</span></td><td class="state">
+        Battery changed
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">46 mWh
+        </td></tr><tr class="even  123"><td class="dateTime"><span class="date"> </span><span class="time">17:37:44</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">46 mWh
+        </td></tr><tr class="odd dc 124"><td class="dateTime"><span class="date"> </span><span class="time">17:39:28</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">3 %
+        </td><td class="mw">182 mWh
+        </td></tr><tr class="even  125"><td class="dateTime"><span class="date"> </span><span class="time">17:39:50</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">122 mWh
+        </td></tr><tr class="odd dc 126"><td class="dateTime"><span class="date"> </span><span class="time">17:39:55</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">2 %
+        </td><td class="mw">122 mWh
+        </td></tr><tr class="even  127"><td class="dateTime"><span class="date"> </span><span class="time">17:39:57</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">122 mWh
+        </td></tr><tr class="odd dc 128"><td class="dateTime"><span class="date"> </span><span class="time">17:42:22</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">2 %
+        </td><td class="mw">114 mWh
+        </td></tr><tr class="even  129"><td class="dateTime"><span class="date"> </span><span class="time">17:42:25</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">114 mWh
+        </td></tr><tr class="odd dc 130"><td class="dateTime"><span class="date"> </span><span class="time">17:45:51</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">2 %
+        </td><td class="mw">99 mWh
+        </td></tr><tr class="even  131"><td class="dateTime"><span class="date"> </span><span class="time">17:45:52</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">99 mWh
+        </td></tr><tr class="odd dc 132"><td class="dateTime"><span class="date"> </span><span class="time">17:46:17</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">2 %
+        </td><td class="mw">99 mWh
+        </td></tr><tr class="even  133"><td class="dateTime"><span class="date"> </span><span class="time">17:46:18</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">99 mWh
+        </td></tr><tr class="odd dc 134"><td class="dateTime"><span class="date"> </span><span class="time">17:50:22</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">6 %
+        </td><td class="mw">388 mWh
+        </td></tr><tr class="even suspend 135"><td class="dateTime"><span class="date"> </span><span class="time">17:53:21</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">1 %
+        </td><td class="mw">84 mWh
+        </td></tr><tr class="odd  136"><td class="dateTime"><span class="date"> </span><span class="time">17:56:45</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">122 mWh
+        </td></tr><tr class="even suspend 137"><td class="dateTime"><span class="date"> </span><span class="time">17:58:17</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">4 %
+        </td><td class="mw">243 mWh
+        </td></tr><tr class="odd  138"><td class="dateTime"><span class="date"> </span><span class="time">18:16:36</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">106 mWh
+        </td></tr><tr class="even dc 139"><td class="dateTime"><span class="date"> </span><span class="time">18:16:49</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">2 %
+        </td><td class="mw">106 mWh
+        </td></tr><tr class="odd  140"><td class="dateTime"><span class="date"> </span><span class="time">18:16:50</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">106 mWh
+        </td></tr><tr class="even dc 141"><td class="dateTime"><span class="date"> </span><span class="time">18:16:52</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">2 %
+        </td><td class="mw">106 mWh
+        </td></tr><tr class="odd  142"><td class="dateTime"><span class="date"> </span><span class="time">18:16:56</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">91 mWh
+        </td></tr><tr class="even dc 143"><td class="dateTime"><span class="date"> </span><span class="time">18:16:58</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">91 mWh
+        </td></tr><tr class="odd  144"><td class="dateTime"><span class="date"> </span><span class="time">18:17:04</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">68 mWh
+        </td></tr><tr class="even dc 145"><td class="dateTime"><span class="date"> </span><span class="time">18:21:52</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">5 %
+        </td><td class="mw">334 mWh
+        </td></tr><tr class="odd  146"><td class="dateTime"><span class="date"> </span><span class="time">18:25:53</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 147"><td class="dateTime"><span class="date"> </span><span class="time">18:25:54</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd  148"><td class="dateTime"><span class="date"> </span><span class="time">18:25:56</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 149"><td class="dateTime"><span class="date"> </span><span class="time">18:26:13</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd  150"><td class="dateTime"><span class="date"> </span><span class="time">18:26:15</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 151"><td class="dateTime"><span class="date"> </span><span class="time">18:26:19</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd  152"><td class="dateTime"><span class="date"> </span><span class="time">18:26:20</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 153"><td class="dateTime"><span class="date"> </span><span class="time">18:26:23</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd  154"><td class="dateTime"><span class="date"> </span><span class="time">18:26:25</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 155"><td class="dateTime"><span class="date"> </span><span class="time">18:26:33</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd  156"><td class="dateTime"><span class="date"> </span><span class="time">18:26:35</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 157"><td class="dateTime"><span class="date"> </span><span class="time">18:26:46</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd  158"><td class="dateTime"><span class="date"> </span><span class="time">18:26:48</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 159"><td class="dateTime"><span class="date"> </span><span class="time">18:29:47</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">84 mWh
+        </td></tr><tr class="odd  160"><td class="dateTime"><span class="date"> </span><span class="time">18:29:52</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">76 mWh
+        </td></tr><tr class="even dc 161"><td class="dateTime"><span class="date"> </span><span class="time">18:29:54</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">76 mWh
+        </td></tr><tr class="odd  162"><td class="dateTime"><span class="date"> </span><span class="time">18:30:03</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">68 mWh
+        </td></tr><tr class="even dc 163"><td class="dateTime"><span class="date"> </span><span class="time">18:30:13</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">68 mWh
+        </td></tr><tr class="odd  164"><td class="dateTime"><span class="date"> </span><span class="time">18:30:16</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">68 mWh
+        </td></tr><tr class="even dc 165"><td class="dateTime"><span class="date"> </span><span class="time">18:30:17</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">68 mWh
+        </td></tr><tr class="odd dc 166"><td class="dateTime"><span class="date"> </span><span class="time">18:32:41</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 167"><td class="dateTime"><span class="date"> </span><span class="time">18:34:51</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd dc 168"><td class="dateTime"><span class="date"> </span><span class="time">18:35:04</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even suspend 169"><td class="dateTime"><span class="date"> </span><span class="time">18:35:04</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd dc 170"><td class="dateTime"><span class="date"> </span><span class="time">19:51:30</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">21 %
+        </td><td class="mw">1 360 mWh
+        </td></tr><tr class="even  171"><td class="dateTime"><span class="date"> </span><span class="time">19:52:05</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">22 %
+        </td><td class="mw">1 398 mWh
+        </td></tr><tr class="odd  172"><td class="dateTime"><span class="date"> </span><span class="time">19:52:05</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">22 %
+        </td><td class="mw">1 398 mWh
+        </td></tr><tr class="even  173"><td class="dateTime"><span class="date"> </span><span class="time">19:52:05</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">22 %
+        </td><td class="mw">1 398 mWh
+        </td></tr><tr class="odd  174"><td class="dateTime"><span class="date"> </span><span class="time">19:52:05</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">22 %
+        </td><td class="mw">1 398 mWh
+        </td></tr><tr class="even  175"><td class="dateTime"><span class="date"> </span><span class="time">19:53:30</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">23 %
+        </td><td class="mw">1 505 mWh
+        </td></tr><tr class="odd suspend 176"><td class="dateTime"><span class="date"> </span><span class="time">19:53:30</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">23 %
+        </td><td class="mw">1 505 mWh
+        </td></tr><tr class="even  177"><td class="dateTime"><span class="date"> </span><span class="time">20:17:04</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">2 %
+        </td><td class="mw">122 mWh
+        </td></tr><tr class="odd dc 178"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 179"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd dc 180"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="even dc 181"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="odd  182"><td class="dateTime"><span class="date"> </span><span class="time">20:18:04</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 183"><td class="dateTime"><span class="date"> </span><span class="time">20:19:02</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">68 mWh
+        </td></tr><tr class="odd  184"><td class="dateTime"><span class="date"> </span><span class="time">20:19:05</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">53 mWh
+        </td></tr><tr class="even  185"><td class="dateTime"><span class="date"> </span><span class="time">20:19:10</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">53 mWh
+        </td></tr><tr class="odd suspend 186"><td class="dateTime"><span class="date"> </span><span class="time">20:19:10</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">1 %
+        </td><td class="mw">53 mWh
+        </td></tr><tr class="even  187"><td class="dateTime"><span class="date"> </span><span class="time">21:03:41</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">1 %
+        </td><td class="mw">61 mWh
+        </td></tr><tr class="odd dc 188"><td class="dateTime"><span class="date"> </span><span class="time">21:04:16</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">91 mWh
+        </td></tr><tr class="even dc 189"><td class="dateTime"><span class="date"> </span><span class="time">21:04:16</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">91 mWh
+        </td></tr><tr class="odd dc 190"><td class="dateTime"><span class="date"> </span><span class="time">21:04:16</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">1 %
+        </td><td class="mw">91 mWh
+        </td></tr><tr class="even suspend 191"><td class="dateTime"><span class="date"> </span><span class="time">21:04:16</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">1 %
+        </td><td class="mw">91 mWh
+        </td></tr><tr class="odd dc 192"><td class="dateTime"><span class="date"> </span><span class="time">21:04:51</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">2 %
+        </td><td class="mw">129 mWh
+        </td></tr><tr class="even  193"><td class="dateTime"><span class="date"> </span><span class="time">21:05:26</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        AC
+      </td><td class="percent">3 %
+        </td><td class="mw">175 mWh
+        </td></tr><tr class="odd  194"><td class="dateTime"><span class="date"> </span><span class="time">21:05:26</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">3 %
+        </td><td class="mw">175 mWh
+        </td></tr><tr class="even suspend 195"><td class="dateTime"><span class="date"> </span><span class="time">21:06:22</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">4 %
+        </td><td class="mw">243 mWh
+        </td></tr><tr class="odd  196"><td class="dateTime"><span class="date"> </span><span class="time">21:16:55</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">16 %
+        </td><td class="mw">1 018 mWh
+        </td></tr><tr class="even dc 197"><td class="dateTime"><span class="date"> </span><span class="time">21:33:47</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">34 %
+        </td><td class="mw">2 158 mWh
+        </td></tr><tr class="odd dc 198"><td class="dateTime"><span class="date"> </span><span class="time">21:37:33</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">28 %
+        </td><td class="mw">1 801 mWh
+        </td></tr><tr class="even suspend 199"><td class="dateTime"><span class="date"> </span><span class="time">21:37:33</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">28 %
+        </td><td class="mw">1 801 mWh
+        </td></tr><tr class="odd  200"><td class="dateTime"><span class="date"> </span><span class="time">22:56:39</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">66 %
+        </td><td class="mw">4 271 mWh
+        </td></tr><tr class="even dc 201"><td class="dateTime"><span class="date"> </span><span class="time">23:02:20</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">71 %
+        </td><td class="mw">4 560 mWh
+        </td></tr><tr class="odd dc 202"><td class="dateTime"><span class="date"> </span><span class="time">23:02:52</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">6 %
+        </td><td class="mw">372 mWh
+        </td></tr><tr class="even suspend 203"><td class="dateTime"><span class="date"> </span><span class="time">23:02:52</span></td><td class="state">
+        Suspended
+      </td><td class="acdc"></td><td class="percent">6 %
+        </td><td class="mw">372 mWh
+        </td></tr><tr class="odd dc 204"><td class="dateTime"><span class="date">2026-07-07 </span><span class="time">08:55:04</span></td><td class="state">
+        Battery changed
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">29 %
+        </td><td class="mw">1 307 mWh
+        </td></tr><tr class="even dc 205"><td class="dateTime"><span class="date"> </span><span class="time">08:55:04</span></td><td class="state">
+            Connected standby
+          </td><td class="acdc">
+        Battery
+      </td><td class="percent">29 %
+        </td><td class="mw">1 307 mWh
+        </td></tr><tr class="odd dc 206"><td class="dateTime"><span class="date"> </span><span class="time">08:55:04</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        Battery
+      </td><td class="percent">29 %
+        </td><td class="mw">1 307 mWh
+        </td></tr><tr class="even  207"><td class="dateTime"><span class="date"> </span><span class="time">08:55:04</span></td><td class="state">
+        Active
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">29 %
+        </td><td class="mw">1 307 mWh
+        </td></tr><tr class="odd  208"><td class="dateTime"><span class="date"> </span><span class="time">08:57:50</span></td><td class="state">
+        Report generated
+      </td><td class="acdc">
+        AC
+      </td><td class="percent">30 %
+        </td><td class="mw">1 353 mWh
+        </td></tr></table><h2>Battery usage</h2><div class="explanation">
+      Battery drains over the last 3 days
+    </div><canvas id="drain-graph" width="864" height="400"></canvas><table><colgroup><col/><col class="col2"/><col style="width: 10em;"/><col class="percent"/><col style="width: 11em;"/></colgroup><thead><tr><td>
+            START TIME
+          </td><td class="centered">
+            STATE
+          </td><td class="centered">
+            DURATION
+          </td><td class="centered" colspan="2">
+            ENERGY DRAINED
+          </td></tr></thead><tr class="even dc 1"><td class="dateTime"><span class="date">2026-07-04 </span><span class="time">11:01:33</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="percent">2 %
+        </td><td class="mw">84 mWh
+        </td></tr><tr class="odd dc 2"><td class="dateTime"><span class="date"> </span><span class="time">11:02:08</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 3"><td class="dateTime"><span class="date"> </span><span class="time">11:02:08</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:03:49</td><td class="percent">5 %
+        </td><td class="mw">220 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 4"><td class="dateTime"><span class="date"> </span><span class="time">12:55:08</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">3:13:20</td><td class="percent">21 %
+        </td><td class="mw">950 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 5"><td class="dateTime"><span class="date"> </span><span class="time">16:09:03</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd dc 6"><td class="dateTime"><span class="date"> </span><span class="time">16:09:03</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 7"><td class="dateTime"><span class="date"> </span><span class="time">17:21:17</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:09:08</td><td class="percent">3 %
+        </td><td class="mw">144 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 8"><td class="dateTime"><span class="date"> </span><span class="time">19:22:37</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 9"><td class="dateTime"><span class="date"> </span><span class="time">19:23:12</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 10"><td class="dateTime"><span class="date"> </span><span class="time">20:35:08</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:01:07</td><td class="percent">2 %
+        </td><td class="mw">107 mWh
+        </td></tr><tr class="even dc 11"><td class="dateTime"><span class="date"> </span><span class="time">20:36:16</span></td><td class="state">
+        Active
+      </td><td class="hms">0:01:17</td><td class="percent">8 %
+        </td><td class="mw">349 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 12"><td class="dateTime"><span class="date"> </span><span class="time">23:17:12</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:26</td><td class="percent">1 %
+        </td><td class="mw">30 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 13"><td class="dateTime"><span class="date"> </span><span class="time">23:37:54</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 14"><td class="dateTime"><span class="date">2026-07-05 </span><span class="time">00:50:28</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="mw">16 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 15"><td class="dateTime"><span class="date"> </span><span class="time">10:28:26</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:50</td><td class="percent">1 %
+        </td><td class="mw">61 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 16"><td class="dateTime"><span class="date"> </span><span class="time">10:41:17</span></td><td class="state">
+        Active
+      </td><td class="hms">0:10:15</td><td class="percent">32 %
+        </td><td class="mw">1 451 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 17"><td class="dateTime"><span class="date"> </span><span class="time">14:03:05</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="percent">1 %
+        </td><td class="mw">30 mWh
+        </td></tr><tr class="odd dc 18"><td class="dateTime"><span class="date"> </span><span class="time">14:03:40</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 19"><td class="dateTime"><span class="date"> </span><span class="time">17:55:49</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:02</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 20"><td class="dateTime"><span class="date"> </span><span class="time">18:26:52</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 21"><td class="dateTime"><span class="date"> </span><span class="time">18:28:52</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:01:32</td><td class="percent">2 %
+        </td><td class="mw">84 mWh
+        </td></tr><tr class="odd dc 22"><td class="dateTime"><span class="date"> </span><span class="time">18:30:25</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 23"><td class="dateTime"><span class="date"> </span><span class="time">18:42:27</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:02</td><td class="nullValue">-</td><td class="mw">16 mWh
+        </td></tr><tr class="odd dc 24"><td class="dateTime"><span class="date"> </span><span class="time">18:42:30</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:01:26</td><td class="nullValue">-</td><td class="mw">-38 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 25"><td class="dateTime"><span class="date"> </span><span class="time">23:45:31</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:30:05</td><td class="percent">58 %
+        </td><td class="mw">2 645 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 26"><td class="dateTime"><span class="date"> </span><span class="time">10:06:21</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="nullValue">-</td><td class="mw">-8 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 27"><td class="dateTime"><span class="date"> </span><span class="time">12:58:24</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 28"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 29"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd dc 30"><td class="dateTime"><span class="date"> </span><span class="time">17:12:17</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 31"><td class="dateTime"><span class="date"> </span><span class="time">17:12:52</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="percent">1 %
+        </td><td class="mw">152 mWh
+        </td></tr><tr class="odd dc 32"><td class="dateTime"><span class="date"> </span><span class="time">17:13:27</span></td><td class="state">
+        Active
+      </td><td class="hms">0:02:34</td><td class="percent">4 %
+        </td><td class="mw">585 mWh
+        </td></tr><tr class="even dc 33"><td class="dateTime"><span class="date"> </span><span class="time">17:16:02</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd dc 34"><td class="dateTime"><span class="date"> </span><span class="time">17:16:03</span></td><td class="state">
+        Active
+      </td><td class="hms">0:01:51</td><td class="percent">43 %
+        </td><td class="mw">6 962 mWh
+        </td></tr><tr class="even dc 35"><td class="dateTime"><span class="date"> </span><span class="time">17:17:54</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:03</td><td class="nullValue">-</td><td class="mw">45 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 36"><td class="dateTime"><span class="date"> </span><span class="time">17:18:33</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 37"><td class="dateTime"><span class="date"> </span><span class="time">17:18:33</span></td><td class="state">
+        Active
+      </td><td class="hms">0:01:48</td><td class="percent">4 %
+        </td><td class="mw">661 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 38"><td class="dateTime"><span class="date"> </span><span class="time">17:39:28</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:21</td><td class="percent">1 %
+        </td><td class="mw">60 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 39"><td class="dateTime"><span class="date"> </span><span class="time">17:39:55</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 40"><td class="dateTime"><span class="date"> </span><span class="time">17:42:22</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:02</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 41"><td class="dateTime"><span class="date"> </span><span class="time">17:45:51</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 42"><td class="dateTime"><span class="date"> </span><span class="time">17:46:17</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 43"><td class="dateTime"><span class="date"> </span><span class="time">17:50:22</span></td><td class="state">
+        Active
+      </td><td class="hms">0:02:59</td><td class="percent">5 %
+        </td><td class="mw">304 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 44"><td class="dateTime"><span class="date"> </span><span class="time">18:16:49</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 45"><td class="dateTime"><span class="date"> </span><span class="time">18:16:52</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:04</td><td class="nullValue">-</td><td class="mw">15 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 46"><td class="dateTime"><span class="date"> </span><span class="time">18:16:58</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:06</td><td class="nullValue">-</td><td class="mw">23 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 47"><td class="dateTime"><span class="date"> </span><span class="time">18:21:52</span></td><td class="state">
+        Active
+      </td><td class="hms">0:04:01</td><td class="percent">5 %
+        </td><td class="mw">326 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 48"><td class="dateTime"><span class="date"> </span><span class="time">18:25:54</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 49"><td class="dateTime"><span class="date"> </span><span class="time">18:26:13</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:02</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 50"><td class="dateTime"><span class="date"> </span><span class="time">18:26:19</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 51"><td class="dateTime"><span class="date"> </span><span class="time">18:26:23</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:01</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 52"><td class="dateTime"><span class="date"> </span><span class="time">18:26:33</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:02</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 53"><td class="dateTime"><span class="date"> </span><span class="time">18:26:46</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:02</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 54"><td class="dateTime"><span class="date"> </span><span class="time">18:29:47</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:05</td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 55"><td class="dateTime"><span class="date"> </span><span class="time">18:29:54</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:08</td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 56"><td class="dateTime"><span class="date"> </span><span class="time">18:30:13</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:03</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 57"><td class="dateTime"><span class="date"> </span><span class="time">18:30:17</span></td><td class="state">
+        Active
+      </td><td class="hms">0:02:23</td><td class="percent">1 %
+        </td><td class="mw">60 mWh
+        </td></tr><tr class="odd dc 58"><td class="dateTime"><span class="date"> </span><span class="time">18:32:41</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:02:09</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 59"><td class="dateTime"><span class="date"> </span><span class="time">18:34:51</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:13</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd dc 60"><td class="dateTime"><span class="date"> </span><span class="time">18:35:04</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 61"><td class="dateTime"><span class="date"> </span><span class="time">19:51:30</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="nullValue">-</td><td class="mw">-38 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 62"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 63"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd dc 64"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 65"><td class="dateTime"><span class="date"> </span><span class="time">20:17:39</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:24</td><td class="nullValue">-</td><td class="mw">8 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 66"><td class="dateTime"><span class="date"> </span><span class="time">20:19:02</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:03</td><td class="nullValue">-</td><td class="mw">15 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 67"><td class="dateTime"><span class="date"> </span><span class="time">21:04:16</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd dc 68"><td class="dateTime"><span class="date"> </span><span class="time">21:04:16</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="even dc 69"><td class="dateTime"><span class="date"> </span><span class="time">21:04:16</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="odd dc 70"><td class="dateTime"><span class="date"> </span><span class="time">21:04:51</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:35</td><td class="nullValue">-</td><td class="mw">-46 mWh
+        </td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 71"><td class="dateTime"><span class="date"> </span><span class="time">21:33:47</span></td><td class="state">
+        Active
+      </td><td class="hms">0:03:46</td><td class="percent">6 %
+        </td><td class="mw">357 mWh
+        </td></tr><tr class="odd dc 72"><td class="dateTime"><span class="date"> </span><span class="time">21:37:33</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 73"><td class="dateTime"><span class="date"> </span><span class="time">23:02:20</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:31</td><td class="percent">65 %
+        </td><td class="mw">4 188 mWh
+        </td></tr><tr class="odd dc 74"><td class="dateTime"><span class="date"> </span><span class="time">23:02:52</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="noncontigbreak"><td colspan="5"> </td></tr><tr class="even dc 75"><td class="dateTime"><span class="date"> </span><span class="time">08:55:04</span></td><td class="state">
+            Connected standby
+          </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr><tr class="odd dc 76"><td class="dateTime"><span class="date"> </span><span class="time">08:55:04</span></td><td class="state">
+        Active
+      </td><td class="hms">0:00:00</td><td class="nullValue">-</td><td class="nullValue">-</td></tr></table><h2>
+      Usage history
+    </h2><div class="explanation2">
+      History of system usage on AC and battery
+    </div><table><colgroup><col/><col class="col2"/><col style="width: 10em;"/><col style=""/><col style="width: 10em;"/><col style="width: 10em;"/><col style=""/></colgroup><thead><tr><td> </td><td colspan="2" class="centered">
+            BATTERY DURATION
+          </td><td class="colBreak"> </td><td colspan="3" class="centered">
+            AC DURATION
+          </td></tr><tr><td>
+            PERIOD
+          </td><td class="centered">
+            ACTIVE
+          </td><td class="centered">
+            CONNECTED STANDBY
+          </td><td class="colBreak"> </td><td class="centered">
+            ACTIVE
+          </td><td class="centered">
+            CONNECTED STANDBY
+          </td></tr></thead><tr class="even  1"><td class="dateTime">2025-09-01
+      - 2025-09-08</td><td class="hms">56:45:07</td><td class="hms">28:49:18</td><td class="colBreak"> </td><td class="hms">30:23:21</td><td class="hms">5:11:44</td></tr><tr class="odd  2"><td class="dateTime">2025-09-08
+      - 2025-09-15</td><td class="hms">54:21:03</td><td class="hms">20:35:41</td><td class="colBreak"> </td><td class="hms">35:42:54</td><td class="hms">6:30:54</td></tr><tr class="even  3"><td class="dateTime">2025-09-15
+      - 2025-09-22</td><td class="hms">47:16:25</td><td class="hms">39:07:45</td><td class="colBreak"> </td><td class="hms">27:43:13</td><td class="hms">4:00:30</td></tr><tr class="odd  4"><td class="dateTime">2025-09-22
+      - 2025-09-29</td><td class="hms">60:21:09</td><td class="hms">23:57:42</td><td class="colBreak"> </td><td class="hms">33:42:43</td><td class="hms">10:13:32</td></tr><tr class="even  5"><td class="dateTime">2025-09-29
+      - 2025-10-06</td><td class="hms">110:24:22</td><td class="hms">61:32:50</td><td class="colBreak"> </td><td class="hms">63:41:44</td><td class="hms">19:35:34</td></tr><tr class="odd  6"><td class="dateTime">2025-10-06
+      - 2025-10-13</td><td class="hms">160:14:56</td><td class="hms">84:17:31</td><td class="colBreak"> </td><td class="hms">95:00:08</td><td class="hms">30:00:44</td></tr><tr class="even  7"><td class="dateTime">2025-10-13
+      - 2025-10-20</td><td class="hms">216:45:35</td><td class="hms">100:00:02</td><td class="colBreak"> </td><td class="hms">130:43:30</td><td class="hms">32:53:00</td></tr><tr class="odd  8"><td class="dateTime">2025-10-20
+      - 2025-10-27</td><td class="hms">38:07:32</td><td class="hms">42:12:59</td><td class="colBreak"> </td><td class="hms">20:45:08</td><td class="hms">3:10:07</td></tr><tr class="even  9"><td class="dateTime">2025-10-27
+      - 2025-11-10</td><td class="hms">62:19:00</td><td class="hms">76:34:50</td><td class="colBreak"> </td><td class="hms">38:37:19</td><td class="hms">10:19:46</td></tr><tr class="odd  10"><td class="dateTime">2025-11-10
+      - 2025-12-01</td><td class="hms">124:20:21</td><td class="hms">88:30:05</td><td class="colBreak"> </td><td class="hms">88:56:10</td><td class="hms">21:49:29</td></tr><tr class="even  11"><td class="dateTime">2025-12-01
+      - 2025-12-08</td><td class="hms">170:47:50</td><td class="hms">111:16:05</td><td class="colBreak"> </td><td class="hms">116:22:58</td><td class="hms">30:54:56</td></tr><tr class="odd  12"><td class="dateTime">2025-12-08
+      - 2025-12-15</td><td class="hms">219:30:01</td><td class="hms">129:50:17</td><td class="colBreak"> </td><td class="hms">150:35:24</td><td class="hms">38:04:30</td></tr><tr class="even  13"><td class="dateTime">2025-12-15
+      - 2025-12-29</td><td class="hms">308:33:26</td><td class="hms">161:14:35</td><td class="colBreak"> </td><td class="hms">221:02:37</td><td class="hms">50:40:37</td></tr><tr class="odd  14"><td class="dateTime">2025-12-29
+      - 2026-01-05</td><td class="hms">43:12:37</td><td class="hms">32:07:37</td><td class="colBreak"> </td><td class="hms">35:05:56</td><td class="hms">4:23:41</td></tr><tr class="even  15"><td class="dateTime">2026-01-05
+      - 2026-01-19</td><td class="hms">81:38:26</td><td class="hms">26:45:38</td><td class="colBreak"> </td><td class="hms">73:01:04</td><td class="hms">9:25:59</td></tr><tr class="odd  16"><td class="dateTime">2026-01-19
+      - 2026-01-26</td><td class="hms">32:46:48</td><td class="hms">26:57:18</td><td class="colBreak"> </td><td class="hms">32:30:47</td><td class="hms">2:15:19</td></tr><tr class="even  17"><td class="dateTime">2026-01-26
+      - 2026-02-09</td><td class="hms">61:37:52</td><td class="hms">47:51:14</td><td class="colBreak"> </td><td class="hms">91:28:17</td><td class="hms">30:23:46</td></tr><tr class="odd  18"><td class="dateTime">2026-02-09
+      - 2026-02-16</td><td class="hms">104:50:45</td><td class="hms">52:14:04</td><td class="colBreak"> </td><td class="hms">133:18:04</td><td class="hms">51:29:51</td></tr><tr class="even  19"><td class="dateTime">2026-02-16
+      - 2026-03-02</td><td class="hms">199:20:08</td><td class="hms">82:56:33</td><td class="colBreak"> </td><td class="hms">205:39:05</td><td class="hms">67:03:10</td></tr><tr class="odd  20"><td class="dateTime">2026-03-02
+      - 2026-03-09</td><td class="hms">42:43:43</td><td class="hms">3:57:45</td><td class="colBreak"> </td><td class="hms">46:23:21</td><td class="hms">3:09:47</td></tr><tr class="even  21"><td class="dateTime">2026-03-09
+      - 2026-03-16</td><td class="hms">28:02:41</td><td class="hms">7:13:01</td><td class="colBreak"> </td><td class="hms">35:37:34</td><td class="hms">6:32:18</td></tr><tr class="odd  22"><td class="dateTime">2026-03-16
+      - 2026-03-23</td><td class="hms">24:11:07</td><td class="hms">7:10:45</td><td class="colBreak"> </td><td class="hms">35:35:07</td><td class="hms">6:07:14</td></tr><tr class="even  23"><td class="dateTime">2026-03-23
+      - 2026-03-24</td><td class="hms">4:22:15</td><td class="hms">0:16:18</td><td class="colBreak"> </td><td class="hms">8:24:30</td><td class="hms">0:01:10</td></tr><tr class="odd  24"><td class="dateTime">2026-03-24
+      - 2026-03-30</td><td class="hms">28:18:41</td><td class="hms">4:10:54</td><td class="colBreak"> </td><td class="hms">115:40:40</td><td class="hms">9:57:47</td></tr><tr class="even  25"><td class="dateTime">2026-03-30
+      - 2026-04-06</td><td class="hms">29:37:15</td><td class="hms">10:43:02</td><td class="colBreak"> </td><td class="hms">62:26:05</td><td class="hms">11:30:22</td></tr><tr class="odd  26"><td class="dateTime">2026-04-06
+      - 2026-04-13</td><td class="hms">30:30:12</td><td class="hms">15:19:43</td><td class="colBreak"> </td><td class="hms">47:58:31</td><td class="hms">8:57:36</td></tr><tr class="even  27"><td class="dateTime">2026-04-13
+      - 2026-04-20</td><td class="hms">28:28:48</td><td class="hms">11:58:13</td><td class="colBreak"> </td><td class="hms">53:09:08</td><td class="hms">13:15:54</td></tr><tr class="odd  28"><td class="dateTime">2026-04-20
+      - 2026-04-27</td><td class="hms">27:20:38</td><td class="hms">14:27:49</td><td class="colBreak"> </td><td class="hms">62:48:27</td><td class="hms">18:05:16</td></tr><tr class="even  29"><td class="dateTime">2026-04-27
+      - 2026-05-04</td><td class="hms">24:47:10</td><td class="hms">13:08:07</td><td class="colBreak"> </td><td class="hms">37:46:25</td><td class="hms">22:25:21</td></tr><tr class="odd  30"><td class="dateTime">2026-05-04
+      - 2026-05-11</td><td class="hms">5:40:32</td><td class="hms">8:15:46</td><td class="colBreak"> </td><td class="hms">8:26:40</td><td class="hms">6:15:05</td></tr><tr class="even  31"><td class="dateTime">2026-05-11
+      - 2026-05-18</td><td class="hms">13:34:39</td><td class="hms">8:34:32</td><td class="colBreak"> </td><td class="hms">21:05:27</td><td class="hms">18:56:14</td></tr><tr class="odd  32"><td class="dateTime">2026-05-18
+      - 2026-05-25</td><td class="hms">9:34:09</td><td class="hms">6:57:36</td><td class="colBreak"> </td><td class="hms">592637:07:55</td><td class="hms">16:27:47</td></tr><tr class="even  33"><td class="dateTime">2026-05-25
+      - 2026-06-01</td><td class="hms">10:04:36</td><td class="hms">19:52:11</td><td class="colBreak"> </td><td class="hms">14:40:49</td><td class="hms">592645:00:53</td></tr><tr class="odd  34"><td class="dateTime">2026-06-01
+      - 2026-06-08</td><td class="hms">4:05:54</td><td class="hms">1:45:28</td><td class="colBreak"> </td><td class="hms">3:17:03</td><td class="hms">2:49:26</td></tr><tr class="even  35"><td class="dateTime">2026-06-08
+      - 2026-06-15</td><td class="hms">4:29:15</td><td class="hms">29:02:34</td><td class="colBreak"> </td><td class="hms">4:20:45</td><td class="hms">21:05:27</td></tr><tr class="odd  36"><td class="dateTime">2026-06-15
+      - 2026-06-22</td><td class="hms">3:58:53</td><td class="hms">8:01:13</td><td class="colBreak"> </td><td class="hms">22:51:00</td><td class="hms">19:58:01</td></tr><tr class="even  37"><td class="dateTime">2026-06-22
+      - 2026-06-29</td><td class="hms">3:42:23</td><td class="hms">29:13:16</td><td class="colBreak"> </td><td class="hms">32:05:23</td><td class="hms">15:55:17</td></tr><tr class="odd  38"><td class="dateTime">2026-06-30</td><td class="hms">0:12:38</td><td class="hms">6:32:47</td><td class="colBreak"> </td><td class="hms">5:31:40</td><td class="hms">1:41:21</td></tr><tr class="even  39"><td class="dateTime">2026-07-01</td><td class="hms">0:32:00</td><td class="hms">1:19:22</td><td class="colBreak"> </td><td class="hms">4:17:16</td><td class="hms">4:57:11</td></tr><tr class="odd  40"><td class="dateTime">2026-07-02</td><td class="hms">0:00:03</td><td class="hms">1:49:19</td><td class="colBreak"> </td><td class="hms">4:55:56</td><td class="hms">10:36:10</td></tr><tr class="even  41"><td class="dateTime">2026-07-03</td><td class="hms">0:15:13</td><td class="hms">2:06:17</td><td class="colBreak"> </td><td class="hms">5:12:33</td><td class="hms">7:41:17</td></tr><tr class="odd  42"><td class="dateTime">2026-07-04</td><td class="hms">0:01:17</td><td class="hms">4:13:48</td><td class="colBreak"> </td><td class="hms">5:04:18</td><td class="hms">4:20:03</td></tr><tr class="even  43"><td class="dateTime">2026-07-05</td><td class="hms">0:10:17</td><td class="hms">0:19:25</td><td class="colBreak"> </td><td class="hms">5:12:03</td><td class="hms">4:31:59</td></tr><tr class="odd  44"><td class="dateTime">2026-07-06</td><td class="hms">0:21:34</td><td class="hms">0:20:08</td><td class="colBreak"> </td><td class="hms">3:39:28</td><td class="hms">0:01:29</td></tr></table><h2>
+      Battery capacity history
+    </h2><div class="explanation">
+      Charge capacity history of the system's batteries
+    </div><table><colgroup><col/><col class="col2"/><col style="width: 10em;"/></colgroup><thead><tr><td><span>PERIOD</span></td><td class="centered">
+            FULL CHARGE CAPACITY
+          </td><td class="centered">
+            DESIGN CAPACITY
+          </td></tr></thead><tr class="even  1"><td class="dateTime">2025-09-01
+      - 2025-09-08</td><td class="mw">32 558 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  2"><td class="dateTime">2025-09-08
+      - 2025-09-15</td><td class="mw">32 558 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  3"><td class="dateTime">2025-09-15
+      - 2025-09-22</td><td class="mw">32 540 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  4"><td class="dateTime">2025-09-22
+      - 2025-09-29</td><td class="mw">30 742 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  5"><td class="dateTime">2025-09-29
+      - 2025-10-06</td><td class="mw">30 742 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  6"><td class="dateTime">2025-10-06
+      - 2025-10-13</td><td class="mw">30 742 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  7"><td class="dateTime">2025-10-13
+      - 2025-10-20</td><td class="mw">30 742 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  8"><td class="dateTime">2025-10-20
+      - 2025-10-27</td><td class="mw">30 742 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  9"><td class="dateTime">2025-10-27
+      - 2025-11-10</td><td class="mw">30 742 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  10"><td class="dateTime">2025-11-10
+      - 2025-12-01</td><td class="mw">28 516 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  11"><td class="dateTime">2025-12-01
+      - 2025-12-08</td><td class="mw">28 466 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  12"><td class="dateTime">2025-12-08
+      - 2025-12-15</td><td class="mw">28 504 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  13"><td class="dateTime">2025-12-15
+      - 2025-12-29</td><td class="mw">28 482 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  14"><td class="dateTime">2025-12-29
+      - 2026-01-05</td><td class="mw">28 416 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  15"><td class="dateTime">2026-01-05
+      - 2026-01-19</td><td class="mw">28 476 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  16"><td class="dateTime">2026-01-19
+      - 2026-01-26</td><td class="mw">28 505 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  17"><td class="dateTime">2026-01-26
+      - 2026-02-09</td><td class="mw">25 374 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  18"><td class="dateTime">2026-02-09
+      - 2026-02-16</td><td class="mw">25 222 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  19"><td class="dateTime">2026-02-16
+      - 2026-03-02</td><td class="mw">25 103 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  20"><td class="dateTime">2026-03-02
+      - 2026-03-09</td><td class="mw">23 731 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  21"><td class="dateTime">2026-03-09
+      - 2026-03-16</td><td class="mw">22 272 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  22"><td class="dateTime">2026-03-16
+      - 2026-03-23</td><td class="mw">20 133 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  23"><td class="dateTime">2026-03-23
+      - 2026-03-24</td><td class="mw">19 904 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  24"><td class="dateTime">2026-03-24
+      - 2026-03-30</td><td class="mw">18 898 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  25"><td class="dateTime">2026-03-30
+      - 2026-04-06</td><td class="mw">14 841 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  26"><td class="dateTime">2026-04-06
+      - 2026-04-13</td><td class="mw">14 676 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  27"><td class="dateTime">2026-04-13
+      - 2026-04-20</td><td class="mw">14 676 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  28"><td class="dateTime">2026-04-20
+      - 2026-04-27</td><td class="mw">15 170 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  29"><td class="dateTime">2026-04-27
+      - 2026-05-04</td><td class="mw">15 352 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  30"><td class="dateTime">2026-05-04
+      - 2026-05-11</td><td class="mw">15 352 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  31"><td class="dateTime">2026-05-11
+      - 2026-05-18</td><td class="mw">13 832 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  32"><td class="dateTime">2026-05-18
+      - 2026-05-25</td><td class="mw">11 461 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  33"><td class="dateTime">2026-05-25
+      - 2026-06-01</td><td class="mw">11 461 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  34"><td class="dateTime">2026-06-01
+      - 2026-06-08</td><td class="mw">9 997 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  35"><td class="dateTime">2026-06-08
+      - 2026-06-15</td><td class="mw">8 686 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  36"><td class="dateTime">2026-06-15
+      - 2026-06-22</td><td class="mw">6 256 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  37"><td class="dateTime">2026-06-22
+      - 2026-06-29</td><td class="mw">4 552 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  38"><td class="dateTime">2026-06-30</td><td class="mw">4 552 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  39"><td class="dateTime">2026-07-01</td><td class="mw">4 552 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  40"><td class="dateTime">2026-07-02</td><td class="mw">4 552 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  41"><td class="dateTime">2026-07-03</td><td class="mw">4 552 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  42"><td class="dateTime">2026-07-04</td><td class="mw">4 552 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="even  43"><td class="dateTime">2026-07-05</td><td class="mw">4 552 mWh
+        </td><td class="mw">60 002 mWh
+        </td></tr><tr class="odd  44"><td class="dateTime">2026-07-06</td><td class="mw">5 183 mWh
+        </td><td class="mw">59 843 mWh
+        </td></tr></table><h2>
+      Battery life estimates
+    </h2><div class="explanation2">
+      Battery life estimates based on observed drains
+    </div><table><colgroup><col/><col class="col2"/><col style="width: 10em;"/><col style=""/><col style="width: 10em;"/><col style="width: 10em;"/><col style="width: 10em;"/></colgroup><thead><tr class="rowHeader"><td> </td><td colspan="2" class="centered">
+            AT FULL CHARGE
+          </td><td class="colBreak"> </td><td colspan="2" class="centered">
+            AT DESIGN CAPACITY
+          </td></tr><tr class="rowHeader"><td>
+            PERIOD
+          </td><td class="centered"><span>ACTIVE</span></td><td class="centered"><span>CONNECTED STANDBY</span></td><td class="colBreak"> </td><td class="centered"><span>ACTIVE</span></td><td class="centered"><span>CONNECTED STANDBY</span></td></tr></thead><tr style="vertical-align:top" class="even  1"><td class="dateTime">2025-09-01
+      - 2025-09-08</td><td class="hms">2:53:59</td><td class="hms"><div style="height:1em;">34:41:16</div><span style="font-size:9pt; ">46 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:20:39</td><td class="hms"><div style="height:1em;">63:55:37</div><span style="font-size:9pt; ">25 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  2"><td class="dateTime">2025-09-08
+      - 2025-09-15</td><td class="hms">2:46:54</td><td class="hms"><div style="height:1em;">34:41:04</div><span style="font-size:9pt; ">46 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:07:36</td><td class="hms"><div style="height:1em;">63:55:16</div><span style="font-size:9pt; ">25 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  3"><td class="dateTime">2025-09-15
+      - 2025-09-22</td><td class="hms">2:53:34</td><td class="hms"><div style="height:1em;">55:10:11</div><span style="font-size:9pt; ">29 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:20:04</td><td class="hms"><div style="height:1em;">101:43:48</div><span style="font-size:9pt; ">16 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  4"><td class="dateTime">2025-09-22
+      - 2025-09-29</td><td class="hms">2:59:05</td><td class="hms"><div style="height:1em;">36:24:26</div><span style="font-size:9pt; ">44 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:49:32</td><td class="hms"><div style="height:1em;">71:03:34</div><span style="font-size:9pt; ">23 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  5"><td class="dateTime">2025-09-29
+      - 2025-10-06</td><td class="hms">2:52:16</td><td class="hms"><div style="height:1em;">45:09:41</div><span style="font-size:9pt; ">35 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:36:14</td><td class="hms"><div style="height:1em;">88:08:44</div><span style="font-size:9pt; ">18 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  6"><td class="dateTime">2025-10-06
+      - 2025-10-13</td><td class="hms">2:49:07</td><td class="hms"><div style="height:1em;">48:08:54</div><span style="font-size:9pt; ">33 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:30:04</td><td class="hms"><div style="height:1em;">93:58:32</div><span style="font-size:9pt; ">17 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  7"><td class="dateTime">2025-10-13
+      - 2025-10-20</td><td class="hms">2:44:27</td><td class="hms"><div style="height:1em;">48:28:23</div><span style="font-size:9pt; ">33 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:20:59</td><td class="hms"><div style="height:1em;">94:36:34</div><span style="font-size:9pt; ">17 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  8"><td class="dateTime">2025-10-20
+      - 2025-10-27</td><td class="hms">2:45:06</td><td class="hms"><div style="height:1em;">114:15:52</div><span style="font-size:9pt; ">14 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:22:15</td><td class="hms"><div style="height:1em;">223:01:14</div><span style="font-size:9pt; ">7 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  9"><td class="dateTime">2025-10-27
+      - 2025-11-10</td><td class="hms">2:28:12</td><td class="hms"><div style="height:1em;">56:21:43</div><span style="font-size:9pt; ">28 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:49:16</td><td class="hms"><div style="height:1em;">110:00:24</div><span style="font-size:9pt; ">15 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  10"><td class="dateTime">2025-11-10
+      - 2025-12-01</td><td class="hms">2:14:36</td><td class="hms"><div style="height:1em;">45:03:35</div><span style="font-size:9pt; ">36 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:43:13</td><td class="hms"><div style="height:1em;">94:48:45</div><span style="font-size:9pt; ">17 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  11"><td class="dateTime">2025-12-01
+      - 2025-12-08</td><td class="hms">2:21:22</td><td class="hms"><div style="height:1em;">47:18:15</div><span style="font-size:9pt; ">34 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:58:00</td><td class="hms"><div style="height:1em;">99:42:37</div><span style="font-size:9pt; ">16 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  12"><td class="dateTime">2025-12-08
+      - 2025-12-15</td><td class="hms">2:26:33</td><td class="hms"><div style="height:1em;">47:36:33</div><span style="font-size:9pt; ">34 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:08:30</td><td class="hms"><div style="height:1em;">100:13:09</div><span style="font-size:9pt; ">16 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  13"><td class="dateTime">2025-12-15
+      - 2025-12-29</td><td class="hms">2:36:05</td><td class="hms"><div style="height:1em;">48:48:54</div><span style="font-size:9pt; ">33 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:28:50</td><td class="hms"><div style="height:1em;">102:50:13</div><span style="font-size:9pt; ">16 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  14"><td class="dateTime">2025-12-29
+      - 2026-01-05</td><td class="hms">3:21:17</td><td class="hms"><div style="height:1em;">72:24:49</div><span style="font-size:9pt; ">22 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">7:05:02</td><td class="hms"><div style="height:1em;">152:54:20</div><span style="font-size:9pt; ">10 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  15"><td class="dateTime">2026-01-05
+      - 2026-01-19</td><td class="hms">3:21:37</td><td class="hms"><div style="height:1em;">39:31:35</div><span style="font-size:9pt; ">40 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">7:04:51</td><td class="hms"><div style="height:1em;">83:17:12</div><span style="font-size:9pt; ">19 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  16"><td class="dateTime">2026-01-19
+      - 2026-01-26</td><td class="hms">3:05:01</td><td class="hms"><div style="height:1em;">55:13:31</div><span style="font-size:9pt; ">29 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">6:29:27</td><td class="hms"><div style="height:1em;">116:14:51</div><span style="font-size:9pt; ">14 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  17"><td class="dateTime">2026-01-26
+      - 2026-02-09</td><td class="hms">2:38:50</td><td class="hms"><div style="height:1em;">30:13:47</div><span style="font-size:9pt; ">53 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">6:15:36</td><td class="hms"><div style="height:1em;">71:29:05</div><span style="font-size:9pt; ">22 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  18"><td class="dateTime">2026-02-09
+      - 2026-02-16</td><td class="hms">2:47:57</td><td class="hms"><div style="height:1em;">23:39:49</div><span style="font-size:9pt; ">68 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">6:39:33</td><td class="hms"><div style="height:1em;">56:17:42</div><span style="font-size:9pt; ">28 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  19"><td class="dateTime">2026-02-16
+      - 2026-03-02</td><td class="hms">2:41:51</td><td class="hms"><div style="height:1em;">15:54:21</div><span style="font-size:9pt; ">101 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">6:26:51</td><td class="hms"><div style="height:1em;">38:01:08</div><span style="font-size:9pt; ">42 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  20"><td class="dateTime">2026-03-02
+      - 2026-03-09</td><td class="hms">1:41:03</td><td class="hms"><div style="height:1em;">11:38:21</div><span style="font-size:9pt; ">137 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:15:30</td><td class="hms"><div style="height:1em;">29:25:44</div><span style="font-size:9pt; ">54 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  21"><td class="dateTime">2026-03-09
+      - 2026-03-16</td><td class="hms">1:12:22</td><td class="hms"><div style="height:1em;">11:06:24</div><span style="font-size:9pt; ">144 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:14:59</td><td class="hms"><div style="height:1em;">29:55:19</div><span style="font-size:9pt; ">53 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  22"><td class="dateTime">2026-03-16
+      - 2026-03-23</td><td class="hms">0:57:32</td><td class="hms"><div style="height:1em;">5:03:46</div><span style="font-size:9pt; ">316 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">2:51:29</td><td class="hms"><div style="height:1em;">15:05:20</div><span style="font-size:9pt; ">106 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  23"><td class="dateTime">2026-03-23
+      - 2026-03-24</td><td class="hms">1:03:09</td><td class="hms"><div style="height:1em;">1:19:48</div><span style="font-size:9pt; ">1203 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:10:24</td><td class="hms"><div style="height:1em;">4:00:35</div><span style="font-size:9pt; ">399 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  24"><td class="dateTime">2026-03-24
+      - 2026-03-30</td><td class="hms">0:57:32</td><td class="hms"><div style="height:1em;">2:45:36</div><span style="font-size:9pt; ">580 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:02:43</td><td class="hms"><div style="height:1em;">8:45:49</div><span style="font-size:9pt; ">183 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  25"><td class="dateTime">2026-03-30
+      - 2026-04-06</td><td class="hms">0:52:48</td><td class="hms"><div style="height:1em;">5:11:18</div><span style="font-size:9pt; ">308 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:33:31</td><td class="hms"><div style="height:1em;">20:58:35</div><span style="font-size:9pt; ">76 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  26"><td class="dateTime">2026-04-06
+      - 2026-04-13</td><td class="hms">1:08:26</td><td class="hms"><div style="height:1em;">8:39:51</div><span style="font-size:9pt; ">185 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:39:49</td><td class="hms"><div style="height:1em;">35:25:26</div><span style="font-size:9pt; ">45 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  27"><td class="dateTime">2026-04-13
+      - 2026-04-20</td><td class="hms">1:01:44</td><td class="hms"><div style="height:1em;">9:18:38</div><span style="font-size:9pt; ">172 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:12:24</td><td class="hms"><div style="height:1em;">38:03:59</div><span style="font-size:9pt; ">42 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  28"><td class="dateTime">2026-04-20
+      - 2026-04-27</td><td class="hms">1:00:47</td><td class="hms"><div style="height:1em;">13:34:33</div><span style="font-size:9pt; ">118 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:00:28</td><td class="hms"><div style="height:1em;">53:41:48</div><span style="font-size:9pt; ">30 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  29"><td class="dateTime">2026-04-27
+      - 2026-05-04</td><td class="hms">1:11:45</td><td class="hms"><div style="height:1em;">13:26:39</div><span style="font-size:9pt; ">119 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:40:26</td><td class="hms"><div style="height:1em;">52:32:46</div><span style="font-size:9pt; ">30 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  30"><td class="dateTime">2026-05-04
+      - 2026-05-11</td><td class="hms">1:08:02</td><td class="hms"><div style="height:1em;">18:10:24</div><span style="font-size:9pt; ">88 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:25:55</td><td class="hms"><div style="height:1em;">71:01:44</div><span style="font-size:9pt; ">23 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  31"><td class="dateTime">2026-05-11
+      - 2026-05-18</td><td class="hms">0:52:22</td><td class="hms"><div style="height:1em;">7:23:10</div><span style="font-size:9pt; ">217 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:47:12</td><td class="hms"><div style="height:1em;">32:02:28</div><span style="font-size:9pt; ">50 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  32"><td class="dateTime">2026-05-18
+      - 2026-05-25</td><td class="hms">0:54:58</td><td class="hms"><div style="height:1em;">4:35:59</div><span style="font-size:9pt; ">348 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:47:50</td><td class="hms"><div style="height:1em;">24:04:51</div><span style="font-size:9pt; ">66 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  33"><td class="dateTime">2026-05-25
+      - 2026-06-01</td><td class="hms">0:58:39</td><td class="hms"><div style="height:1em;">1650:11:41</div><span style="font-size:9pt; ">1 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:07:06</td><td class="hms"><div style="height:1em;">8639:17:51</div><span style="font-size:9pt; ">-
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  34"><td class="dateTime">2026-06-01
+      - 2026-06-08</td><td class="hms">0:48:57</td><td class="hms"><div style="height:1em;">2:53:40</div><span style="font-size:9pt; ">553 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:53:48</td><td class="hms"><div style="height:1em;">17:22:22</div><span style="font-size:9pt; ">92 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  35"><td class="dateTime">2026-06-08
+      - 2026-06-15</td><td class="hms">0:48:49</td><td class="hms"><div style="height:1em;">60:27:06</div><span style="font-size:9pt; ">26 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:37:14</td><td class="hms"><div style="height:1em;">417:35:42</div><span style="font-size:9pt; ">4 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  36"><td class="dateTime">2026-06-15
+      - 2026-06-22</td><td class="hms">0:24:29</td><td class="hms"><div style="height:1em;">5:17:37</div><span style="font-size:9pt; ">302 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:54:55</td><td class="hms"><div style="height:1em;">50:46:25</div><span style="font-size:9pt; ">32 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  37"><td class="dateTime">2026-06-22
+      - 2026-06-29</td><td class="hms">0:24:18</td><td class="hms"><div style="height:1em;">16:24:26</div><span style="font-size:9pt; ">98 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">5:20:31</td><td class="hms"><div style="height:1em;">216:16:22</div><span style="font-size:9pt; ">7 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  38"><td class="dateTime">2026-06-30</td><td class="hms">0:22:11</td><td class="hms"><div style="height:1em;">14:11:24</div><span style="font-size:9pt; ">113 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:52:26</td><td class="hms"><div style="height:1em;">187:02:45</div><span style="font-size:9pt; ">9 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  39"><td class="dateTime">2026-07-01</td><td class="hms">0:22:18</td><td class="hms"><div style="height:1em;">8:31:00</div><span style="font-size:9pt; ">188 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">4:54:07</td><td class="hms"><div style="height:1em;">112:15:43</div><span style="font-size:9pt; ">14 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  40"><td class="dateTime">2026-07-02</td><td class="hms">0:32:30</td><td class="hms"><div style="height:1em;">10:29:53</div><span style="font-size:9pt; ">152 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">7:08:35</td><td class="hms"><div style="height:1em;">138:22:48</div><span style="font-size:9pt; ">12 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  41"><td class="dateTime">2026-07-03</td><td class="hms">0:15:25</td><td class="hms"><div style="height:1em;">12:51:35</div><span style="font-size:9pt; ">124 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:23:18</td><td class="hms"><div style="height:1em;">169:30:48</div><span style="font-size:9pt; ">9 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  42"><td class="dateTime">2026-07-04</td><td class="hms">0:16:44</td><td class="hms"><div style="height:1em;">4:33:53</div><span style="font-size:9pt; ">351 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">3:40:38</td><td class="hms"><div style="height:1em;">60:10:21</div><span style="font-size:9pt; ">27 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="even  43"><td class="dateTime">2026-07-05</td><td class="hms">0:31:33</td><td class="hms"><div style="height:1em;">0:34:33</div><span style="font-size:9pt; ">2779 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">6:56:03</td><td class="hms"><div style="height:1em;">7:35:37</div><span style="font-size:9pt; ">211 %
+      
+              / 16 h
+            </span></td></tr><tr style="vertical-align:top" class="odd  44"><td class="dateTime">2026-07-06</td><td class="hms">0:08:13</td><td class="hms"><div style="height:1em;">5:16:12</div><span style="font-size:9pt; ">304 %
+      
+              / 16 h
+            </span></td><td class="colBreak"> </td><td class="hms">1:35:02</td><td class="hms"><div style="height:1em;">60:51:01</div><span style="font-size:9pt; ">26 %
+      
+              / 16 h
+            </span></td></tr></table><div class="explanation2" style="margin-top: 1em; margin-bottom: 0.4em;">
+      Current estimate of battery life based on all observed drains since OS install
+    </div><table><colgroup><col/><col class="col2"/><col style="width: 10em;"/><col style=""/><col style="width: 10em;"/><col style="width: 10em;"/><col style="width: 10em;"/></colgroup><tr class="even" style="vertical-align:top"><td>
+          Since OS install
+        </td><td class="hms">0:23:51</td><td class="hms"><div style="height:1em;">5:48:25</div><span style="font-size:9pt; ">276 %
+      
+                / 16 h
+              </span></td><td class="colBreak"> </td><td class="hms">5:14:25</td><td class="hms"><div style="height:1em;">76:32:41</div><span style="font-size:9pt; ">21 %
+      
+                / 16 h
+              </span></td></tr></table><br/><br/><br/></body></html>

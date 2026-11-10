@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Column Update Fix Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .scenario {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .before, .after {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .before {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        .after {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .issue {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .issue h3 {
+            color: #dc3545;
+            margin-top: 0;
+        }
+        .fix {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .fix h3 {
+            color: #28a745;
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Column Update Fix Test</h1>
+    <p style="text-align: center; color: #666;">Verifying that column template changes update ALL pins correctly</p>
+
+    <div class="test-section">
+        <h2>❌ The Problem</h2>
+        <div class="issue">
+            <h3>Issue Description</h3>
+            <p>When editing a column's default value (template), the changes didn't apply to existing pins. Only the column name changes took effect.</p>
+            
+            <p><strong>Example:</strong></p>
+            <ol>
+                <li>Column "name" has template: <code>Villa (house_name)</code></li>
+                <li>Pins have values: "Villa 264", "Villa 369", "Villa 471"</li>
+                <li>User edits template to: <code>House (house_name)</code></li>
+                <li>Clicks "Update Column"</li>
+                <li><span class="error">❌ Pins still show: "Villa 264", "Villa 369", "Villa 471"</span></li>
+                <li><span class="error">❌ Expected: "House 264", "House 369", "House 471"</span></li>
+            </ol>
+        </div>
+
+        <div class="scenario">
+            <h3>Root Cause</h3>
+            <p>The code only updated pins that had:</p>
+            <ul>
+                <li>No value (<code>!currentValue</code>)</li>
+                <li>OR the exact template string (<code>currentValue === oldColumn.defaultValue</code>)</li>
+            </ul>
+            
+            <div class="code">
+// OLD CODE (BROKEN)
+if (!currentValue || currentValue === oldColumn.defaultValue) {
+    pin.customData[columnId] = processCustomColumnVariables(defaultValue, pin);
+}
+
+// Problem: "Villa 264" !== "Villa (house_name)"
+// So the pin was NOT updated
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>✅ The Solution</h2>
+        <div class="fix">
+            <h3>Fix Applied</h3>
+            <p>Now the system <strong>ALWAYS updates ALL pins</strong> when the default value (template) changes.</p>
+            
+            <div class="code">
+// NEW CODE (FIXED)
+if (oldColumn.defaultValue !== defaultValue) {
+    this.houseData.forEach(pin => {
+        if (!pin.customData) pin.customData = {};
+        // ALWAYS update all pins with the new template
+        pin.customData[columnId] = this.processCustomColumnVariables(defaultValue, pin);
+    });
+    this.savePins();
+}
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Test Scenarios</h2>
+
+        <div class="scenario">
+            <h3>Scenario 1: Change Pattern Prefix</h3>
+            <div class="before">
+                <strong>Before:</strong><br>
+                Template: <code>Villa (house_name)</code><br>
+                Pin Values: "Villa 264", "Villa 369", "Villa 471"
+            </div>
+            <div class="after">
+                <strong>After Update to:</strong> <code>House (house_name)</code><br>
+                Pin Values: <span class="success">"House 264", "House 369", "House 471" ✓</span>
+            </div>
+        </div>
+
+        <div class="scenario">
+            <h3>Scenario 2: Add Variable to Template</h3>
+            <div class="before">
+                <strong>Before:</strong><br>
+                Template: <code>Villa (house_name)</code><br>
+                Pin Values: "Villa 264", "Villa 369", "Villa 471"
+            </div>
+            <div class="after">
+                <strong>After Update to:</strong> <code>Villa (house_name), (commune)</code><br>
+                Pin Values: <span class="success">"Villa 264, Dakar", "Villa 369, Pikine", "Villa 471, Rufisque" ✓</span>
+            </div>
+        </div>
+
+        <div class="scenario">
+            <h3>Scenario 3: Change from Pattern to Static</h3>
+            <div class="before">
+                <strong>Before:</strong><br>
+                Template: <code>Villa (house_name)</code><br>
+                Pin Values: "Villa 264", "Villa 369", "Villa 471"
+            </div>
+            <div class="after">
+                <strong>After Update to:</strong> <code>Parcelles Assainies</code><br>
+                Pin Values: <span class="success">"Parcelles Assainies", "Parcelles Assainies", "Parcelles Assainies" ✓</span>
+            </div>
+        </div>
+
+        <div class="scenario">
+            <h3>Scenario 4: Change from Static to Pattern</h3>
+            <div class="before">
+                <strong>Before:</strong><br>
+                Template: <code>Parcelles Assainies</code><br>
+                Pin Values: "Parcelles Assainies", "Parcelles Assainies", "Parcelles Assainies"
+            </div>
+            <div class="after">
+                <strong>After Update to:</strong> <code>House (house_name)</code><br>
+                Pin Values: <span class="success">"House 264", "House 369", "House 471" ✓</span>
+            </div>
+        </div>
+
+        <div class="scenario">
+            <h3>Scenario 5: Complex Pattern Change</h3>
+            <div class="before">
+                <strong>Before:</strong><br>
+                Template: <code>(house_name) (street_name)</code><br>
+                Pin Values: "264 Main St", "369 Oak Ave", "471 Elm Rd"
+            </div>
+            <div class="after">
+                <strong>After Update to:</strong> <code>House (house_name) at (street_name), (commune)</code><br>
+                Pin Values: <span class="success">"House 264 at Main St, Dakar", "House 369 at Oak Ave, Pikine" ✓</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 Expected Behavior</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Action</th>
+                    <th>Old Behavior</th>
+                    <th>New Behavior</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Edit column name only</td>
+                    <td class="success">✓ Updates column name</td>
+                    <td class="success">✓ Updates column name</td>
+                </tr>
+                <tr>
+                    <td>Edit default value only</td>
+                    <td class="error">✗ Pins not updated</td>
+                    <td class="success">✓ ALL pins updated</td>
+                </tr>
+                <tr>
+                    <td>Edit both name and value</td>
+                    <td class="error">✗ Only name updated</td>
+                    <td class="success">✓ Both updated</td>
+                </tr>
+                <tr>
+                    <td>Change pattern prefix</td>
+                    <td class="error">✗ Pins keep old prefix</td>
+                    <td class="success">✓ Pins get new prefix</td>
+                </tr>
+                <tr>
+                    <td>Add/remove variables</td>
+                    <td class="error">✗ Pins unchanged</td>
+                    <td class="success">✓ Pins reprocessed</td>
+                </tr>
+                <tr>
+                    <td>Change static to pattern</td>
+                    <td class="error">✗ Pins stay static</td>
+                    <td class="success">✓ Pins become dynamic</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="test-section">
+        <h2>📝 Testing Instructions</h2>
+        <ol style="line-height: 2;">
+            <li>Open the main application</li>
+            <li>Create some pins with house names: 264, 369, 471</li>
+            <li>Create a custom column "name" with template: <code>Villa (house_name)</code></li>
+            <li>Verify pins show: "Villa 264", "Villa 369", "Villa 471"</li>
+            <li>Click the "name" column header to edit it</li>
+            <li>Change template to: <code>House (house_name)</code></li>
+            <li>Click "Update Column"</li>
+            <li><strong>Expected Result:</strong> <span class="success">Pins now show "House 264", "House 369", "House 471"</span></li>
+            <li>Try changing to: <code>Building (house_name), Zone A</code></li>
+            <li><strong>Expected Result:</strong> <span class="success">Pins now show "Building 264, Zone A", etc.</span></li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>⚠️ Important Notes</h2>
+        <div class="scenario">
+            <h3>Behavior Change</h3>
+            <p><strong>Before:</strong> Manually edited pin values were preserved when updating column template</p>
+            <p><strong>Now:</strong> ALL pins are updated when template changes (more predictable behavior)</p>
+            
+            <h3>Rationale</h3>
+            <ul>
+                <li><strong>Predictable:</strong> Users expect template changes to apply everywhere</li>
+                <li><strong>Consistent:</strong> All pins follow the same pattern</li>
+                <li><strong>Simple:</strong> No confusion about which pins update and which don't</li>
+            </ul>
+
+            <h3>If You Need Custom Values</h3>
+            <p>If you want some pins to have custom values that don't follow the template:</p>
+            <ol>
+                <li>Create a new column instead of editing the existing one</li>
+                <li>Or manually edit individual pin values after updating the template</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>✅ Verification Checklist</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Test</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Change pattern prefix (Villa → House)</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+                <tr>
+                    <td>Add variable to template</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+                <tr>
+                    <td>Remove variable from template</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+                <tr>
+                    <td>Change from pattern to static value</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+                <tr>
+                    <td>Change from static to pattern</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+                <tr>
+                    <td>Complex multi-variable pattern change</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+                <tr>
+                    <td>All pins update (not just some)</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+                <tr>
+                    <td>Data table refreshes correctly</td>
+                    <td><input type="checkbox"> Verified</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

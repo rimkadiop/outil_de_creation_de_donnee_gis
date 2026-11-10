@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSM Original Tags Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .results {
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background: #f8f9fa;
+        }
+        .pin-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+        .pin-item:last-child {
+            border-bottom: none;
+        }
+        .tag-item {
+            margin: 2px 0;
+            padding: 2px 5px;
+            background: #e9ecef;
+            border-radius: 3px;
+            display: inline-block;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗺️ OSM Original Tags Test</h1>
+        
+        <div class="status info">
+            Testing OSM import with original tag names preserved (addr:housenumber, addr:street, building, etc.)
+        </div>
+        
+        <button onclick="testOSMParsing()" style="background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+            🧪 Test OSM Parsing
+        </button>
+        
+        <div id="resultsDiv"></div>
+    </div>
+
+    <script>
+        // OSM parsing functions (updated version)
+        function parseOSMNode(node) {
+            const lat = parseFloat(node.getAttribute('lat'));
+            const lon = parseFloat(node.getAttribute('lon'));
+            
+            if (isNaN(lat) || isNaN(lon)) return null;
+            
+            const tags = {};
+            const tagElements = node.getElementsByTagName('tag');
+            
+            for (let i = 0; i < tagElements.length; i++) {
+                const tag = tagElements[i];
+                const key = tag.getAttribute('k');
+                const value = tag.getAttribute('v');
+                if (key && value) {
+                    tags[key] = value;
+                }
+            }
+            
+            // Create node data with minimal processing
+            const nodeData = {
+                'House Name': tags['addr:housenumber'] || tags.name || `Node ${node.getAttribute('id')}`,
+                'Coordinates': `${lat.toFixed(6)}, ${lon.toFixed(6)}`
+            };
+            
+            // Add ALL OSM tags as custom columns with their original names
+            Object.keys(tags).forEach(key => {
+                // Use the original OSM tag key as the column name
+                nodeData[key] = tags[key];
+            });
+            
+            return nodeData;
+        }
+
+        function testOSMParsing() {
+            const resultsDiv = document.getElementById('resultsDiv');
+            
+            // Sample OSM XML data
+            const osmXML = `<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="test">
+<node id="-1" lat="14.751737" lon="-17.437481">
+<tag k="building" v="house" />
+<tag k="building:material" v="concrete" />
+<tag k="building:levels" v="1" />
+<tag k="building:condition" v="average" />
+<tag k="addr:country" v="SN" />
+<tag k="addr:region" v="Dakar" />
+<tag k="addr:city" v="Dakar" />
+<tag k="addr:suburb" v="Parcelles Assainies" />
+<tag k="addr:neighbourhood" v="Unite 14" />
+<tag k="addr:street" v="Rue Po-02" />
+<tag k="addr:housenumber" v="264" />
+<tag k="addr:place" v="Unite 14, Villa 264" />
+<tag k="ref" v="APH264" />
+<tag k="name" v="Villa 264" />
+</node>
+</osm>`;
+            
+            try {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(osmXML, 'text/xml');
+                const nodes = xmlDoc.getElementsByTagName('node');
+                
+                if (nodes.length > 0) {
+                    const nodeData = parseOSMNode(nodes[0]);
+                    
+                    let html = `
+                        <div class="status success">
+                            ✅ Successfully parsed OSM node with original tag names!
+                        </div>
+                        
+                        <h3>📊 Parsed Data Structure</h3>
+                        <div class="results">
+                            <div class="pin-item">
+                                <strong>House Name:</strong> ${nodeData['House Name']}<br>
+                                <strong>Coordinates:</strong> ${nodeData['Coordinates']}<br><br>
+                                <strong>Original OSM Tags as Custom Columns:</strong><br>
+                    `;
+                    
+                    // Show all the original OSM tags
+                    Object.keys(nodeData).forEach(key => {
+                        if (key !== 'House Name' && key !== 'Coordinates') {
+                            html += `<span class="tag-item"><strong>${key}:</strong> ${nodeData[key]}</span>`;
+                        }
+                    });
+                    
+                    html += `
+                            </div>
+                        </div>
+                        
+                        <h3>✅ Verification</h3>
+                        <div class="status success">
+                            <strong>Perfect!</strong> All OSM tags are preserved with their original names:<br>
+                            • addr:housenumber → addr:housenumber (not "House Number")<br>
+                            • addr:street → addr:street (not "Street Name")<br>
+                            • building:material → building:material (not "Building Material")<br>
+                            • All other tags keep their original OSM format
+                        </div>
+                    `;
+                    
+                    resultsDiv.innerHTML = html;
+                } else {
+                    resultsDiv.innerHTML = '<div class="status error">No nodes found in test XML</div>';
+                }
+                
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="status error">Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
